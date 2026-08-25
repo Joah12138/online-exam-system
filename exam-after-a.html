@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>售后SOP考试（A卷）</title>
+<style>
+  :root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --primary-light: #dbeafe;
+    --success: #059669;
+    --success-bg: #ecfdf5;
+    --danger: #dc2626;
+    --danger-bg: #fef2f2;
+    --warning: #d97706;
+    --warning-bg: #fffbeb;
+    --gold: #f59e0b;
+    --silver: #9ca3af;
+    --bronze: #b45309;
+    --bg: #ffffff;
+    --bg2: #f8fafc;
+    --ink: #1e293b;
+    --muted: #64748b;
+    --rule: #e2e8f0;
+    --font: 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif;
+    --max: 920px;
+    --radius: 10px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 16px; scroll-behavior: smooth; }
+  body {
+    font-family: var(--font);
+    color: var(--ink);
+    background: #f1f5f9;
+    line-height: 1.7;
+    padding: 1.5rem;
+    min-height: 100vh;
+  }
+  .container { max-width: var(--max); margin: 0 auto; }
+
+  /* Header */
+  .exam-header {
+    background: linear-gradient(135deg, #1e3a5f 0%, #2563eb 50%, #1d4ed8 100%);
+    color: #fff;
+    padding: 2.5rem 2rem;
+    border-radius: var(--radius);
+    margin-bottom: 1.5rem;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(37,99,235,0.25);
+  }
+  .exam-header h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+    letter-spacing: 0.05em;
+  }
+  .exam-header .subtitle {
+    font-size: 0.95rem;
+    opacity: 0.85;
+    margin-bottom: 1.2rem;
+  }
+  .exam-meta {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    font-size: 0.85rem;
+    opacity: 0.9;
+  }
+  .exam-meta span { display: flex; align-items: center; gap: 0.3rem; }
+
+  /* Info Form */
+  .info-section {
+    background: var(--bg);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    padding: 1.5rem 2rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  }
+  .info-section h2 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+  }
+  .info-field label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 0.35rem;
+    font-weight: 500;
+  }
+  .info-field input {
+    width: 100%;
+    padding: 0.6rem 0.8rem;
+    border: 1.5px solid var(--rule);
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-family: var(--font);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+    background: var(--bg2);
+  }
+  .info-field input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.12);
+  }
+  .info-field input.error {
+    border-color: var(--danger);
+    box-shadow: 0 0 0 3px rgba(220,38,38,0.12);
+  }
+
+  /* Score Overview */
+  .score-overview {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+  .score-card {
+    background: var(--bg);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: 1rem 0.8rem;
+    text-align: center;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+  }
+  .score-card .label { font-size: 0.8rem; color: var(--muted); margin-bottom: 0.2rem; }
+  .score-card .value { font-size: 1.5rem; font-weight: 700; color: var(--primary); }
+  .score-card .unit { font-size: 0.78rem; color: var(--muted); }
+
+  /* Section divider */
+  .section-divider {
+    background: var(--primary);
+    color: #fff;
+    padding: 0.75rem 1.5rem;
+    border-radius: 6px;
+    margin: 1.5rem 0 1rem;
+    font-size: 1rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .section-divider .section-score {
+    margin-left: auto;
+    font-size: 0.82rem;
+    font-weight: 400;
+    opacity: 0.85;
+  }
+
+  /* Question Card */
+  .question-card {
+    background: var(--bg);
+    border: 1.5px solid var(--rule);
+    border-radius: 8px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 0.85rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+  }
+  .question-card:hover { border-color: #93c5fd; }
+  .question-card.correct {
+    border-color: var(--success);
+    background: var(--success-bg);
+  }
+  .question-card.wrong {
+    border-color: var(--danger);
+    background: var(--danger-bg);
+  }
+  .question-card.unanswered {
+    border-color: var(--warning);
+    background: var(--warning-bg);
+  }
+  .question-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin-bottom: 0.6rem;
+  }
+  .question-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2rem;
+    height: 2rem;
+    background: var(--primary);
+    color: #fff;
+    border-radius: 50%;
+    font-size: 0.85rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .question-type {
+    font-size: 0.75rem;
+    background: var(--primary-light);
+    color: var(--primary);
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+  .question-points {
+    margin-left: auto;
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .question-body {
+    margin-left: 2.5rem;
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  /* Options */
+  .options {
+    margin: 0.6rem 0 0 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .option {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    padding: 0.45rem 0.6rem;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: background 0.15s;
+  }
+  .option:hover { background: #f1f5f9; }
+  .option-circle {
+    width: 1.2rem;
+    height: 1.2rem;
+    border: 2px solid var(--rule);
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 0.15rem;
+    position: relative;
+    transition: border-color 0.2s;
+  }
+  .option-circle::after {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 0.55rem; height: 0.55rem;
+    border-radius: 50%;
+    background: var(--primary);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .option.selected .option-circle { border-color: var(--primary); }
+  .option.selected .option-circle::after { opacity: 1; }
+
+  .option-check {
+    width: 1.2rem;
+    height: 1.2rem;
+    border: 2px solid var(--rule);
+    border-radius: 3px;
+    flex-shrink: 0;
+    margin-top: 0.15rem;
+    position: relative;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .option-check::after {
+    content: '';
+    position: absolute;
+    top: 1px; left: 4px;
+    width: 4px; height: 8px;
+    border: solid #fff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .option.selected .option-check { background: var(--primary); border-color: var(--primary); }
+  .option.selected .option-check::after { opacity: 1; }
+
+  /* Result indicators */
+  .result-indicator {
+    margin-left: 2.5rem;
+    margin-top: 0.5rem;
+    padding: 0.5rem 0.8rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    display: none;
+  }
+  .result-indicator.show { display: block; }
+  .result-indicator.correct {
+    background: #d1fae5;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+  }
+  .result-indicator.wrong {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+  }
+  .result-indicator .correct-answer {
+    font-weight: 600;
+    color: var(--primary-dark);
+  }
+
+  /* Judgment */
+  .judgment-options {
+    display: flex;
+    gap: 1.5rem;
+    margin: 0.5rem 0 0 2.5rem;
+  }
+  .judgment-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 1.2rem;
+    border: 2px solid var(--rule);
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-family: var(--font);
+    background: var(--bg);
+    transition: all 0.2s;
+  }
+  .judgment-btn:hover { border-color: #93c5fd; }
+  .judgment-btn.selected-true {
+    border-color: var(--success);
+    background: #d1fae5;
+    color: #065f46;
+    font-weight: 600;
+  }
+  .judgment-btn.selected-false {
+    border-color: var(--danger);
+    background: #fee2e2;
+    color: #991b1b;
+    font-weight: 600;
+  }
+
+  /* Submit Bar */
+  .submit-bar {
+    position: sticky;
+    bottom: 0;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid var(--rule);
+    padding: 1rem 1.5rem;
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    z-index: 100;
+    margin-top: 2rem;
+    border-radius: var(--radius) var(--radius) 0 0;
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.06);
+  }
+  .btn {
+    padding: 0.65rem 1.8rem;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: var(--font);
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+  }
+  .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(37,99,235,0.3); }
+  .btn-primary:disabled { background: #93c5fd; cursor: not-allowed; transform: none; box-shadow: none; }
+  .btn-outline {
+    background: transparent;
+    color: var(--primary);
+    border: 2px solid var(--primary);
+  }
+  .btn-outline:hover { background: var(--primary-light); }
+  .btn-success {
+    background: var(--success);
+    color: #fff;
+  }
+  .btn-success:hover { background: #047857; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(5,150,105,0.3); }
+
+  /* Result Modal */
+  .result-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 200;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+  }
+  .result-overlay.show { display: flex; }
+  .result-modal {
+    background: var(--bg);
+    border-radius: 16px;
+    padding: 2.5rem;
+    max-width: 520px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    animation: modalIn 0.3s ease;
+  }
+  @keyframes modalIn {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  .result-modal .icon {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+  .result-modal .icon.pass { background: #d1fae5; color: var(--success); }
+  .result-modal .icon.fail { background: #fee2e2; color: var(--danger); }
+  .result-modal h2 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+  .result-modal .total-score {
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--primary);
+    margin: 0.5rem 0;
+  }
+  .result-modal .total-score .unit { font-size: 1.2rem; font-weight: 400; }
+  .result-modal .pass-badge {
+    display: inline-block;
+    padding: 0.25rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+  }
+  .pass-badge.pass { background: #d1fae5; color: #065f46; }
+  .pass-badge.fail { background: #fee2e2; color: #991b1b; }
+  .result-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+    margin: 1.2rem 0;
+  }
+  .result-detail-item {
+    background: var(--bg2);
+    border-radius: 8px;
+    padding: 0.8rem 0.5rem;
+    border: 1px solid var(--rule);
+  }
+  .result-detail-item .dlabel { font-size: 0.78rem; color: var(--muted); }
+  .result-detail-item .dvalue { font-size: 1.2rem; font-weight: 700; color: var(--primary); }
+  .result-detail-item .dvalue .max { font-size: 0.85rem; font-weight: 400; color: var(--muted); }
+  .result-modal .actions {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 1.2rem;
+  }
+
+  /* Ranking Modal */
+  .ranking-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 300;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+  }
+  .ranking-overlay.show { display: flex; }
+  .ranking-modal {
+    background: var(--bg);
+    border-radius: 16px;
+    padding: 2rem;
+    max-width: 560px;
+    width: 100%;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    animation: modalIn 0.3s ease;
+  }
+  .ranking-modal h2 {
+    font-size: 1.3rem;
+    margin-bottom: 1.2rem;
+    text-align: center;
+    color: var(--primary);
+  }
+  .ranking-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+  .ranking-table th {
+    background: var(--bg2);
+    padding: 0.6rem 0.8rem;
+    text-align: left;
+    font-weight: 700;
+    border-bottom: 2px solid var(--rule);
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  .ranking-table td {
+    padding: 0.6rem 0.8rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .ranking-table tr:hover { background: var(--bg2); }
+  .rank-medal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
+  .rank-medal.gold { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; }
+  .rank-medal.silver { background: linear-gradient(135deg, #9ca3af, #6b7280); color: #fff; }
+  .rank-medal.bronze { background: linear-gradient(135deg, #b45309, #92400e); color: #fff; }
+  .rank-medal.normal { background: var(--bg2); color: var(--muted); }
+  .rank-pass { color: var(--success); font-weight: 600; }
+  .rank-fail { color: var(--danger); }
+
+  .ranking-close-btn {
+    display: block;
+    margin: 1rem auto 0;
+    padding: 0.5rem 1.5rem;
+    border: 1.5px solid var(--rule);
+    border-radius: 6px;
+    background: var(--bg);
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-family: var(--font);
+    color: var(--muted);
+    transition: all 0.2s;
+  }
+  .ranking-close-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+  .loading-spinner {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--rule);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+    margin-right: 0.5rem;
+    vertical-align: middle;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .error-msg {
+    color: var(--danger);
+    font-size: 0.85rem;
+    padding: 0.5rem;
+    text-align: center;
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--muted);
+    padding: 1.5rem 0;
+    margin-top: 1rem;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    body { padding: 0.8rem; }
+    .score-overview { grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+    .score-card { padding: 0.7rem 0.4rem; }
+    .score-card .value { font-size: 1.2rem; }
+    .info-grid { grid-template-columns: 1fr; }
+    .exam-meta { flex-direction: column; align-items: center; gap: 0.3rem; }
+    .question-body { margin-left: 0; }
+    .options { margin-left: 0; }
+    .result-indicator { margin-left: 0; }
+    .judgment-options { margin-left: 0; }
+    .exam-header { padding: 1.5rem 1rem; }
+    .exam-header h1 { font-size: 1.3rem; }
+    .result-detail-grid { grid-template-columns: 1fr; }
+    .result-modal { padding: 1.5rem; }
+    .ranking-modal { padding: 1.2rem; }
+    .submit-bar { flex-direction: column; align-items: center; gap: 0.5rem; }
+    .btn { width: 100%; max-width: 300px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <header class="exam-header">
+    <h1>售后SOP考试（A卷）</h1>
+    <div class="subtitle">涵盖催发货、修改地址、物流异常、发顺丰/加急、退货退款、换货、运费承担、维修/购买配件等售后场景SOP</div>
+    <div class="exam-meta">
+      <span>满分：100分</span>
+      <span>及格线：80分</span>
+      <span>单选题：10题 x 4分</span>
+      <span>多选题：5题 x 6分</span>
+      <span>判断题：10题 x 3分</span>
+    </div>
+  </header>
+
+  <!-- Info Section -->
+  <section class="info-section" id="infoSection">
+    <h2>考生信息</h2>
+    <div class="info-grid">
+      <div class="info-field">
+        <label for="nameInput">姓名 <span style="color:var(--danger)">*</span></label>
+        <input type="text" id="nameInput" placeholder="请输入您的姓名" autocomplete="name">
+      </div>
+      <div class="info-field">
+        <label for="empIdInput">手机号 <span style="color:var(--danger)">*</span></label>
+        <input type="text" id="empIdInput" placeholder="请输入您的手机号" autocomplete="off">
+      </div>
+    </div>
+  </section>
+
+  <!-- Score Overview -->
+  <div class="score-overview" id="scoreOverview">
+    <div class="score-card">
+      <div class="label">单选题</div>
+      <div class="value">40</div>
+      <div class="unit">分（10题 x 4分）</div>
+    </div>
+    <div class="score-card">
+      <div class="label">多选题</div>
+      <div class="value">30</div>
+      <div class="unit">分（5题 x 6分）</div>
+    </div>
+    <div class="score-card">
+      <div class="label">判断题</div>
+      <div class="value">30</div>
+      <div class="unit">分（10题 x 3分）</div>
+    </div>
+  </div>
+
+  <!-- Result Modal -->
+  <div class="result-overlay" id="resultOverlay">
+    <div class="result-modal">
+      <div class="icon" id="resultIcon">&#10003;</div>
+      <h2 id="resultTitle">考试完成</h2>
+      <div class="total-score" id="resultTotalScore">0 <span class="unit">分</span></div>
+      <div class="pass-badge" id="resultPassBadge">及格</div>
+      <div class="result-detail-grid">
+        <div class="result-detail-item">
+          <div class="dlabel">单选题</div>
+          <div class="dvalue" id="resultSingle">0 <span class="max">/ 40</span></div>
+        </div>
+        <div class="result-detail-item">
+          <div class="dlabel">多选题</div>
+          <div class="dvalue" id="resultMulti">0 <span class="max">/ 30</span></div>
+        </div>
+        <div class="result-detail-item">
+          <div class="dlabel">判断题</div>
+          <div class="dvalue" id="resultJudge">0 <span class="max">/ 30</span></div>
+        </div>
+      </div>
+      <div id="submitStatus"></div>
+      <div class="actions">
+        <button class="btn btn-outline" onclick="closeResult()">关闭</button>
+        <button class="btn btn-success" id="rankingBtn" onclick="openRanking()" style="display:none">查看排行榜</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ranking Modal -->
+  <div class="ranking-overlay" id="rankingOverlay">
+    <div class="ranking-modal">
+      <h2>考试成绩排行榜</h2>
+      <div id="rankingContent">
+        <div style="text-align:center;padding:1.5rem;"><span class="loading-spinner"></span>加载中...</div>
+      </div>
+      <button class="ranking-close-btn" onclick="closeRanking()">关闭排行榜</button>
+    </div>
+  </div>
+
+  <main>
+    <div class="section-divider">
+      第一部分：单项选择题（共10题，每题4分，共40分）
+      <span class="section-score">请选择唯一正确答案</span>
+    </div>
+    <!-- S1 -->
+<div class="question-card" data-correct="B" data-type="single" data-points="4"><div class="question-header"><span class="question-num">1</span><span class="question-type">单选</span><span class="question-points">4分</span></div><div class="question-body">客户表示「我周六要送人，必须周五到」，作为售后客服你应如何做？</div><div class="options"><div class="option" data-value="A"><span class="option-circle"></span> A.  告知正常发货时效，让客户耐心等待</div><div class="option" data-value="B"><span class="option-circle"></span> B.  主动建议补10元运费升级顺丰（陆运），并备注加急派送</div><div class="option" data-value="C"><span class="option-circle"></span> C.  直接承诺周五一定送达</div><div class="option" data-value="D"><span class="option-circle"></span> D.  让客户自己联系快递加急</div></div><div class="result-indicator" data-answer="B。客户急用/送人时，客服应主动建议顺丰加急（补10元运费），承诺备注加急派送，并反馈仓库优先处理，而不是被动等待客户提出。"><span class="correct-answer">正确答案：B</span> - B。客户急用/送人时，客服应主动建议顺丰加急（补10元运费），承诺备注加急派送，并反馈仓库优先处理，而不是被动等待客户提出。</div></div>
+    <!-- S2 -->
+<div class="question-card" data-correct="B" data-type="single" data-points="4"><div class="question-header"><span class="question-num">2</span><span class="question-type">单选</span><span class="question-points">4分</span></div><div class="question-body">客户威胁「今天不发我就退了」，客服最恰当的做法是？</div><div class="options"><div class="option" data-value="A"><span class="option-circle"></span> A.  直接同意退款，避免纠缠</div><div class="option" data-value="B"><span class="option-circle"></span> B.  安抚情绪，提供升级顺丰（费用我们承担）或心意补偿方案</div><div class="option" data-value="C"><span class="option-circle"></span> C.  回复「今天确实发不了」</div><div class="option" data-value="D"><span class="option-circle"></span> D.  告知「这是平台的正常发货时效」</div></div><div class="result-indicator" data-answer="B。威胁型催促应先安抚情绪，提供解决方案（升级顺丰/补偿/退款），避免激化矛盾；若无法满足则引导退款，保留客户好感。"><span class="correct-answer">正确答案：B</span> - B。威胁型催促应先安抚情绪，提供解决方案（升级顺丰/补偿/退款），避免激化矛盾；若无法满足则引导退款，保留客户好感。</div></div>
+    <!-- S3 -->
+<div class="question-card" data-correct="C" data-type="single" data-points="4"><div class="question-header"><span class="question-num">3</span><span class="question-type">单选</span><span class="question-points">4分</span></div><div class="question-body">订单已发货，客户要求修改收货地址，客服应如何处理？</div><div class="options"><div class="option" data-value="A"><span class="option-circle"></span> A.  直接在系统修改地址</div><div class="option" data-value="B"><span class="option-circle"></span> B.  告知改不了，让客户拒收</div><div class="option" data-value="C"><span class="option-circle"></span> C.  立即联系快递尝试拦截/转寄，告知可能延迟1-2天，不承诺100%成功</div><div class="option" data-value="D"><span class="option-circle"></span> D.  让客户自己联系快递处理</div></div><div class="result-indicator" data-answer="C。已发货订单改址，客服应联系快递尝试拦截/转寄，主动告知可能延迟1-2天并管理客户预期，不承诺100%成功，30分钟内反馈结果。"><span class="correct-answer">正确答案：C</span> - C。已发货订单改址，客服应联系快递尝试拦截/转寄，主动告知可能延迟1-2天并管理客户预期，不承诺100%成功，30分钟内反馈结果。</div></div>
+    <!-- S4 -->
+<div class="question-card" data-correct="B" data-type="single" data-points="4"><div class="question-header"><span class="question-num">4</span><span class="question-type">单选</span><span class="question-points">4分</span></div><div class="question-body">物流显示已签收，但客户表示未收到包裹，客服首先应？</div><div class="options"><div class="option" data-value="A"><span class="option-circle"></span> A.  直接判定丢件并启动理赔</div><div class="option" data-value="B"><span class="option-circle"></span> B.  安抚情绪，核实签收信息，引导客户查家人/驿站/短信，同时联系快递核实</div><div class="option" data-value="C"><span class="option-circle"></span> C.  告知「显示签收了，您再找找」</div><div class="option" data-value="D"><span class="option-circle"></span> D.  让客户投诉快递公司</div></div><div class="result-indicator" data-answer="B。显示签收未收到时，应先安抚情绪，核实签收信息（是否家人/前台/驿站代收），引导客户查询，同时联系快递员核实；若确认丢件再启动理赔流程。"><span class="correct-answer">正确答案：B</span> - B。显示签收未收到时，应先安抚情绪，核实签收信息（是否家人/前台/驿站代收），引导客户查询，同时联系快递员核实；若确认丢件再启动理赔流程。</div></div>
+    <!-- S5 -->
+<div class="question-card" data-correct="C" data-type="single" data-points="4"><div class="question-header"><span class="question-num">5</span><span class="question-type">单选</span><span class="question-points">4分</span></div><div class="question-body">店铺默认发出的快递是？</div><div class="options"><div class="option" data-value="A"><span class="option-circle"></span> A.  顺丰</div><div class="option" data-value="B"><span class="option-circle"></span> B.  京东</div><div class="option" data-value="C"><span class="option-circle"></span> C.  申通/中通</div><div class="option" data-value="D"><span class="option-circle"></span> D.  EMS</div></div><div class="result-indicator" data-answer="C。店铺默认发申通/中通；客户着急时可补10元运费升级顺丰（陆运），会比普通快递快1-2天。"><span class="correct-answer">正确答案：C</span> - C。店铺默认发申通/中通；客户着急时可补10元运费升级顺丰（陆运），会比普通快递快1-2天。</div></div>
+    <!-- S6 -->
+<div class="question-card" data-correct="B" data-type="single" data-points="4"><div class="question-header"><span class="question-num">6</span><span class="question-type">单选</span><span class="question-points">4分</span></div><div class="question-body">客户说「不想要了，帮我退了吧」，客服第一反应应是？</div><div class="options"><div class="option" data-value="A"><span class="option-circle"></span> A.  直接回复「好的，您退吧」</div><div class="option" data-value="B"><span class="option-circle"></span> B.  先响应确认，询问原因并做一次挽留，再处理退款</div><div class="option" data-value="C"><span class="option-circle"></span> C.  拒绝退款，坚持让客户保留商品</div><div class="option" data-value="D"><span class="option-circle"></span> D.  让客户自己到订单页面操作</div></div><div class="result-indicator" data-answer="B。客户说「不想要了」，第一反应是响应和确认，先做一次挽留（针对原因提供方案），客户坚持2次以上或情绪激动时再快速处理退款。"><span class="correct-answer">正确答案：B</span> - B。客户说「不想要了」，第一反应是响应和确认，先做一次挽留（针对原因提供方案），客户坚持2次以上或情绪激动时再快速处理退款。</div></div>
+    <!-- S7 -->
+<div class="question-card" data-correct="B" data-type="single" data-points="4"><div class="question-header"><span class="question-num">7</span><span class="question-type">单选</span><span class="question-points">4分</span></div><div class="question-body">客户收到商品有破损，要求处理，客服应？</div><div class="options"><div class="option" data-value="A"><span class="option-circle"></span> A.  让客户找快递公司索赔</div><div class="option" data-value="B"><span class="option-circle"></span> B.  致歉安抚，索要照片/视频确认，提供换货或补偿二选一，运费商家承担</div><div class="option" data-value="C"><span class="option-circle"></span> C.  只提供换货一个选项</div><div class="option" data-value="D"><span class="option-circle"></span> D.  告知「已组装使用，退不了」</div></div><div class="result-indicator" data-answer="B。质量问题/破损处理：先致歉安抚，索要照片/视频确认，主动提供「换货或补偿保留」二选一方案，往返运费商家承担，不推卸责任给快递。"><span class="correct-answer">正确答案：B</span> - B。质量问题/破损处理：先致歉安抚，索要照片/视频确认，主动提供「换货或补偿保留」二选一方案，往返运费商家承担，不推卸责任给快递。</div></div>
+    <!-- S8 -->
+<div class="question-card" data-correct="B" data-type="single" data-points="4"><div class="question-header"><span class="question-num">8</span><span class="question-type">单选</span><span class="question-points">4分</span></div><div class="question-body">客户因个人原因「不想要了」退货，寄回运费由谁承担？</div><div class="options"><div class="option" data-value="A"><span class="option-circle"></span> A.  商家全额承担</div><div class="option" data-value="B"><span class="option-circle"></span> B.  客户承担，运费险可抵扣首重</div><div class="option" data-value="C"><span class="option-circle"></span> C.  平台承担</div><div class="option" data-value="D"><span class="option-circle"></span> D.  快递公司承担</div></div><div class="result-indicator" data-answer="B。个人原因（不想要了/买错了）退货，寄回运费由客户承担，但运费险可抵扣首重（约5-11元）；质量问题/发错货退货则由商家承担运费。"><span class="correct-answer">正确答案：B</span> - B。个人原因（不想要了/买错了）退货，寄回运费由客户承担，但运费险可抵扣首重（约5-11元）；质量问题/发错货退货则由商家承担运费。</div></div>
+    <!-- S9 -->
+<div class="question-card" data-correct="B" data-type="single" data-points="4"><div class="question-header"><span class="question-num">9</span><span class="question-type">单选</span><span class="question-points">4分</span></div><div class="question-body">商品已超出质保期，客户要求维修，客服应？</div><div class="options"><div class="option" data-value="A"><span class="option-circle"></span> A.  告知「过保了修不了」</div><div class="option" data-value="B"><span class="option-circle"></span> B.  提供付费维修服务，先报价客户确认后再执行</div><div class="option" data-value="C"><span class="option-circle"></span> C.  让客户自己联系厂家</div><div class="option" data-value="D"><span class="option-circle"></span> D.  免费维修以示诚意</div></div><div class="result-indicator" data-answer="B。过保不等于不能修，应提供付费维修服务，先报价、客户确认后再执行（不可先修后报价）；寄回运费客户承担，维修好寄出运费商家承担。"><span class="correct-answer">正确答案：B</span> - B。过保不等于不能修，应提供付费维修服务，先报价、客户确认后再执行（不可先修后报价）；寄回运费客户承担，维修好寄出运费商家承担。</div></div>
+    <!-- S10 -->
+<div class="question-card" data-correct="B" data-type="single" data-points="4"><div class="question-header"><span class="question-num">10</span><span class="question-type">单选</span><span class="question-points">4分</span></div><div class="question-body">商品在质保期内且属非人为损坏，处理方式应是？</div><div class="options"><div class="option" data-value="A"><span class="option-circle"></span> A.  收费维修</div><div class="option" data-value="B"><span class="option-circle"></span> B.  免费维修或补发配件，商家承担运费</div><div class="option" data-value="C"><span class="option-circle"></span> C.  只提供付费购买配件</div><div class="option" data-value="D"><span class="option-circle"></span> D.  让客户自行处理</div></div><div class="result-indicator" data-answer="B。质保期内非人为损坏，商家应主动安排免费维修或补发配件，往返运费商家承担，主动说「免费」，不要让客户问才说。"><span class="correct-answer">正确答案：B</span> - B。质保期内非人为损坏，商家应主动安排免费维修或补发配件，往返运费商家承担，主动说「免费」，不要让客户问才说。</div></div>
+
+    <div class="section-divider">
+      第二部分：多项选择题（共5题，每题6分，共30分）
+      <span class="section-score">请选择所有正确答案，少选得一半分</span>
+    </div>
+    <!-- M1 -->
+<div class="question-card" data-correct="A,B,C,D" data-type="multi" data-points="6"><div class="question-header"><span class="question-num">1</span><span class="question-type">多选</span><span class="question-points">6分</span></div><div class="question-body">客户进线催发货的常见类型包括？</div><div class="options"><div class="option" data-value="A"><span class="option-circle"></span> A.  普通催促</div><div class="option" data-value="B"><span class="option-circle"></span> B.  急用/送人</div><div class="option" data-value="C"><span class="option-circle"></span> C.  超时未发货</div><div class="option" data-value="D"><span class="option-circle"></span> D.  对比型催促</div><div class="option" data-value="E"><span class="option-circle"></span> E.  价格议价</div></div><div class="result-indicator" data-answer="A,B,C,D。催发货常见类型：普通催促、急用/送人、超时未发货、对比型催促、威胁型催促。价格议价不属于催发货类型。"><span class="correct-answer">正确答案：A,B,C,D</span> - A,B,C,D。催发货常见类型：普通催促、急用/送人、超时未发货、对比型催促、威胁型催促。价格议价不属于催发货类型。</div></div>
+    <!-- M2 -->
+<div class="question-card" data-correct="A,B,C,D" data-type="multi" data-points="6"><div class="question-header"><span class="question-num">2</span><span class="question-type">多选</span><span class="question-points">6分</span></div><div class="question-body">已发货订单改址时，客服应告知客户哪些内容？</div><div class="options"><div class="option" data-value="A"><span class="option-circle"></span> A.  中途改地址可能延迟1-2天到货</div><div class="option" data-value="B"><span class="option-circle"></span> B.  不承诺100%成功</div><div class="option" data-value="C"><span class="option-circle"></span> C.  立即联系快递尝试拦截/转寄</div><div class="option" data-value="D"><span class="option-circle"></span> D.  30分钟内反馈快递改址结果</div><div class="option" data-value="E"><span class="option-circle"></span> E.  保证改址一定成功</div></div><div class="result-indicator" data-answer="A,B,C,D。已发货改址需主动告知风险（可能延迟1-2天）、不承诺100%成功、联系快递拦截/转寄、30分钟内反馈结果；改址失败时提供拒收重拍+保留优惠的备选方案。"><span class="correct-answer">正确答案：A,B,C,D</span> - A,B,C,D。已发货改址需主动告知风险（可能延迟1-2天）、不承诺100%成功、联系快递拦截/转寄、30分钟内反馈结果；改址失败时提供拒收重拍+保留优惠的备选方案。</div></div>
+    <!-- M3 -->
+<div class="question-card" data-correct="A,B,C,D" data-type="multi" data-points="6"><div class="question-header"><span class="question-num">3</span><span class="question-type">多选</span><span class="question-points">6分</span></div><div class="question-body">质量问题/发错货处理时，正确的做法有？</div><div class="options"><div class="option" data-value="A"><span class="option-circle"></span> A.  主动承担责任，不推卸给仓库/快递</div><div class="option" data-value="B"><span class="option-circle"></span> B.  提供「换货或补偿保留」二选一方案</div><div class="option" data-value="C"><span class="option-circle"></span> C.  换货往返运费由商家承担</div><div class="option" data-value="D"><span class="option-circle"></span> D.  客户急用时可申请「先发后寄」</div><div class="option" data-value="E"><span class="option-circle"></span> E.  让客户先垫付全部运费且不报销</div></div><div class="result-indicator" data-answer="A,B,C,D。质量问题/发错货：主动承担责任、提供二选一、承担往返运费、客户急用可先发后寄；运费由商家承担，客户垫付后凭截图报销或上门取件。"><span class="correct-answer">正确答案：A,B,C,D</span> - A,B,C,D。质量问题/发错货：主动承担责任、提供二选一、承担往返运费、客户急用可先发后寄；运费由商家承担，客户垫付后凭截图报销或上门取件。</div></div>
+    <!-- M4 -->
+<div class="question-card" data-correct="A,B,C,D" data-type="multi" data-points="6"><div class="question-header"><span class="question-num">4</span><span class="question-type">多选</span><span class="question-points">6分</span></div><div class="question-body">告知客户寄回商品时，必须同步说明的注意事项有？</div><div class="options"><div class="option" data-value="A"><span class="option-circle"></span> A.  不要寄顺丰和京东</div><div class="option" data-value="B"><span class="option-circle"></span> B.  不支持到付</div><div class="option" data-value="C"><span class="option-circle"></span> C.  包裹内放纸条写订单号</div><div class="option" data-value="D"><span class="option-circle"></span> D.  保留支付截图，寄出后发送快递单号</div><div class="option" data-value="E"><span class="option-circle"></span> E.  必须发顺丰空运</div></div><div class="result-indicator" data-answer="A,B,C,D。寄回注意事项：不要寄顺丰/京东（报销不了）、不支持到付（仓库拒收）、放纸条写订单号、保留支付截图、寄出后发单号。"><span class="correct-answer">正确答案：A,B,C,D</span> - A,B,C,D。寄回注意事项：不要寄顺丰/京东（报销不了）、不支持到付（仓库拒收）、放纸条写订单号、保留支付截图、寄出后发单号。</div></div>
+    <!-- M5 -->
+<div class="question-card" data-correct="A,B,C,D" data-type="multi" data-points="6"><div class="question-header"><span class="question-num">5</span><span class="question-type">多选</span><span class="question-points">6分</span></div><div class="question-body">商品停产/无配件无法维修时，可提供的替代方案有？</div><div class="options"><div class="option" data-value="A"><span class="option-circle"></span> A.  以旧换新优惠</div><div class="option" data-value="B"><span class="option-circle"></span> B.  有偿回收</div><div class="option" data-value="C"><span class="option-circle"></span> C.  推荐替代/通用配件</div><div class="option" data-value="D"><span class="option-circle"></span> D.  推荐新品并提供专属优惠</div><div class="option" data-value="E"><span class="option-circle"></span> E.  直接拒绝客户</div></div><div class="result-indicator" data-answer="A,B,C,D。无法维修/停产时提供替代方案：以旧换新优惠、有偿回收、推荐替代/通用配件、推荐新品；不让客户空手而归。"><span class="correct-answer">正确答案：A,B,C,D</span> - A,B,C,D。无法维修/停产时提供替代方案：以旧换新优惠、有偿回收、推荐替代/通用配件、推荐新品；不让客户空手而归。</div></div>
+
+    <div class="section-divider">
+      第三部分：判断题（共10题，每题3分，共30分）
+      <span class="section-score">请判断对错</span>
+    </div>
+    <!-- T1 -->
+<div class="question-card" data-correct="false" data-type="judge" data-points="3"><div class="question-header"><span class="question-num">1</span><span class="question-type">判断</span><span class="question-points">3分</span></div><div class="question-body">客户催发时，客服应告知「这是平台的正常发货时效」。</div><div class="judgment-options"><button class="judgment-btn" data-value="true">&#10003; 正确</button><button class="judgment-btn" data-value="false">&#10007; 错误</button></div><div class="result-indicator" data-answer="错误。客户催发时不需要被告知「规定」，需要被理解；应表达理解并马上催促仓库优先处理。"><span class="correct-answer">正确答案：错误</span> - 错误。客户催发时不需要被告知「规定」，需要被理解；应表达理解并马上催促仓库优先处理。</div></div>
+    <!-- T2 -->
+<div class="question-card" data-correct="true" data-type="judge" data-points="3"><div class="question-header"><span class="question-num">2</span><span class="question-type">判断</span><span class="question-points">3分</span></div><div class="question-body">客户说「今天发不了」时，客服应回复「明天一早优先为您发出」，尽量缩短等待时间。</div><div class="judgment-options"><button class="judgment-btn" data-value="true">&#10003; 正确</button><button class="judgment-btn" data-value="false">&#10007; 错误</button></div><div class="result-indicator" data-answer="正确。用「明天一早优先发」替代「今天发不了」，给客户明确的承诺和希望。"><span class="correct-answer">正确答案：正确</span> - 正确。用「明天一早优先发」替代「今天发不了」，给客户明确的承诺和希望。</div></div>
+    <!-- T3 -->
+<div class="question-card" data-correct="false" data-type="judge" data-points="3"><div class="question-header"><span class="question-num">3</span><span class="question-type">判断</span><span class="question-points">3分</span></div><div class="question-body">已发货订单改址，客服可以承诺100%成功。</div><div class="judgment-options"><button class="judgment-btn" data-value="true">&#10003; 正确</button><button class="judgment-btn" data-value="false">&#10007; 错误</button></div><div class="result-indicator" data-answer="错误。已发货订单改址不承诺100%成功，应告知客户可能延迟1-2天，改址失败时提供拒收重拍+保留优惠的备选方案。"><span class="correct-answer">正确答案：错误</span> - 错误。已发货订单改址不承诺100%成功，应告知客户可能延迟1-2天，改址失败时提供拒收重拍+保留优惠的备选方案。</div></div>
+    <!-- T4 -->
+<div class="question-card" data-correct="false" data-type="judge" data-points="3"><div class="question-header"><span class="question-num">4</span><span class="question-type">判断</span><span class="question-points">3分</span></div><div class="question-body">物流停滞时，客服应说「这是快递的问题，我们也没办法」。</div><div class="judgment-options"><button class="judgment-btn" data-value="true">&#10003; 正确</button><button class="judgment-btn" data-value="false">&#10007; 错误</button></div><div class="result-indicator" data-answer="错误。客户需要的是解决问题，而不是听责任归属；应表达理解并马上联系快递公司催促处理。"><span class="correct-answer">正确答案：错误</span> - 错误。客户需要的是解决问题，而不是听责任归属；应表达理解并马上联系快递公司催促处理。</div></div>
+    <!-- T5 -->
+<div class="question-card" data-correct="false" data-type="judge" data-points="3"><div class="question-header"><span class="question-num">5</span><span class="question-type">判断</span><span class="question-points">3分</span></div><div class="question-body">订单已揽收后，仍可更改快递为顺丰。</div><div class="judgment-options"><button class="judgment-btn" data-value="true">&#10003; 正确</button><button class="judgment-btn" data-value="false">&#10007; 错误</button></div><div class="result-indicator" data-answer="错误。订单已揽收后无法更改快递，应提供替代方案：联系快递加急催派、提供网点自取、酌情申请心意补偿。"><span class="correct-answer">正确答案：错误</span> - 错误。订单已揽收后无法更改快递，应提供替代方案：联系快递加急催派、提供网点自取、酌情申请心意补偿。</div></div>
+    <!-- T6 -->
+<div class="question-card" data-correct="false" data-type="judge" data-points="3"><div class="question-header"><span class="question-num">6</span><span class="question-type">判断</span><span class="question-points">3分</span></div><div class="question-body">客户说「不想要了」，客服应直接同意退款，不做任何挽留。</div><div class="judgment-options"><button class="judgment-btn" data-value="true">&#10003; 正确</button><button class="judgment-btn" data-value="false">&#10007; 错误</button></div><div class="result-indicator" data-answer="错误。客户说「不想要了」应先做一次挽留（针对原因提供方案），客户坚持2次以上或情绪激动时再快速处理退款。"><span class="correct-answer">正确答案：错误</span> - 错误。客户说「不想要了」应先做一次挽留（针对原因提供方案），客户坚持2次以上或情绪激动时再快速处理退款。</div></div>
+    <!-- T7 -->
+<div class="question-card" data-correct="true" data-type="judge" data-points="3"><div class="question-header"><span class="question-num">7</span><span class="question-type">判断</span><span class="question-points">3分</span></div><div class="question-body">质量问题换货，往返运费由商家承担。</div><div class="judgment-options"><button class="judgment-btn" data-value="true">&#10003; 正确</button><button class="judgment-btn" data-value="false">&#10007; 错误</button></div><div class="result-indicator" data-answer="正确。质量问题/发错货换货，往返运费由商家承担（客户垫付→凭截图报销，或直接安排上门取件），这是标准动作。"><span class="correct-answer">正确答案：正确</span> - 正确。质量问题/发错货换货，往返运费由商家承担（客户垫付→凭截图报销，或直接安排上门取件），这是标准动作。</div></div>
+    <!-- T8 -->
+<div class="question-card" data-correct="false" data-type="judge" data-points="3"><div class="question-header"><span class="question-num">8</span><span class="question-type">判断</span><span class="question-points">3分</span></div><div class="question-body">寄回商品可以发顺丰到付。</div><div class="judgment-options"><button class="judgment-btn" data-value="true">&#10003; 正确</button><button class="judgment-btn" data-value="false">&#10007; 错误</button></div><div class="result-indicator" data-answer="错误。寄回商品不要寄顺丰/京东（运费高报销不了），且不支持到付，到付包裹仓库会拒收。"><span class="correct-answer">正确答案：错误</span> - 错误。寄回商品不要寄顺丰/京东（运费高报销不了），且不支持到付，到付包裹仓库会拒收。</div></div>
+    <!-- T9 -->
+<div class="question-card" data-correct="false" data-type="judge" data-points="3"><div class="question-header"><span class="question-num">9</span><span class="question-type">判断</span><span class="question-points">3分</span></div><div class="question-body">商品过保后，客服应说「过保了修不了」。</div><div class="judgment-options"><button class="judgment-btn" data-value="true">&#10003; 正确</button><button class="judgment-btn" data-value="false">&#10007; 错误</button></div><div class="result-indicator" data-answer="错误。过保不等于不能修，应提供付费维修服务，先报价客户确认后再执行；无法维修时提供替代方案。"><span class="correct-answer">正确答案：错误</span> - 错误。过保不等于不能修，应提供付费维修服务，先报价客户确认后再执行；无法维修时提供替代方案。</div></div>
+    <!-- T10 -->
+<div class="question-card" data-correct="true" data-type="judge" data-points="3"><div class="question-header"><span class="question-num">10</span><span class="question-type">判断</span><span class="question-points">3分</span></div><div class="question-body">质保期内非人为损坏，商家应主动说「免费处理」，不要让客户问才说。</div><div class="judgment-options"><button class="judgment-btn" data-value="true">&#10003; 正确</button><button class="judgment-btn" data-value="false">&#10007; 错误</button></div><div class="result-indicator" data-answer="正确。质保期内非人为损坏，商家应主动安排免费维修或补发配件并承担运费，主动说「免费」，不要让客户问才说。"><span class="correct-answer">正确答案：正确</span> - 正确。质保期内非人为损坏，商家应主动安排免费维修或补发配件并承担运费，主动说「免费」，不要让客户问才说。</div></div>
+
+  </main>
+
+  <!-- Submit Bar -->
+  <div class="submit-bar">
+    <button class="btn btn-primary" id="submitBtn" onclick="submitExam()">提交试卷</button>
+  </div>
+
+  <footer>
+    <p>本试卷严格依据内部培训文档编制</p>
+  </footer>
+</div>
+
+<script>
+// 全局考试名称（固定为本套试卷名称，避免被服务器默认名称覆盖）
+var examName = '售后SOP考试';
+
+(function() {
+  // ====== Option click for single choice ======
+  document.querySelectorAll('.question-card[data-type="single"]').forEach(function(card) {
+    var options = card.querySelectorAll('.option');
+    options.forEach(function(opt) {
+      opt.addEventListener('click', function() {
+        options.forEach(function(o) { o.classList.remove('selected'); });
+        opt.classList.add('selected');
+        card.dataset.userAnswer = opt.dataset.value;
+      });
+    });
+  });
+
+  // ====== Option click for multi choice ======
+  document.querySelectorAll('.question-card[data-type="multi"]').forEach(function(card) {
+    var options = card.querySelectorAll('.option');
+    options.forEach(function(opt) {
+      opt.addEventListener('click', function() {
+        opt.classList.toggle('selected');
+        var selected = [];
+        options.forEach(function(o) {
+          if (o.classList.contains('selected')) selected.push(o.dataset.value);
+        });
+        card.dataset.userAnswer = selected.join(',');
+      });
+    });
+  });
+
+  // ====== Judgment button click ======
+  document.querySelectorAll('.question-card[data-type="judge"]').forEach(function(card) {
+    var btns = card.querySelectorAll('.judgment-btn');
+    btns.forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        btns.forEach(function(b) {
+          b.classList.remove('selected-true', 'selected-false');
+        });
+        if (btn.dataset.value === 'true') {
+          btn.classList.add('selected-true');
+        } else {
+          btn.classList.add('selected-false');
+        }
+        card.dataset.userAnswer = btn.dataset.value;
+      });
+    });
+  });
+})();
+
+// ====== Submit Exam ======
+function submitExam() {
+  var name = document.getElementById('nameInput').value.trim();
+  var empId = document.getElementById('empIdInput').value.trim();
+
+  // Validate name and employee ID
+  var nameInput = document.getElementById('nameInput');
+  var empIdInput = document.getElementById('empIdInput');
+  nameInput.classList.remove('error');
+  empIdInput.classList.remove('error');
+
+  if (!name) {
+    nameInput.classList.add('error');
+    nameInput.focus();
+    alert('请输入您的姓名！');
+    return;
+  }
+  if (!empId) {
+    empIdInput.classList.add('error');
+    empIdInput.focus();
+    alert('请输入您的手机号！');
+    return;
+  }
+
+  var submitBtn = document.getElementById('submitBtn');
+  submitBtn.disabled = true;
+  submitBtn.textContent = '判卷中...';
+
+  // Grade exam
+  var result = gradeExam();
+
+  // Show result modal
+  showResult(result, name, empId);
+
+  // Submit to server
+  submitToServer(result, name, empId);
+
+  submitBtn.disabled = false;
+  submitBtn.textContent = '提交试卷';
+}
+
+// ====== Grade Exam ======
+function gradeExam() {
+  var totalScore = 0;
+  var singleScore = 0;
+  var multiScore = 0;
+  var judgeScore = 0;
+  var detail = [];
+
+  // Grade single choice questions
+  var singleCards = document.querySelectorAll('.question-card[data-type="single"]');
+  singleCards.forEach(function(card) {
+    var points = parseInt(card.dataset.points);
+    var correct = card.dataset.correct;
+    var userAnswer = card.dataset.userAnswer || '';
+    var isCorrect = userAnswer === correct;
+
+    card.classList.remove('correct', 'wrong', 'unanswered');
+    var indicator = card.querySelector('.result-indicator');
+
+    if (userAnswer === '') {
+      card.classList.add('unanswered');
+      if (indicator) indicator.classList.add('show');
+      detail.push('第' + getQuestionNum(card) + '题（单选）：未作答，正确答案' + correct + '，得0分');
+    } else if (isCorrect) {
+      card.classList.add('correct');
+      singleScore += points;
+      totalScore += points;
+      if (indicator) indicator.classList.add('show');
+      detail.push('第' + getQuestionNum(card) + '题（单选）：回答' + userAnswer + '，正确，得' + points + '分');
+    } else {
+      card.classList.add('wrong');
+      if (indicator) indicator.classList.add('show');
+      detail.push('第' + getQuestionNum(card) + '题（单选）：回答' + userAnswer + '，正确答案' + correct + '，得0分');
+    }
+  });
+
+  // Grade multi choice questions
+  var multiCards = document.querySelectorAll('.question-card[data-type="multi"]');
+  multiCards.forEach(function(card) {
+    var points = parseInt(card.dataset.points);
+    var correct = card.dataset.correct.split(',').sort().join(',');
+    var userAnswer = card.dataset.userAnswer || '';
+    var userSorted = userAnswer ? userAnswer.split(',').sort().join(',') : '';
+    var isCorrect = userSorted === correct;
+
+    card.classList.remove('correct', 'wrong', 'unanswered');
+    var indicator = card.querySelector('.result-indicator');
+
+    if (userAnswer === '') {
+      card.classList.add('unanswered');
+      if (indicator) indicator.classList.add('show');
+      detail.push('第' + getQuestionNum(card) + '题（多选）：未作答，正确答案' + card.dataset.correct + '，得0分');
+    } else if (isCorrect) {
+      card.classList.add('correct');
+      multiScore += points;
+      totalScore += points;
+      if (indicator) indicator.classList.add('show');
+      detail.push('第' + getQuestionNum(card) + '题（多选）：回答' + userAnswer + '，全对，得' + points + '分');
+    } else {
+      // Partial scoring: check if all selected are correct (subset but not all)
+      var userArr = userAnswer.split(',');
+      var correctArr = card.dataset.correct.split(',');
+      var allSelectedCorrect = userArr.every(function(v) { return correctArr.indexOf(v) >= 0; });
+      var isPartial = allSelectedCorrect && userArr.length < correctArr.length;
+
+      if (isPartial) {
+        card.classList.add('correct');
+        var partialPoints = Math.floor(points / 2);
+        multiScore += partialPoints;
+        totalScore += partialPoints;
+        if (indicator) indicator.classList.add('show');
+        detail.push('第' + getQuestionNum(card) + '题（多选）：回答' + userAnswer + '，部分正确（少选），得' + partialPoints + '分');
+      } else {
+        card.classList.add('wrong');
+        if (indicator) indicator.classList.add('show');
+        detail.push('第' + getQuestionNum(card) + '题（多选）：回答' + userAnswer + '，正确答案' + card.dataset.correct + '，得0分');
+      }
+    }
+  });
+
+  // Grade judgment questions
+  var judgeCards = document.querySelectorAll('.question-card[data-type="judge"]');
+  judgeCards.forEach(function(card) {
+    var points = parseInt(card.dataset.points);
+    var correct = card.dataset.correct;
+    var userAnswer = card.dataset.userAnswer || '';
+    var isCorrect = userAnswer === correct;
+
+    card.classList.remove('correct', 'wrong', 'unanswered');
+    var indicator = card.querySelector('.result-indicator');
+
+    if (userAnswer === '') {
+      card.classList.add('unanswered');
+      if (indicator) indicator.classList.add('show');
+      detail.push('第' + getQuestionNum(card) + '题（判断）：未作答，正确答案' + (correct === 'true' ? '正确' : '错误') + '，得0分');
+    } else if (isCorrect) {
+      card.classList.add('correct');
+      judgeScore += points;
+      totalScore += points;
+      if (indicator) indicator.classList.add('show');
+      detail.push('第' + getQuestionNum(card) + '题（判断）：回答' + (userAnswer === 'true' ? '正确' : '错误') + '，正确，得' + points + '分');
+    } else {
+      card.classList.add('wrong');
+      if (indicator) indicator.classList.add('show');
+      detail.push('第' + getQuestionNum(card) + '题（判断）：回答' + (userAnswer === 'true' ? '正确' : '错误') + '，正确答案' + (correct === 'true' ? '正确' : '错误') + '，得0分');
+    }
+  });
+
+  // 在每题头部显示得分/总分
+  document.querySelectorAll('.question-card').forEach(function(card) {
+    var ptsSpan = card.querySelector('.question-points');
+    if (!ptsSpan) return;
+    var maxPoints = parseInt(card.dataset.points) || 0;
+    var score = card.classList.contains('correct') ? maxPoints : 0;
+    ptsSpan.textContent = score + '/' + maxPoints + '分';
+  });
+
+  // 收集全部题目的题干/选项/正确答案/解析，追加到答题详情供PDF成绩单完整展示
+  var bank = [];
+  document.querySelectorAll('.question-card').forEach(function(card) {
+    var bodyEl = card.querySelector('.question-body');
+    var qText = bodyEl ? bodyEl.textContent.trim() : '';
+    var opts = [];
+    card.querySelectorAll('.options .option').forEach(function(o) {
+      opts.push(o.textContent.replace(/^\s+/, '').trim());
+    });
+    var ansEl = card.querySelector('.result-indicator');
+    var answer = ansEl ? (ansEl.getAttribute('data-answer') || ansEl.textContent.trim()) : '';
+    bank.push({
+      n: getQuestionNum(card),
+      t: card.dataset.type,
+      q: qText,
+      o: opts,
+      a: answer
+    });
+  });
+  var bankStr = '<题库>' + encodeURIComponent(JSON.stringify(bank)) + '</题库>';
+
+  var baseDetail = detail.join('；');
+  return {
+    totalScore: totalScore,
+    singleScore: singleScore,
+    multiScore: multiScore,
+    judgeScore: judgeScore,
+    detail: baseDetail + bankStr
+  };
+}
+
+// ====== Get question number ======
+function getQuestionNum(card) {
+  var numEl = card.querySelector('.question-num');
+  return numEl ? numEl.textContent : '?';
+}
+
+// ====== Show Result Modal ======
+function showResult(result, name, empId) {
+  var overlay = document.getElementById('resultOverlay');
+  var icon = document.getElementById('resultIcon');
+  var title = document.getElementById('resultTitle');
+  var totalScore = document.getElementById('resultTotalScore');
+  var passBadge = document.getElementById('resultPassBadge');
+  var singleScore = document.getElementById('resultSingle');
+  var multiScore = document.getElementById('resultMulti');
+  var judgeScore = document.getElementById('resultJudge');
+  var rankingBtn = document.getElementById('rankingBtn');
+
+  totalScore.innerHTML = result.totalScore + ' <span class="unit">分</span>';
+  singleScore.innerHTML = result.singleScore + ' <span class="max">/ 40</span>';
+  multiScore.innerHTML = result.multiScore + ' <span class="max">/ 30</span>';
+  judgeScore.innerHTML = result.judgeScore + ' <span class="max">/ 30</span>';
+
+  var passed = result.totalScore >= 80;
+  if (passed) {
+    icon.className = 'icon pass';
+  icon.textContent = '\u2713';
+    title.textContent = '恭喜通过！';
+    passBadge.className = 'pass-badge pass';
+    passBadge.textContent = '及格 (' + result.totalScore + '/100)';
+  } else {
+    icon.className = 'icon fail';
+    icon.textContent = '\u2717';
+    title.textContent = '未通过';
+    passBadge.className = 'pass-badge fail';
+    passBadge.textContent = '不及格 (' + result.totalScore + '/100)';
+  }
+
+  overlay.classList.add('show');
+  rankingBtn.style.display = 'none';
+}
+
+// ====== Submit to Server ======
+function submitToServer(result, name, empId) {
+  var submitStatus = document.getElementById('submitStatus');
+  submitStatus.innerHTML = '<div style="text-align:center;padding:0.5rem;"><span class="loading-spinner"></span>正在提交成绩...</div>';
+
+  var payload = {
+    name: name,
+    employeeId: empId,
+    testType: 'A卷',
+    examName: examName,
+    totalScore: result.totalScore,
+    singleScore: result.singleScore,
+    multiScore: result.multiScore,
+    judgeScore: result.judgeScore,
+    detail: result.detail
+  };
+
+  var xhr = new XMLHttpRequest();
+  xhr.open('POST', '/submit', true);
+  xhr.setRequestHeader('Content-Type', 'application/json');
+  xhr.timeout = 90000;
+
+  xhr.onload = function() {
+    if (xhr.status >= 200 && xhr.status < 300) {
+      try {
+        var resp = JSON.parse(xhr.responseText);
+        if (resp.ok) {
+          submitStatus.innerHTML = '<div style="color:var(--success);font-weight:600;padding:0.5rem;">提交成功！</div>';
+          document.getElementById('rankingBtn').style.display = 'inline-block';
+        } else {
+          submitStatus.innerHTML = '<div class="error-msg">提交失败：' + (resp.error || '未知错误') + '</div>';
+        }
+      } catch (e) {
+        submitStatus.innerHTML = '<div class="error-msg">提交成功（服务器响应解析异常）</div>';
+        document.getElementById('rankingBtn').style.display = 'inline-block';
+      }
+    } else {
+      submitStatus.innerHTML = '<div class="error-msg">提交失败，状态码：' + xhr.status + '。您可截图保存成绩。</div>';
+    }
+  };
+
+  xhr.onerror = function() {
+    submitStatus.innerHTML = '<div class="error-msg">提交失败，无法连接到服务器。您可截图保存成绩。</div>';
+  };
+
+  xhr.ontimeout = function() {
+    submitStatus.innerHTML = '<div class="error-msg">提交超时，请检查服务器是否启动。您可截图保存成绩。</div>';
+  };
+
+  xhr.send(JSON.stringify(payload));
+}
+
+// ====== Close Result Modal ======
+function closeResult() {
+  document.getElementById('resultOverlay').classList.remove('show');
+}
+
+// ====== Open Ranking ======
+var rankingTestType = 'A卷';
+
+function openRanking(testType) {
+  if (testType) {
+    rankingTestType = testType;
+  }
+  document.getElementById('rankingOverlay').classList.add('show');
+  var content = document.getElementById('rankingContent');
+  content.innerHTML = '<div style="text-align:center;padding:1.5rem;"><span class="loading-spinner"></span>加载中...</div>';
+
+  var xhr = new XMLHttpRequest();
+  var url = '/ranking?testType=' + encodeURIComponent(rankingTestType) + '&examName=' + encodeURIComponent(examName);
+  xhr.open('GET', url, true);
+  xhr.timeout = 90000;
+
+  xhr.onload = function() {
+    if (xhr.status >= 200 && xhr.status < 300) {
+      try {
+        var resp = JSON.parse(xhr.responseText);
+        if (resp.ok && resp.data && resp.data.records) {
+          renderRanking(resp.data.records);
+        } else {
+          content.innerHTML = '<div class="error-msg">暂无排行榜数据</div>';
+        }
+      } catch (e) {
+        content.innerHTML = '<div class="error-msg">数据解析失败</div>';
+      }
+    } else {
+      content.innerHTML = '<div class="error-msg">获取排行榜失败，状态码：' + xhr.status + '</div>';
+    }
+  };
+
+  xhr.onerror = function() {
+    content.innerHTML = '<div class="error-msg">无法连接到服务器，请确保中继服务已启动</div>';
+  };
+
+  xhr.ontimeout = function() {
+    content.innerHTML = '<div class="error-msg">请求超时，请稍后重试</div>';
+  };
+
+  xhr.send();
+}
+
+// ====== Render Ranking Table ======
+function renderRanking(records) {
+  var content = document.getElementById('rankingContent');
+
+  if (!records || records.length === 0) {
+    content.innerHTML = '<div style="text-align:center;padding:1.5rem;color:var(--muted);">暂无考试成绩记录</div>';
+    return;
+  }
+
+  var aActive = rankingTestType === 'A卷' ? 'btn-primary' : 'btn-outline';
+  var bActive = rankingTestType === 'B卷' ? 'btn-primary' : 'btn-outline';
+
+  var html = '<div style="text-align:center;margin-bottom:1rem;">';
+  html += '<button class="btn ' + aActive + '" style="margin-right:0.5rem;padding:0.4rem 1.2rem;font-size:0.85rem;" onclick="openRanking(\'A卷\')">A卷排名</button>';
+  html += '<button class="btn ' + bActive + '" style="padding:0.4rem 1.2rem;font-size:0.85rem;" onclick="openRanking(\'B卷\')">B卷排名</button>';
+  html += '</div>';
+
+  html += '<table class="ranking-table">';
+  html += '<thead><tr><th>排名</th><th>姓名</th><th>手机号</th><th>总分</th><th>状态</th></tr></thead><tbody>';
+
+  records.forEach(function(record, index) {
+    var rank = index + 1;
+    var medalClass = 'normal';
+    var medalHtml = rank;
+
+    if (rank === 1) {
+      medalClass = 'gold';
+      medalHtml = '1';
+    } else if (rank === 2) {
+      medalClass = 'silver';
+      medalHtml = '2';
+    } else if (rank === 3) {
+      medalClass = 'bronze';
+      medalHtml = '3';
+    }
+
+    var passStatus = (record.totalScore >= 80) ? '<span class="rank-pass">及格</span>' : '<span class="rank-fail">不及格</span>';
+    // Use the passStatus from record if available
+    if (record.passStatus === '及格') {
+      passStatus = '<span class="rank-pass">及格</span>';
+    } else if (record.passStatus === '不及格') {
+      passStatus = '<span class="rank-fail">不及格</span>';
+    }
+
+    html += '<tr>';
+    html += '<td><span class="rank-medal ' + medalClass + '">' + medalHtml + '</span></td>';
+    html += '<td>' + escapeHtml(record.name) + '</td>';
+    html += '<td>' + escapeHtml(record.employeeId) + '</td>';
+    html += '<td><strong>' + record.totalScore + '</strong></td>';
+    html += '<td>' + passStatus + '</td>';
+    html += '</tr>';
+  });
+
+  html += '</tbody></table>';
+  content.innerHTML = html;
+}
+
+// ====== Close Ranking ======
+function closeRanking() {
+  document.getElementById('rankingOverlay').classList.remove('show');
+}
+
+// ====== Escape HTML ======
+function escapeHtml(str) {
+  if (!str) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
+}
+
+// ====== Close modals on overlay click ======
+document.getElementById('resultOverlay').addEventListener('click', function(e) {
+  if (e.target === this) closeResult();
+});
+document.getElementById('rankingOverlay').addEventListener('click', function(e) {
+  if (e.target === this) closeRanking();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>产品知识库考试（B卷）</title>
+<style>
+  :root {
+    --primary: #0ea5e9;
+    --primary-dark: #0284c7;
+    --primary-light: #e0f2fe;
+    --success: #059669;
+    --success-bg: #ecfdf5;
+    --danger: #dc2626;
+    --danger-bg: #fef2f2;
+    --warning: #d97706;
+    --warning-bg: #fffbeb;
+    --bg: #ffffff;
+    --bg2: #f8fafc;
+    --ink: #1e293b;
+    --muted: #64748b;
+    --rule: #e2e8f0;
+    --font: 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif;
+    --max: 920px;
+    --radius: 10px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 16px; scroll-behavior: smooth; }
+  body {
+    font-family: var(--font);
+    color: var(--ink);
+    background: #f1f5f9;
+    line-height: 1.7;
+    padding: 1.5rem;
+    min-height: 100vh;
+  }
+  .container { max-width: var(--max); margin: 0 auto; }
+
+  .exam-header {
+    background: linear-gradient(135deg, #0f766e 0%, #0ea5e9 55%, #0284c7 100%);
+    color: #fff;
+    padding: 2.5rem 2rem;
+    border-radius: var(--radius);
+    margin-bottom: 1.5rem;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(14,165,233,0.25);
+  }
+  .exam-header h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+    letter-spacing: 0.05em;
+  }
+  .exam-header .subtitle {
+    font-size: 0.95rem;
+    opacity: 0.85;
+    margin-bottom: 1.2rem;
+  }
+  .exam-meta {
+    display: flex;
+    justify-content: center;
+    gap: 1.6rem;
+    flex-wrap: wrap;
+    font-size: 0.85rem;
+    opacity: 0.9;
+  }
+  .exam-meta span { display: flex; align-items: center; gap: 0.3rem; }
+
+  .info-section {
+    background: var(--bg);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    padding: 1.5rem 2rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  }
+  .info-section h2 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+  }
+  .info-field label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 0.35rem;
+    font-weight: 500;
+  }
+  .info-field input {
+    width: 100%;
+    padding: 0.6rem 0.8rem;
+    border: 1.5px solid var(--rule);
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-family: var(--font);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+    background: var(--bg2);
+  }
+  .info-field input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(14,165,233,0.12);
+  }
+  .info-field input.error {
+    border-color: var(--danger);
+    box-shadow: 0 0 0 3px rgba(220,38,38,0.12);
+  }
+
+  .score-overview {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .score-card {
+    background: var(--bg);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    padding: 1.2rem;
+    text-align: center;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  }
+  .score-card .label { font-size: 0.85rem; color: var(--muted); font-weight: 500; }
+  .score-card .value { font-size: 2rem; font-weight: 800; color: var(--primary); }
+  .score-card .unit { font-size: 0.8rem; color: var(--muted); }
+
+  .section-divider {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    border-left: 4px solid var(--primary);
+    padding: 0.85rem 1.2rem;
+    border-radius: 6px;
+    font-weight: 700;
+    margin: 1.5rem 0 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .section-divider .section-score { font-size: 0.85rem; font-weight: 500; opacity: 0.85; }
+
+  .question-card {
+    background: var(--bg);
+    border: 1.5px solid var(--rule);
+    border-radius: 8px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 0.85rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+  }
+  .question-card:hover { border-color: #7dd3fc; }
+  .question-card.correct { border-color: var(--success); background: var(--success-bg); }
+  .question-card.wrong { border-color: var(--danger); background: var(--danger-bg); }
+  .question-card.unanswered { border-color: var(--warning); background: var(--warning-bg); }
+  .question-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin-bottom: 0.6rem;
+  }
+  .question-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2rem;
+    height: 2rem;
+    background: var(--primary);
+    color: #fff;
+    border-radius: 50%;
+    font-size: 0.85rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .question-type {
+    font-size: 0.75rem;
+    background: var(--primary-light);
+    color: var(--primary);
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+  .question-points {
+    margin-left: auto;
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .question-body {
+    margin-left: 2.5rem;
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  .options {
+    margin: 0.6rem 0 0 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .option {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    padding: 0.45rem 0.6rem;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: background 0.15s;
+  }
+  .option:hover { background: #f1f5f9; }
+  .option-circle {
+    width: 1.2rem;
+    height: 1.2rem;
+    border: 2px solid var(--rule);
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 0.15rem;
+    position: relative;
+    transition: border-color 0.2s;
+  }
+  .option-circle::after {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 0.55rem; height: 0.55rem;
+    border-radius: 50%;
+    background: var(--primary);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .option.selected .option-circle { border-color: var(--primary); }
+  .option.selected .option-circle::after { opacity: 1; }
+
+  .fill-answer-area {
+    margin: 0.7rem 0 0 2.5rem;
+  }
+  .fill-input {
+    width: 100%;
+    max-width: 420px;
+    padding: 0.6rem 0.9rem;
+    border: 1.5px solid var(--rule);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-family: var(--font);
+    background: var(--bg2);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .fill-input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(14,165,233,0.12);
+    background: #fff;
+  }
+  .fill-input.correct-input { border-color: var(--success); }
+  .fill-input.wrong-input { border-color: var(--danger); }
+
+  .result-indicator {
+    margin-left: 2.5rem;
+    margin-top: 0.5rem;
+    padding: 0.5rem 0.8rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    display: none;
+  }
+  .result-indicator.show { display: block; }
+  .result-indicator.correct { background: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; }
+  .result-indicator.wrong { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+  .result-indicator .correct-answer { font-weight: 600; color: var(--primary-dark); }
+
+  .submit-bar {
+    position: sticky;
+    bottom: 0;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid var(--rule);
+    padding: 1rem 1.5rem;
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    z-index: 100;
+    margin-top: 2rem;
+    border-radius: var(--radius) var(--radius) 0 0;
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.06);
+  }
+  .btn {
+    padding: 0.65rem 1.8rem;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: var(--font);
+  }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(14,165,233,0.3); }
+  .btn-primary:disabled { background: #7dd3fc; cursor: not-allowed; transform: none; box-shadow: none; }
+  .btn-outline { background: transparent; color: var(--primary); border: 2px solid var(--primary); }
+  .btn-outline:hover { background: var(--primary-light); }
+  .btn-success { background: var(--success); color: #fff; }
+  .btn-success:hover { background: #047857; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(5,150,105,0.3); }
+
+  .result-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 200;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+  }
+  .result-overlay.show { display: flex; }
+  .result-modal {
+    background: var(--bg);
+    border-radius: 16px;
+    padding: 2.5rem;
+    max-width: 520px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    animation: modalIn 0.3s ease;
+  }
+  @keyframes modalIn {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  .result-modal .icon {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+  .result-modal .icon.pass { background: #d1fae5; color: var(--success); }
+  .result-modal .icon.fail { background: #fee2e2; color: var(--danger); }
+  .result-modal h2 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+  .result-modal .total-score { font-size: 3rem; font-weight: 800; color: var(--primary); margin: 0.5rem 0; }
+  .result-modal .total-score .unit { font-size: 1.2rem; font-weight: 400; }
+  .result-modal .pass-badge {
+    display: inline-block;
+    padding: 0.25rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+  }
+  .pass-badge.pass { background: #d1fae5; color: #065f46; }
+  .pass-badge.fail { background: #fee2e2; color: #991b1b; }
+  .result-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+    margin: 1.2rem 0;
+  }
+  .result-detail-item {
+    background: var(--bg2);
+    border-radius: 8px;
+    padding: 0.8rem 0.5rem;
+    border: 1px solid var(--rule);
+  }
+  .result-detail-item .dlabel { font-size: 0.78rem; color: var(--muted); }
+  .result-detail-item .dvalue { font-size: 1.2rem; font-weight: 700; color: var(--primary); }
+  .result-detail-item .dvalue .max { font-size: 0.85rem; font-weight: 400; color: var(--muted); }
+  .result-modal .actions { display: flex; justify-content: center; gap: 0.75rem; margin-top: 1.2rem; }
+
+  .ranking-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 300;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+  }
+  .ranking-overlay.show { display: flex; }
+  .ranking-modal {
+    background: var(--bg);
+    border-radius: 16px;
+    padding: 2rem;
+    max-width: 560px;
+    width: 100%;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    animation: modalIn 0.3s ease;
+  }
+  .ranking-modal h2 { font-size: 1.3rem; margin-bottom: 1.2rem; text-align: center; color: var(--primary); }
+  .ranking-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  .ranking-table th {
+    background: var(--bg2);
+    padding: 0.6rem 0.8rem;
+    text-align: left;
+    font-weight: 700;
+    border-bottom: 2px solid var(--rule);
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  .ranking-table td { padding: 0.6rem 0.8rem; border-bottom: 1px solid var(--rule); }
+  .ranking-table tr:hover { background: var(--bg2); }
+  .rank-medal {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 28px; height: 28px; border-radius: 50%;
+    font-weight: 700; font-size: 0.85rem;
+  }
+  .rank-medal.gold { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; }
+  .rank-medal.silver { background: linear-gradient(135deg, #9ca3af, #6b7280); color: #fff; }
+  .rank-medal.bronze { background: linear-gradient(135deg, #b45309, #92400e); color: #fff; }
+  .rank-medal.normal { background: var(--bg2); color: var(--muted); }
+  .rank-pass { color: var(--success); font-weight: 600; }
+  .rank-fail { color: var(--danger); }
+
+  .ranking-close-btn {
+    display: block;
+    margin: 1rem auto 0;
+    padding: 0.5rem 1.5rem;
+    border: 1.5px solid var(--rule);
+    border-radius: 6px;
+    background: var(--bg);
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-family: var(--font);
+    color: var(--muted);
+    transition: all 0.2s;
+  }
+  .ranking-close-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+  .loading-spinner {
+    display: inline-block;
+    width: 20px; height: 20px;
+    border: 2px solid var(--rule);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+    margin-right: 0.5rem;
+    vertical-align: middle;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .error-msg { color: var(--danger); font-size: 0.85rem; padding: 0.5rem; text-align: center; }
+  footer { text-align: center; font-size: 0.8rem; color: var(--muted); padding: 1.5rem 0; margin-top: 1rem; }
+
+  @media (max-width: 768px) {
+    body { padding: 0.8rem; }
+    .score-overview { grid-template-columns: repeat(2, 1fr); gap: 0.5rem; }
+    .score-card { padding: 0.7rem 0.4rem; }
+    .score-card .value { font-size: 1.2rem; }
+    .info-grid { grid-template-columns: 1fr; }
+    .exam-meta { flex-direction: column; align-items: center; gap: 0.3rem; }
+    .question-body { margin-left: 0; }
+    .options { margin-left: 0; }
+    .fill-answer-area { margin-left: 0; }
+    .result-indicator { margin-left: 0; }
+    .exam-header { padding: 1.5rem 1rem; }
+    .exam-header h1 { font-size: 1.3rem; }
+    .result-modal { padding: 1.5rem; }
+    .ranking-modal { padding: 1.2rem; }
+    .submit-bar { flex-direction: column; align-items: center; gap: 0.5rem; }
+    .btn { width: 100%; max-width: 300px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <header class="exam-header">
+    <h1>产品知识库考试（B卷）</h1>
+    <div class="subtitle">开卷考试 · 可查阅【产品知识库】产品信息表 · 考察新客服查资料的能力与速度</div>
+    <div class="exam-meta">
+      <span>满分：100分</span>
+      <span>及格线：80分</span>
+      <span>单选题：30题 x 2分</span>
+      <span>填空题：20题 x 2分</span>
+    </div>
+  </header>
+
+  <!-- Info Section -->
+  <section class="info-section" id="infoSection">
+    <h2>考生信息</h2>
+    <div class="info-grid">
+      <div class="info-field">
+        <label for="nameInput">姓名 <span style="color:var(--danger)">*</span></label>
+        <input type="text" id="nameInput" placeholder="请输入您的姓名" autocomplete="name">
+      </div>
+      <div class="info-field">
+        <label for="empIdInput">手机号 <span style="color:var(--danger)">*</span></label>
+        <input type="text" id="empIdInput" placeholder="请输入您的手机号" autocomplete="off">
+      </div>
+    </div>
+  </section>
+
+  <!-- Score Overview -->
+  <div class="score-overview" id="scoreOverview">
+    <div class="score-card">
+      <div class="label">单选题</div>
+      <div class="value">60</div>
+      <div class="unit">分（30题 x 2分）</div>
+    </div>
+    <div class="score-card">
+      <div class="label">填空题</div>
+      <div class="value">40</div>
+      <div class="unit">分（20题 x 2分）</div>
+    </div>
+  </div>
+
+  <!-- Result Modal -->
+  <div class="result-overlay" id="resultOverlay">
+    <div class="result-modal">
+      <div class="icon" id="resultIcon">&#10003;</div>
+      <h2 id="resultTitle">考试完成</h2>
+      <div class="total-score" id="resultTotalScore">0 <span class="unit">分</span></div>
+      <div class="pass-badge" id="resultPassBadge">及格</div>
+      <div class="result-detail-grid">
+        <div class="result-detail-item">
+          <div class="dlabel">单选题</div>
+          <div class="dvalue" id="resultSingle">0 <span class="max">/ 60</span></div>
+        </div>
+        <div class="result-detail-item">
+          <div class="dlabel">填空题</div>
+          <div class="dvalue" id="resultFill">0 <span class="max">/ 40</span></div>
+        </div>
+      </div>
+      <div id="submitStatus"></div>
+      <div class="actions">
+        <button class="btn btn-outline" onclick="closeResult()">关闭</button>
+        <button class="btn btn-success" id="rankingBtn" onclick="openRanking()" style="display:none">查看排行榜</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ranking Modal -->
+  <div class="ranking-overlay" id="rankingOverlay">
+    <div class="ranking-modal">
+      <h2>考试成绩排行榜</h2>
+      <div id="rankingContent">
+        <div style="text-align:center;padding:1.5rem;"><span class="loading-spinner"></span>加载中...</div>
+      </div>
+      <button class="ranking-close-btn" onclick="closeRanking()">关闭排行榜</button>
+    </div>
+  </div>
+
+  <main>
+    <div class="section-divider">
+      第一部分：单项选择题（共30题，每题2分，共60分）
+      <span class="section-score">请选择唯一正确答案</span>
+    </div>
+    <!-- B1 -->
+<div class="question-card" data-correct="A" data-type="single" data-points="2"><div class="question-header"><span class="question-num">1</span><span class="question-type">单选</span><span class="question-points">2分</span></div><div class="question-body">客户咨询「育丁堡YDB13电动餐椅」切换为秋千模式时的承重是多少？</div><div class="options"><div class="option" data-value="A"><span class="option-circle"></span> A.  9kg</div><div class="option" data-value="B"><span class="option-circle"></span> B.  15kg</div><div class="option" data-value="C"><span class="option-circle"></span> C.  25kg</div><div class="option" data-value="D"><span class="option-circle"></span> D.  20kg</div></div><div class="result-indicator" data-answer="A。育丁堡YDB13电动餐椅【承重-检测】餐椅承重15kg、秋千承重9kg。"><span class="correct-answer">正确答案：A</span> - A。育丁堡YDB13电动餐椅【承重-检测】餐椅承重15kg、秋千承重9kg。</div></div>
+    <!-- B2 -->
+<div class="question-card" data-correct="B" data-type="single" data-points="2"><div class="question-header"><span class="question-num">2</span><span class="question-type">单选</span><span class="question-points">2分</span></div><div class="question-body">「乐的LD02扭扭车」在加严测试下实际可承重多少？</div><div class="options"><div class="option" data-value="A"><span class="option-circle"></span> A.  50kg</div><div class="option" data-value="B"><span class="option-circle"></span> B.  100kg</div><div class="option" data-value="C"><span class="option-circle"></span> C.  25kg</div><div class="option" data-value="D"><span class="option-circle"></span> D.  20kg</div></div><div class="result-indicator" data-answer="B。乐的LD02扭扭车【承重-检测】50kg、承重-实际可达100kg，支持一大一小亲子共乘。"><span class="correct-answer">正确答案：B</span> - B。乐的LD02扭扭车【承重-检测】50kg、承重-实际可达100kg，支持一大一小亲子共乘。</div></div>
+    <!-- B3 -->
+<div class="question-card" data-correct="B" data-type="single" data-points="2"><div class="question-header"><span class="question-num">3</span><span class="question-type">单选</span><span class="question-points">2分</span></div><div class="question-body">客户咨询「柏沃BW02滑行车」适用多大年龄的儿童？</div><div class="options"><div class="option" data-value="A"><span class="option-circle"></span> A.  1-3岁</div><div class="option" data-value="B"><span class="option-circle"></span> B.  1-5岁</div><div class="option" data-value="C"><span class="option-circle"></span> C.  3-8岁</div><div class="option" data-value="D"><span class="option-circle"></span> D.  0-2岁</div></div><div class="result-indicator" data-answer="B。柏沃BW02滑行车适用年龄12-60个月（1-5岁）、身高68-110cm。"><span class="correct-answer">正确答案：B</span> - B。柏沃BW02滑行车适用年龄12-60个月（1-5岁）、身高68-110cm。</div></div>
+    <!-- B4 -->
+<div class="question-card" data-correct="C" data-type="single" data-points="2"><div class="question-header"><span class="question-num">4</span><span class="question-type">单选</span><span class="question-points">2分</span></div><div class="question-body">客户问「英氏YS04平衡车8寸」的车架是什么材质？</div><div class="options"><div class="option" data-value="A"><span class="option-circle"></span> A.  铝合金</div><div class="option" data-value="B"><span class="option-circle"></span> B.  Q195碳钢</div><div class="option" data-value="C"><span class="option-circle"></span> C.  天然白蜡木</div><div class="option" data-value="D"><span class="option-circle"></span> D.  ABS塑料</div></div><div class="result-indicator" data-answer="C。英氏YS04平衡车8寸车架材质为天然白蜡木、轮胎EVA发泡。"><span class="correct-answer">正确答案：C</span> - C。英氏YS04平衡车8寸车架材质为天然白蜡木、轮胎EVA发泡。</div></div>
+    <!-- B5 -->
+<div class="question-card" data-correct="B" data-type="single" data-points="2"><div class="question-header"><span class="question-num">5</span><span class="question-type">单选</span><span class="question-points">2分</span></div><div class="question-body">客户咨询「迪士尼DST08二合一滑板车」适用多大年龄？</div><div class="options"><div class="option" data-value="A"><span class="option-circle"></span> A.  1-6岁</div><div class="option" data-value="B"><span class="option-circle"></span> B.  2-13岁</div><div class="option" data-value="C"><span class="option-circle"></span> C.  3-10岁</div><div class="option" data-value="D"><span class="option-circle"></span> D.  0-3岁</div></div><div class="result-indicator" data-answer="B。迪士尼DST08二合一滑板车适用年龄2-13岁（平衡车1-3岁、滑板车3-12岁）。"><span class="correct-answer">正确答案：B</span> - B。迪士尼DST08二合一滑板车适用年龄2-13岁（平衡车1-3岁、滑板车3-12岁）。</div></div>
+    <!-- B6 -->
+<div class="question-card" data-correct="A" data-type="single" data-points="2"><div class="question-header"><span class="question-num">6</span><span class="question-type">单选</span><span class="question-points">2分</span></div><div class="question-body">客户问「天生骑手QS04滑行车」产品标注的实际最大承重是多少？</div><div class="options"><div class="option" data-value="A"><span class="option-circle"></span> A.  20kg</div><div class="option" data-value="B"><span class="option-circle"></span> B.  25kg</div><div class="option" data-value="C"><span class="option-circle"></span> C.  35kg</div><div class="option" data-value="D"><span class="option-circle"></span> D.  30kg</div></div><div class="result-indicator" data-answer="A。天生骑手QS04滑行车【承重-检测】最大25kg、【承重-实际】20kg，限一名孩子使用。"><span class="correct-answer">正确答案：A</span> - A。天生骑手QS04滑行车【承重-检测】最大25kg、【承重-实际】20kg，限一名孩子使用。</div></div>
+    <!-- B7 -->
+<div class="question-card" data-correct="A" data-type="single" data-points="2"><div class="question-header"><span class="question-num">7</span><span class="question-type">单选</span><span class="question-points">2分</span></div><div class="question-body">客户问「柏沃BW05平衡车8寸」不带推杆款的净重是多少？</div><div class="options"><div class="option" data-value="A"><span class="option-circle"></span> A.  2.3kg</div><div class="option" data-value="B"><span class="option-circle"></span> B.  3.6kg</div><div class="option" data-value="C"><span class="option-circle"></span> C.  1.8kg</div><div class="option" data-value="D"><span class="option-circle"></span> D.  4.2kg</div></div><div class="result-indicator" data-answer="A。柏沃BW05平衡车8寸不带推杆款2.3公斤、带推杆款3.6公斤。"><span class="correct-answer">正确答案：A</span> - A。柏沃BW05平衡车8寸不带推杆款2.3公斤、带推杆款3.6公斤。</div></div>
+    <!-- B8 -->
+<div class="question-card" data-correct="C" data-type="single" data-points="2"><div class="question-header"><span class="question-num">8</span><span class="question-type">单选</span><span class="question-points">2分</span></div><div class="question-body">客户问「乐的LD08全功能滑板车」踏板模式的最大承重？</div><div class="options"><div class="option" data-value="A"><span class="option-circle"></span> A.  45KG</div><div class="option" data-value="B"><span class="option-circle"></span> B.  60KG</div><div class="option" data-value="C"><span class="option-circle"></span> C.  90KG</div><div class="option" data-value="D"><span class="option-circle"></span> D.  120KG</div></div><div class="result-indicator" data-answer="C。乐的LD08全功能滑板车踏板承重90KG、座椅承重45KG。"><span class="correct-answer">正确答案：C</span> - C。乐的LD08全功能滑板车踏板承重90KG、座椅承重45KG。</div></div>
+    <!-- B9 -->
+<div class="question-card" data-correct="D" data-type="single" data-points="2"><div class="question-header"><span class="question-num">9</span><span class="question-type">单选</span><span class="question-points">2分</span></div><div class="question-body">客户买「柏沃BW21摇摇马」，想了解从哪个仓库发货？</div><div class="options"><div class="option" data-value="A"><span class="option-circle"></span> A.  邢台仓</div><div class="option" data-value="B"><span class="option-circle"></span> B.  宜兴仓</div><div class="option" data-value="C"><span class="option-circle"></span> C.  如皋仓</div><div class="option" data-value="D"><span class="option-circle"></span> D.  乐的云仓</div></div><div class="result-indicator" data-answer="D。柏沃BW21摇摇马由乐的云仓（广东东莞）发货，顺丰快递，毛重3.7KG。"><span class="correct-answer">正确答案：D</span> - D。柏沃BW21摇摇马由乐的云仓（广东东莞）发货，顺丰快递，毛重3.7KG。</div></div>
+    <!-- B10 -->
+<div class="question-card" data-correct="A" data-type="single" data-points="2"><div class="question-header"><span class="question-num">10</span><span class="question-type">单选</span><span class="question-points">2分</span></div><div class="question-body">客户宝宝5个月大，咨询「英氏YS11头盔」使用的月龄范围？</div><div class="options"><div class="option" data-value="A"><span class="option-circle"></span> A.  5-36月</div><div class="option" data-value="B"><span class="option-circle"></span> B.  1-6月</div><div class="option" data-value="C"><span class="option-circle"></span> C.  12-36月</div><div class="option" data-value="D"><span class="option-circle"></span> D.  3-48月</div></div><div class="result-indicator" data-answer="A。英氏YS11头盔适用年龄5-36月、头围45-50cm（可调）。"><span class="correct-answer">正确答案：A</span> - A。英氏YS11头盔适用年龄5-36月、头围45-50cm（可调）。</div></div>
+    <!-- B11 -->
+<div class="question-card" data-correct="B" data-type="single" data-points="2"><div class="question-header"><span class="question-num">11</span><span class="question-type">单选</span><span class="question-points">2分</span></div><div class="question-body">客户咨询「迪士尼DST11拍拍灯」的重量是多少？</div><div class="options"><div class="option" data-value="A"><span class="option-circle"></span> A.  19g</div><div class="option" data-value="B"><span class="option-circle"></span> B.  39g</div><div class="option" data-value="C"><span class="option-circle"></span> C.  110g</div><div class="option" data-value="D"><span class="option-circle"></span> D.  200g</div></div><div class="result-indicator" data-answer="B。迪士尼DST11拍拍灯重量39g，搪胶材质，适配儿童玩具车车把。"><span class="correct-answer">正确答案：B</span> - B。迪士尼DST11拍拍灯重量39g，搪胶材质，适配儿童玩具车车把。</div></div>
+    <!-- B12 -->
+<div class="question-card" data-correct="B" data-type="single" data-points="2"><div class="question-header"><span class="question-num">12</span><span class="question-type">单选</span><span class="question-points">2分</span></div><div class="question-body">客户咨询「柏沃BW12口袋车」适用多大月龄的宝宝？</div><div class="options"><div class="option" data-value="A"><span class="option-circle"></span> A.  0-12月</div><div class="option" data-value="B"><span class="option-circle"></span> B.  6-36个月</div><div class="option" data-value="C"><span class="option-circle"></span> C.  3-6岁</div><div class="option" data-value="D"><span class="option-circle"></span> D.  0-6月</div></div><div class="result-indicator" data-answer="B。柏沃BW12口袋车适用年龄6-36个月，航空级铝合金，净重3.8kg。"><span class="correct-answer">正确答案：B</span> - B。柏沃BW12口袋车适用年龄6-36个月，航空级铝合金，净重3.8kg。</div></div>
+    <!-- B13 -->
+<div class="question-card" data-correct="B" data-type="single" data-points="2"><div class="question-header"><span class="question-num">13</span><span class="question-type">单选</span><span class="question-points">2分</span></div><div class="question-body">「天生骑手QS01大童滑板车」需要安装几粒什么型号的电池用于灯光？</div><div class="options"><div class="option" data-value="A"><span class="option-circle"></span> A.  2粒7号电池</div><div class="option" data-value="B"><span class="option-circle"></span> B.  3粒7号电池</div><div class="option" data-value="C"><span class="option-circle"></span> C.  4粒5号电池</div><div class="option" data-value="D"><span class="option-circle"></span> D.  1粒9V电池</div></div><div class="result-indicator" data-answer="B。天生骑手QS01大童滑板车需安装3粒7号电池，更换电池需由成人操作。"><span class="correct-answer">正确答案：B</span> - B。天生骑手QS01大童滑板车需安装3粒7号电池，更换电池需由成人操作。</div></div>
+    <!-- B14 -->
+<div class="question-card" data-correct="B" data-type="single" data-points="2"><div class="question-header"><span class="question-num">14</span><span class="question-type">单选</span><span class="question-points">2分</span></div><div class="question-body">客户问「育丁堡YDB11电动车」用哪家快递发货？</div><div class="options"><div class="option" data-value="A"><span class="option-circle"></span> A.  顺丰快递</div><div class="option" data-value="B"><span class="option-circle"></span> B.  申通快递</div><div class="option" data-value="C"><span class="option-circle"></span> C.  圆通快递</div><div class="option" data-value="D"><span class="option-circle"></span> D.  中通快递</div></div><div class="result-indicator" data-answer="B。育丁堡YDB11电动车由邢台仓（河北邢台）发货，申通快递。"><span class="correct-answer">正确答案：B</span> - B。育丁堡YDB11电动车由邢台仓（河北邢台）发货，申通快递。</div></div>
+    <!-- B15 -->
+<div class="question-card" data-correct="B" data-type="single" data-points="2"><div class="question-header"><span class="question-num">15</span><span class="question-type">单选</span><span class="question-points">2分</span></div><div class="question-body">客户咨询「柏沃BW03滑行车」适合多大月龄？</div><div class="options"><div class="option" data-value="A"><span class="option-circle"></span> A.  10-36月</div><div class="option" data-value="B"><span class="option-circle"></span> B.  12-60月</div><div class="option" data-value="C"><span class="option-circle"></span> C.  18-48月</div><div class="option" data-value="D"><span class="option-circle"></span> D.  6-24月</div></div><div class="result-indicator" data-answer="B。柏沃BW03滑行车适用年龄12-60个月、身高78-108cm。"><span class="correct-answer">正确答案：B</span> - B。柏沃BW03滑行车适用年龄12-60个月、身高78-108cm。</div></div>
+    <!-- B16 -->
+<div class="question-card" data-correct="B" data-type="single" data-points="2"><div class="question-header"><span class="question-num">16</span><span class="question-type">单选</span><span class="question-points">2分</span></div><div class="question-body">客户咨询「英氏YS01花生车」产品标注的承重检测上限是多少？</div><div class="options"><div class="option" data-value="A"><span class="option-circle"></span> A.  20kg</div><div class="option" data-value="B"><span class="option-circle"></span> B.  25kg</div><div class="option" data-value="C"><span class="option-circle"></span> C.  50kg</div><div class="option" data-value="D"><span class="option-circle"></span> D.  30kg</div></div><div class="result-indicator" data-answer="B。英氏YS01花生车承重检测25KG、承重实际50KG。"><span class="correct-answer">正确答案：B</span> - B。英氏YS01花生车承重检测25KG、承重实际50KG。</div></div>
+    <!-- B17 -->
+<div class="question-card" data-correct="D" data-type="single" data-points="2"><div class="question-header"><span class="question-num">17</span><span class="question-type">单选</span><span class="question-points">2分</span></div><div class="question-body">客户问「育丁堡YDB09二合一滑板车」不带座椅的净重是多少？</div><div class="options"><div class="option" data-value="A"><span class="option-circle"></span> A.  2.2kg</div><div class="option" data-value="B"><span class="option-circle"></span> B.  3.0kg</div><div class="option" data-value="C"><span class="option-circle"></span> C.  3.6kg</div><div class="option" data-value="D"><span class="option-circle"></span> D.  3.3kg</div></div><div class="result-indicator" data-answer="D。育丁堡YDB09二合一滑板车不带座椅净重3.3KG。"><span class="correct-answer">正确答案：D</span> - D。育丁堡YDB09二合一滑板车不带座椅净重3.3KG。</div></div>
+    <!-- B18 -->
+<div class="question-card" data-correct="C" data-type="single" data-points="2"><div class="question-header"><span class="question-num">18</span><span class="question-type">单选</span><span class="question-points">2分</span></div><div class="question-body">客户咨询「柏沃BW13平衡车12寸」实际测量可承重多少？</div><div class="options"><div class="option" data-value="A"><span class="option-circle"></span> A.  25kg</div><div class="option" data-value="B"><span class="option-circle"></span> B.  50kg</div><div class="option" data-value="C"><span class="option-circle"></span> C.  120kg</div><div class="option" data-value="D"><span class="option-circle"></span> D.  90kg</div></div><div class="result-indicator" data-answer="C。柏沃BW13平衡车12寸承重实际可达120kg。"><span class="correct-answer">正确答案：C</span> - C。柏沃BW13平衡车12寸承重实际可达120kg。</div></div>
+    <!-- B19 -->
+<div class="question-card" data-correct="A" data-type="single" data-points="2"><div class="question-header"><span class="question-num">19</span><span class="question-type">单选</span><span class="question-points">2分</span></div><div class="question-body">「育丁堡YDB03平衡车8寸」的实际承重是多少？</div><div class="options"><div class="option" data-value="A"><span class="option-circle"></span> A.  25kg</div><div class="option" data-value="B"><span class="option-circle"></span> B.  30kg</div><div class="option" data-value="C"><span class="option-circle"></span> C.  15kg</div><div class="option" data-value="D"><span class="option-circle"></span> D.  50kg</div></div><div class="result-indicator" data-answer="A。育丁堡YDB03平衡车8寸承重实际25kg。"><span class="correct-answer">正确答案：A</span> - A。育丁堡YDB03平衡车8寸承重实际25kg。</div></div>
+    <!-- B20 -->
+<div class="question-card" data-correct="D" data-type="single" data-points="2"><div class="question-header"><span class="question-num">20</span><span class="question-type">单选</span><span class="question-points">2分</span></div><div class="question-body">客户宝宝2岁，咨询「英氏YS07滑行车」适用的年龄范围？</div><div class="options"><div class="option" data-value="A"><span class="option-circle"></span> A.  6-18个月</div><div class="option" data-value="B"><span class="option-circle"></span> B.  18-48个月</div><div class="option" data-value="C"><span class="option-circle"></span> C.  24-60个月</div><div class="option" data-value="D"><span class="option-circle"></span> D.  12-36个月</div></div><div class="result-indicator" data-answer="D。英氏YS07滑行车适用年龄12-36个月、身高75-100cm。"><span class="correct-answer">正确答案：D</span> - D。英氏YS07滑行车适用年龄12-36个月、身高75-100cm。</div></div>
+    <!-- B21 -->
+<div class="question-card" data-correct="C" data-type="single" data-points="2"><div class="question-header"><span class="question-num">21</span><span class="question-type">单选</span><span class="question-points">2分</span></div><div class="question-body">客户问「柏沃BW04滑行车」的轮胎直径是多少？</div><div class="options"><div class="option" data-value="A"><span class="option-circle"></span> A.  10cm</div><div class="option" data-value="B"><span class="option-circle"></span> B.  12cm</div><div class="option" data-value="C"><span class="option-circle"></span> C.  13cm</div><div class="option" data-value="D"><span class="option-circle"></span> D.  15cm</div></div><div class="result-indicator" data-answer="C。柏沃BW04滑行车轮胎直径13cm。"><span class="correct-answer">正确答案：C</span> - C。柏沃BW04滑行车轮胎直径13cm。</div></div>
+    <!-- B22 -->
+<div class="question-card" data-correct="A" data-type="single" data-points="2"><div class="question-header"><span class="question-num">22</span><span class="question-type">单选</span><span class="question-points">2分</span></div><div class="question-body">「乐的LD06遛娃三轮车」标注的承重检测上限是多少？</div><div class="options"><div class="option" data-value="A"><span class="option-circle"></span> A.  25kg</div><div class="option" data-value="B"><span class="option-circle"></span> B.  40kg</div><div class="option" data-value="C"><span class="option-circle"></span> C.  50kg</div><div class="option" data-value="D"><span class="option-circle"></span> D.  30kg</div></div><div class="result-indicator" data-answer="A。乐的LD06遛娃三轮车承重检测25kg、实际约50kg。"><span class="correct-answer">正确答案：A</span> - A。乐的LD06遛娃三轮车承重检测25kg、实际约50kg。</div></div>
+    <!-- B23 -->
+<div class="question-card" data-correct="C" data-type="single" data-points="2"><div class="question-header"><span class="question-num">23</span><span class="question-type">单选</span><span class="question-points">2分</span></div><div class="question-body">「英氏YS09花生车」车身标注的最大承重是多少？（拖斗另计）</div><div class="options"><div class="option" data-value="A"><span class="option-circle"></span> A.  15kg</div><div class="option" data-value="B"><span class="option-circle"></span> B.  25kg</div><div class="option" data-value="C"><span class="option-circle"></span> C.  20kg</div><div class="option" data-value="D"><span class="option-circle"></span> D.  30kg</div></div><div class="result-indicator" data-answer="C。英氏YS09花生车车身最大承重20KG、拖斗最大承重10KG。"><span class="correct-answer">正确答案：C</span> - C。英氏YS09花生车车身最大承重20KG、拖斗最大承重10KG。</div></div>
+    <!-- B24 -->
+<div class="question-card" data-correct="B" data-type="single" data-points="2"><div class="question-header"><span class="question-num">24</span><span class="question-type">单选</span><span class="question-points">2分</span></div><div class="question-body">「柏沃BW06滑行车」的产品净重约是多少？</div><div class="options"><div class="option" data-value="A"><span class="option-circle"></span> A.  3.8kg</div><div class="option" data-value="B"><span class="option-circle"></span> B.  4.8kg</div><div class="option" data-value="C"><span class="option-circle"></span> C.  5.8kg</div><div class="option" data-value="D"><span class="option-circle"></span> D.  2.8kg</div></div><div class="result-indicator" data-answer="B。柏沃BW06滑行车净重4.8kg（厂家4.5kg）。"><span class="correct-answer">正确答案：B</span> - B。柏沃BW06滑行车净重4.8kg（厂家4.5kg）。</div></div>
+    <!-- B25 -->
+<div class="question-card" data-correct="D" data-type="single" data-points="2"><div class="question-header"><span class="question-num">25</span><span class="question-type">单选</span><span class="question-points">2分</span></div><div class="question-body">客户问「育丁堡YDB11电动车」的净重是多少？</div><div class="options"><div class="option" data-value="A"><span class="option-circle"></span> A.  5.9kg</div><div class="option" data-value="B"><span class="option-circle"></span> B.  6.5kg</div><div class="option" data-value="C"><span class="option-circle"></span> C.  7.0kg</div><div class="option" data-value="D"><span class="option-circle"></span> D.  7.6kg</div></div><div class="result-indicator" data-answer="D。育丁堡YDB11电动车净重7.6kg，推杆为铝管、车身环保PP。"><span class="correct-answer">正确答案：D</span> - D。育丁堡YDB11电动车净重7.6kg，推杆为铝管、车身环保PP。</div></div>
+    <!-- B26 -->
+<div class="question-card" data-correct="C" data-type="single" data-points="2"><div class="question-header"><span class="question-num">26</span><span class="question-type">单选</span><span class="question-points">2分</span></div><div class="question-body">客户想单买「柏沃BW09二合一滑板车」的坐垫，价格是多少？</div><div class="options"><div class="option" data-value="A"><span class="option-circle"></span> A.  8元</div><div class="option" data-value="B"><span class="option-circle"></span> B.  5元</div><div class="option" data-value="C"><span class="option-circle"></span> C.  10元</div><div class="option" data-value="D"><span class="option-circle"></span> D.  15元</div></div><div class="result-indicator" data-answer="C。柏沃BW09二合一滑板车坐垫可单买10元（运费另计，运费也10元）。"><span class="correct-answer">正确答案：C</span> - C。柏沃BW09二合一滑板车坐垫可单买10元（运费另计，运费也10元）。</div></div>
+    <!-- B27 -->
+<div class="question-card" data-correct="A" data-type="single" data-points="2"><div class="question-header"><span class="question-num">27</span><span class="question-type">单选</span><span class="question-points">2分</span></div><div class="question-body">「乐的LD03滑行车」的产品净重是多少？</div><div class="options"><div class="option" data-value="A"><span class="option-circle"></span> A.  2.4kg</div><div class="option" data-value="B"><span class="option-circle"></span> B.  2.0kg</div><div class="option" data-value="C"><span class="option-circle"></span> C.  3.2kg</div><div class="option" data-value="D"><span class="option-circle"></span> D.  2.8kg</div></div><div class="result-indicator" data-answer="A。乐的LD03滑行车净重2.4kg，承重检测25kg。"><span class="correct-answer">正确答案：A</span> - A。乐的LD03滑行车净重2.4kg，承重检测25kg。</div></div>
+    <!-- B28 -->
+<div class="question-card" data-correct="D" data-type="single" data-points="2"><div class="question-header"><span class="question-num">28</span><span class="question-type">单选</span><span class="question-points">2分</span></div><div class="question-body">客户问「柏沃BW05平衡车8寸」的车身主要是什么材质？</div><div class="options"><div class="option" data-value="A"><span class="option-circle"></span> A.  铝合金</div><div class="option" data-value="B"><span class="option-circle"></span> B.  天然白蜡木</div><div class="option" data-value="C"><span class="option-circle"></span> C.  ABS塑料</div><div class="option" data-value="D"><span class="option-circle"></span> D.  高碳钢</div></div><div class="result-indicator" data-answer="D。柏沃BW05平衡车8寸把手TPR、座椅PU、车身高碳钢、车轮EVA。"><span class="correct-answer">正确答案：D</span> - D。柏沃BW05平衡车8寸把手TPR、座椅PU、车身高碳钢、车轮EVA。</div></div>
+    <!-- B29 -->
+<div class="question-card" data-correct="C" data-type="single" data-points="2"><div class="question-header"><span class="question-num">29</span><span class="question-type">单选</span><span class="question-points">2分</span></div><div class="question-body">「乐的LD04滑行车」的座椅离地高度是多少？</div><div class="options"><div class="option" data-value="A"><span class="option-circle"></span> A.  20cm</div><div class="option" data-value="B"><span class="option-circle"></span> B.  24cm</div><div class="option" data-value="C"><span class="option-circle"></span> C.  26cm</div><div class="option" data-value="D"><span class="option-circle"></span> D.  30cm</div></div><div class="result-indicator" data-answer="C。乐的LD04滑行车座椅离地高度26cm，适用2-5岁、身高70-105cm。"><span class="correct-answer">正确答案：C</span> - C。乐的LD04滑行车座椅离地高度26cm，适用2-5岁、身高70-105cm。</div></div>
+    <!-- B30 -->
+<div class="question-card" data-correct="A" data-type="single" data-points="2"><div class="question-header"><span class="question-num">30</span><span class="question-type">单选</span><span class="question-points">2分</span></div><div class="question-body">「天生骑手QS03遛娃三轮车」有靠背有推杆款的净重是多少？</div><div class="options"><div class="option" data-value="A"><span class="option-circle"></span> A.  5.4kg</div><div class="option" data-value="B"><span class="option-circle"></span> B.  4.4kg</div><div class="option" data-value="C"><span class="option-circle"></span> C.  6.4kg</div><div class="option" data-value="D"><span class="option-circle"></span> D.  5.8kg</div></div><div class="result-indicator" data-answer="A。天生骑手QS03有靠背有推杆款净重5.4KG、无靠背有推杆款4.4KG，毛重6.5kg。"><span class="correct-answer">正确答案：A</span> - A。天生骑手QS03有靠背有推杆款净重5.4KG、无靠背有推杆款4.4KG，毛重6.5kg。</div></div>
+
+    <div class="section-divider">
+      第二部分：填空题（共20题，每题2分，共40分）
+      <span class="section-score">请在该产品知识库中查找后填写唯一答案</span>
+    </div>
+    <!-- F1 -->
+<div class="question-card" data-correct="宜兴仓" data-type="fill" data-points="2" data-accept="宜兴仓|宜兴"><div class="question-header"><span class="question-num">1</span><span class="question-type">填空</span><span class="question-points">2分</span></div><div class="question-body">「育丁堡YDB13电动餐椅」的发货仓库是____？</div><div class="fill-answer-area"><input type="text" class="fill-input" placeholder="请在知识库中查找后填写"></div><div class="result-indicator" data-answer="宜兴仓（江苏宜兴）。育丁堡YDB13电动餐椅由宜兴仓发货，顺丰快递，截单16:30。"><span class="correct-answer">正确答案：宜兴仓</span> - 宜兴仓（江苏宜兴）。育丁堡YDB13电动餐椅由宜兴仓发货，顺丰快递，截单16:30。</div></div>
+    <!-- F2 -->
+<div class="question-card" data-correct="10-36个月" data-type="fill" data-points="2" data-accept="10-36个月|10-36月|10-36|10~36个月"><div class="question-header"><span class="question-num">2</span><span class="question-type">填空</span><span class="question-points">2分</span></div><div class="question-body">「英氏YS09花生车」适用的年龄范围是____？</div><div class="fill-answer-area"><input type="text" class="fill-input" placeholder="请在知识库中查找后填写"></div><div class="result-indicator" data-answer="10-36个月。英氏YS09花生车适用年龄10-36个月、身高70-110cm。"><span class="correct-answer">正确答案：10-36个月</span> - 10-36个月。英氏YS09花生车适用年龄10-36个月、身高70-110cm。</div></div>
+    <!-- F3 -->
+<div class="question-card" data-correct="29公斤" data-type="fill" data-points="2" data-accept="29|29kg|29KG|29公斤|29kg以内"><div class="question-header"><span class="question-num">3</span><span class="question-type">填空</span><span class="question-points">2分</span></div><div class="question-body">「柏沃BW07经典三轮车」适用体重不超过____公斤？</div><div class="fill-answer-area"><input type="text" class="fill-input" placeholder="请在知识库中查找后填写"></div><div class="result-indicator" data-answer="29公斤。柏沃BW07经典三轮车适用体重29kg以内的儿童。"><span class="correct-answer">正确答案：29公斤</span> - 29公斤。柏沃BW07经典三轮车适用体重29kg以内的儿童。</div></div>
+    <!-- F4 -->
+<div class="question-card" data-correct="6V" data-type="fill" data-points="2" data-accept="6v|6V|6伏|6"><div class="question-header"><span class="question-num">4</span><span class="question-type">填空</span><span class="question-points">2分</span></div><div class="question-body">「乐的LDKF58电动车」的电伏是____？</div><div class="fill-answer-area"><input type="text" class="fill-input" placeholder="请在知识库中查找后填写"></div><div class="result-indicator" data-answer="6V。乐的LDKF58电动车电伏6v、电池9000mAh、充电约6小时。"><span class="correct-answer">正确答案：6V</span> - 6V。乐的LDKF58电动车电伏6v、电池9000mAh、充电约6小时。</div></div>
+    <!-- F5 -->
+<div class="question-card" data-correct="40厘米" data-type="fill" data-points="2" data-accept="40|40cm|40厘米|40CM"><div class="question-header"><span class="question-num">5</span><span class="question-type">填空</span><span class="question-points">2分</span></div><div class="question-body">「迪士尼DST01滑行车」的车把高度约____厘米？</div><div class="fill-answer-area"><input type="text" class="fill-input" placeholder="请在知识库中查找后填写"></div><div class="result-indicator" data-answer="40厘米。迪士尼DST01滑行车尺寸55*21.5*40cm，把手高度约40cm。"><span class="correct-answer">正确答案：40厘米</span> - 40厘米。迪士尼DST01滑行车尺寸55*21.5*40cm，把手高度约40cm。</div></div>
+    <!-- F6 -->
+<div class="question-card" data-correct="200克" data-type="fill" data-points="2" data-accept="200|200克|200g|200G"><div class="question-header"><span class="question-num">6</span><span class="question-type">填空</span><span class="question-points">2分</span></div><div class="question-body">「柏沃BW11头盔」的净重约____克？</div><div class="fill-answer-area"><input type="text" class="fill-input" placeholder="请在知识库中查找后填写"></div><div class="result-indicator" data-answer="200克。柏沃BW11头盔净重约200克（198g），毛重0.43kg。"><span class="correct-answer">正确答案：200克</span> - 200克。柏沃BW11头盔净重约200克（198g），毛重0.43kg。</div></div>
+    <!-- F7 -->
+<div class="question-card" data-correct="3节" data-type="fill" data-points="2" data-accept="3|3节|三节"><div class="question-header"><span class="question-num">7</span><span class="question-type">填空</span><span class="question-points">2分</span></div><div class="question-body">「乐的LD29扭扭车」需要____节五号电池？</div><div class="fill-answer-area"><input type="text" class="fill-input" placeholder="请在知识库中查找后填写"></div><div class="result-indicator" data-answer="3节。乐的LD29扭扭车电池使用3节五号电池。"><span class="correct-answer">正确答案：3节</span> - 3节。乐的LD29扭扭车电池使用3节五号电池。</div></div>
+    <!-- F8 -->
+<div class="question-card" data-correct="1-8岁" data-type="fill" data-points="2" data-accept="1-8|1-8岁|1-8岁儿童|一至八岁"><div class="question-header"><span class="question-num">8</span><span class="question-type">填空</span><span class="question-points">2分</span></div><div class="question-body">「英氏YS05全功能滑板车」适用的年龄是____岁？</div><div class="fill-answer-area"><input type="text" class="fill-input" placeholder="请在知识库中查找后填写"></div><div class="result-indicator" data-answer="1-8岁。英氏YS05全功能滑板车适用年龄1-8岁、身高85-135cm。"><span class="correct-answer">正确答案：1-8岁</span> - 1-8岁。英氏YS05全功能滑板车适用年龄1-8岁、身高85-135cm。</div></div>
+    <!-- F9 -->
+<div class="question-card" data-correct="75-95cm" data-type="fill" data-points="2" data-accept="75-95cm|75-95厘米|75-95|75~95cm"><div class="question-header"><span class="question-num">9</span><span class="question-type">填空</span><span class="question-points">2分</span></div><div class="question-body">「柏沃BW01花生车」适用的身高范围是____？</div><div class="fill-answer-area"><input type="text" class="fill-input" placeholder="请在知识库中查找后填写"></div><div class="result-indicator" data-answer="75-95cm。柏沃BW01花生车适用身高75-95cm的宝宝。"><span class="correct-answer">正确答案：75-95cm</span> - 75-95cm。柏沃BW01花生车适用身高75-95cm的宝宝。</div></div>
+    <!-- F10 -->
+<div class="question-card" data-correct="2.75kg" data-type="fill" data-points="2" data-accept="2.75|2.75kg|2.75公斤|2.75KG"><div class="question-header"><span class="question-num">10</span><span class="question-type">填空</span><span class="question-points">2分</span></div><div class="question-body">「迪士尼DST07扭扭车」的净重是____kg？</div><div class="fill-answer-area"><input type="text" class="fill-input" placeholder="请在知识库中查找后填写"></div><div class="result-indicator" data-answer="2.75kg。迪士尼DST07扭扭车净重2.75kg，适用1-7岁、身高70-135cm。"><span class="correct-answer">正确答案：2.75kg</span> - 2.75kg。迪士尼DST07扭扭车净重2.75kg，适用1-7岁、身高70-135cm。</div></div>
+    <!-- F11 -->
+<div class="question-card" data-correct="铝管" data-type="fill" data-points="2" data-accept="铝管|铝"><div class="question-header"><span class="question-num">11</span><span class="question-type">填空</span><span class="question-points">2分</span></div><div class="question-body">「育丁堡YDB11电动车」的推杆采用什么材质？____</div><div class="fill-answer-area"><input type="text" class="fill-input" placeholder="请在知识库中查找后填写"></div><div class="result-indicator" data-answer="铝管。育丁堡YDB11电动车推杆为铝管，把手软硅胶、车身环保PP。"><span class="correct-answer">正确答案：铝管</span> - 铝管。育丁堡YDB11电动车推杆为铝管，把手软硅胶、车身环保PP。</div></div>
+    <!-- F12 -->
+<div class="question-card" data-correct="20首" data-type="fill" data-points="2" data-accept="20|20首|20首歌曲"><div class="question-header"><span class="question-num">12</span><span class="question-type">填空</span><span class="question-points">2分</span></div><div class="question-body">「天生骑手QS02电动车」内置共多少首歌曲？____</div><div class="fill-answer-area"><input type="text" class="fill-input" placeholder="请在知识库中查找后填写"></div><div class="result-indicator" data-answer="20首。天生骑手QS02电动车内置20首音乐，按键循环切换。"><span class="correct-answer">正确答案：20首</span> - 20首。天生骑手QS02电动车内置20首音乐，按键循环切换。</div></div>
+    <!-- F13 -->
+<div class="question-card" data-correct="ABS" data-type="fill" data-points="2" data-accept="ABS|abs|ABS塑料"><div class="question-header"><span class="question-num">13</span><span class="question-type">填空</span><span class="question-points">2分</span></div><div class="question-body">「柏沃BW04滑行车」的车身是什么材质？____</div><div class="fill-answer-area"><input type="text" class="fill-input" placeholder="请在知识库中查找后填写"></div><div class="result-indicator" data-answer="ABS。柏沃BW04滑行车车把榉木、车身ABS、座椅PU、车轮EVA。"><span class="correct-answer">正确答案：ABS</span> - ABS。柏沃BW04滑行车车把榉木、车身ABS、座椅PU、车轮EVA。</div></div>
+    <!-- F14 -->
+<div class="question-card" data-correct="榉木" data-type="fill" data-points="2" data-accept="榉木|进口榉木"><div class="question-header"><span class="question-num">14</span><span class="question-type">填空</span><span class="question-points">2分</span></div><div class="question-body">「英氏YS07滑行车」的车把采用什么材质？____</div><div class="fill-answer-area"><input type="text" class="fill-input" placeholder="请在知识库中查找后填写"></div><div class="result-indicator" data-answer="榉木。英氏YS07滑行车车把为榉木，车身ABS环保塑料、车轮EVA发泡静音轮。"><span class="correct-answer">正确答案：榉木</span> - 榉木。英氏YS07滑行车车把为榉木，车身ABS环保塑料、车轮EVA发泡静音轮。</div></div>
+    <!-- F15 -->
+<div class="question-card" data-correct="EVA" data-type="fill" data-points="2" data-accept="EVA|eva|发泡轮|EVA材质"><div class="question-header"><span class="question-num">15</span><span class="question-type">填空</span><span class="question-points">2分</span></div><div class="question-body">「柏沃BW06滑行车」的车轮是什么材质？____</div><div class="fill-answer-area"><input type="text" class="fill-input" placeholder="请在知识库中查找后填写"></div><div class="result-indicator" data-answer="EVA。柏沃BW06滑行车车轮为EVA材质，车身PP+玻纤包裹。"><span class="correct-answer">正确答案：EVA</span> - EVA。柏沃BW06滑行车车轮为EVA材质，车身PP+玻纤包裹。</div></div>
+    <!-- F16 -->
+<div class="question-card" data-correct="3-15岁" data-type="fill" data-points="2" data-accept="3-15|3-15岁|三至十五岁"><div class="question-header"><span class="question-num">16</span><span class="question-type">填空</span><span class="question-points">2分</span></div><div class="question-body">「英氏YS10头盔」适用的年龄是____岁？</div><div class="fill-answer-area"><input type="text" class="fill-input" placeholder="请在知识库中查找后填写"></div><div class="result-indicator" data-answer="3-15岁。英氏YS10头盔适用年龄3-15岁、头围54-57cm（可调）。"><span class="correct-answer">正确答案：3-15岁</span> - 3-15岁。英氏YS10头盔适用年龄3-15岁、头围54-57cm（可调）。</div></div>
+    <!-- F17 -->
+<div class="question-card" data-correct="HDPE/PP" data-type="fill" data-points="2" data-accept="HDPE/PP|HDPE-PP|HDPE|PP"><div class="question-header"><span class="question-num">17</span><span class="question-type">填空</span><span class="question-points">2分</span></div><div class="question-body">「乐的LD04滑行车」的车身主体是什么材质？____</div><div class="fill-answer-area"><input type="text" class="fill-input" placeholder="请在知识库中查找后填写"></div><div class="result-indicator" data-answer="HDPE/PP。乐的LD04滑行车车身为HDPE/PP，轮子EVA，净重2.2kg。"><span class="correct-answer">正确答案：HDPE/PP</span> - HDPE/PP。乐的LD04滑行车车身为HDPE/PP，轮子EVA，净重2.2kg。</div></div>
+    <!-- F18 -->
+<div class="question-card" data-correct="邢台仓" data-type="fill" data-points="2" data-accept="邢台仓|邢台"><div class="question-header"><span class="question-num">18</span><span class="question-type">填空</span><span class="question-points">2分</span></div><div class="question-body">「柏沃BW13平衡车12寸」由哪个仓库发货？____</div><div class="fill-answer-area"><input type="text" class="fill-input" placeholder="请在知识库中查找后填写"></div><div class="result-indicator" data-answer="邢台仓（河北邢台）。柏沃BW13平衡车12寸由邢台仓发货，申通快递。"><span class="correct-answer">正确答案：邢台仓</span> - 邢台仓（河北邢台）。柏沃BW13平衡车12寸由邢台仓发货，申通快递。</div></div>
+    <!-- F19 -->
+<div class="question-card" data-correct="高弹PU静音轮" data-type="fill" data-points="2" data-accept="高弹PU静音轮|PU静音轮|高弹PU|PU|静音轮"><div class="question-header"><span class="question-num">19</span><span class="question-type">填空</span><span class="question-points">2分</span></div><div class="question-body">「天生骑手QS01大童滑板车」的车轮是什么材质？____</div><div class="fill-answer-area"><input type="text" class="fill-input" placeholder="请在知识库中查找后填写"></div><div class="result-indicator" data-answer="高弹PU静音轮（耐磨减震，内置灯光模块）。天生骑手QS01大童滑板车轮为高弹PU静音轮。"><span class="correct-answer">正确答案：高弹PU静音轮</span> - 高弹PU静音轮（耐磨减震，内置灯光模块）。天生骑手QS01大童滑板车轮为高弹PU静音轮。</div></div>
+    <!-- F20 -->
+<div class="question-card" data-correct="京东自营" data-type="fill" data-points="2" data-accept="京东自营|京东"><div class="question-header"><span class="question-num">20</span><span class="question-type">填空</span><span class="question-points">2分</span></div><div class="question-body">「育丁堡YDB19滑行车」由哪个渠道发货？____</div><div class="fill-answer-area"><input type="text" class="fill-input" placeholder="请在知识库中查找后填写"></div><div class="result-indicator" data-answer="京东自营。育丁堡YDB19滑行车仓库为京东自营。"><span class="correct-answer">正确答案：京东自营</span> - 京东自营。育丁堡YDB19滑行车仓库为京东自营。</div></div>
+  </main>
+
+  <!-- Submit Bar -->
+  <div class="submit-bar">
+    <button class="btn btn-primary" id="submitBtn" onclick="submitExam()">提交试卷</button>
+  </div>
+
+  <footer>
+    <p>本试卷严格依据【产品知识库】产品信息表编制 · 开卷查找资料</p>
+  </footer>
+</div>
+
+<script>
+// 全局考试名称
+var examName = '产品知识库考试';
+
+(function() {
+  document.querySelectorAll('.question-card[data-type="single"]').forEach(function(card) {
+    var options = card.querySelectorAll('.option');
+    options.forEach(function(opt) {
+      opt.addEventListener('click', function() {
+        options.forEach(function(o) { o.classList.remove('selected'); });
+        opt.classList.add('selected');
+        card.dataset.userAnswer = opt.dataset.value;
+      });
+    });
+  });
+
+  document.querySelectorAll('.question-card[data-type="fill"]').forEach(function(card) {
+    var input = card.querySelector('.fill-input');
+    if (input) {
+      input.addEventListener('input', function() {
+        card.dataset.userAnswer = input.value.trim();
+      });
+    }
+  });
+})();
+
+// ====== 归一化填空答案（去空格、小写、统一单位），支持数值容差 ======
+function normFill(s) {
+  if (!s) return '';
+  return String(s)
+    .replace(/\s+/g, '')
+    .toLowerCase()
+    .replace(/厘米/g, 'cm')
+    .replace(/ 厘米/g, 'cm')
+    .replace(/克/g, 'g')
+    .replace(/ 克/g, 'g')
+    .replace(/公斤/g, 'kg')
+    .replace(/公斤/g, 'kg')
+    .replace(/ 公斤/g, 'kg')
+    .replace(/千克/g, 'kg')
+    .replace(/伏/g, 'v');
+}
+function isFillCorrect(user, correct, accept) {
+  var u = normFill(user);
+  if (!u) return false;
+  var c = normFill(correct);
+  if (u === c) return true;
+  var alts = (accept || '').split('|').map(function(x) { return normFill(x); }).filter(function(x) { return x; });
+  if (alts.indexOf(u) >= 0) return true;
+  var unum = u.replace(/[^0-9.\-]/g, '');
+  var cnum = c.replace(/[^0-9.\-]/g, '');
+  if (unum && cnum && unum === cnum) return true;
+  return false;
+}
+
+// ====== Submit Exam ======
+function submitExam() {
+  var name = document.getElementById('nameInput').value.trim();
+  var empId = document.getElementById('empIdInput').value.trim();
+
+  var nameInput = document.getElementById('nameInput');
+  var empIdInput = document.getElementById('empIdInput');
+  nameInput.classList.remove('error');
+  empIdInput.classList.remove('error');
+
+  if (!name) { nameInput.classList.add('error'); nameInput.focus(); alert('请输入您的姓名！'); return; }
+  if (!empId) { empIdInput.classList.add('error'); empIdInput.focus(); alert('请输入您的手机号！'); return; }
+
+  var submitBtn = document.getElementById('submitBtn');
+  submitBtn.disabled = true;
+  submitBtn.textContent = '判卷中...';
+
+  var result = gradeExam();
+  showResult(result, name, empId);
+  submitToServer(result, name, empId);
+
+  submitBtn.disabled = false;
+  submitBtn.textContent = '提交试卷';
+}
+
+// ====== Grade Exam ======
+function gradeExam() {
+  var totalScore = 0;
+  var singleScore = 0;
+  var fillScore = 0;
+  var detail = [];
+
+  var singleCards = document.querySelectorAll('.question-card[data-type="single"]');
+  singleCards.forEach(function(card) {
+    var points = parseInt(card.dataset.points);
+    var correct = card.dataset.correct;
+    var userAnswer = card.dataset.userAnswer || '';
+    var isCorrect = userAnswer === correct;
+
+    card.classList.remove('correct', 'wrong', 'unanswered');
+    var indicator = card.querySelector('.result-indicator');
+
+    if (userAnswer === '') {
+      card.classList.add('unanswered');
+      if (indicator) indicator.classList.add('show');
+      detail.push('第' + getQuestionNum(card) + '题（单选）：未作答，正确答案' + correct + '，得0分');
+    } else if (isCorrect) {
+      card.classList.add('correct');
+      singleScore += points;
+      totalScore += points;
+      if (indicator) indicator.classList.add('show');
+      detail.push('第' + getQuestionNum(card) + '题（单选）：回答' + userAnswer + '，正确，得' + points + '分');
+    } else {
+      card.classList.add('wrong');
+      if (indicator) indicator.classList.add('show');
+      detail.push('第' + getQuestionNum(card) + '题（单选）：回答' + userAnswer + '，正确答案' + correct + '，得0分');
+    }
+  });
+
+  var fillCards = document.querySelectorAll('.question-card[data-type="fill"]');
+  fillCards.forEach(function(card) {
+    var points = parseInt(card.dataset.points);
+    var correct = card.dataset.correct;
+    var input = card.querySelector('.fill-input');
+    var userAnswer = (input && input.value) ? input.value.trim() : '';
+    var isCorrect = isFillCorrect(userAnswer, correct, card.dataset.accept);
+
+    card.classList.remove('correct', 'wrong', 'unanswered');
+    var indicator = card.querySelector('.result-indicator');
+    if (input) input.classList.remove('correct-input', 'wrong-input');
+
+    if (userAnswer === '') {
+      card.classList.add('unanswered');
+      if (indicator) indicator.classList.add('show');
+      detail.push('第' + getQuestionNum(card) + '题（填空）：未作答，正确答案' + correct + '，得0分');
+    } else if (isCorrect) {
+      card.classList.add('correct');
+      fillScore += points;
+      totalScore += points;
+      if (indicator) indicator.classList.add('show');
+      if (input) input.classList.add('correct-input');
+      detail.push('第' + getQuestionNum(card) + '题（填空）：回答' + userAnswer + '，正确，得' + points + '分');
+    } else {
+      card.classList.add('wrong');
+      if (indicator) indicator.classList.add('show');
+      if (input) input.classList.add('wrong-input');
+      detail.push('第' + getQuestionNum(card) + '题（填空）：回答' + userAnswer + '，正确答案' + correct + '，得0分');
+    }
+  });
+
+  document.querySelectorAll('.question-card').forEach(function(card) {
+    var ptsSpan = card.querySelector('.question-points');
+    if (!ptsSpan) return;
+    var maxPoints = parseInt(card.dataset.points) || 0;
+    var score = card.classList.contains('correct') ? maxPoints : 0;
+    ptsSpan.textContent = score + '/' + maxPoints + '分';
+  });
+
+  var bank = [];
+  document.querySelectorAll('.question-card').forEach(function(card) {
+    var bodyEl = card.querySelector('.question-body');
+    var qText = bodyEl ? bodyEl.textContent.trim() : '';
+    var opts = [];
+    card.querySelectorAll('.options .option').forEach(function(o) {
+      opts.push(o.textContent.replace(/^\s+/, '').trim());
+    });
+    var ansEl = card.querySelector('.result-indicator');
+    var answer = ansEl ? (ansEl.getAttribute('data-answer') || ansEl.textContent.trim()) : '';
+    bank.push({ n: getQuestionNum(card), t: card.dataset.type, q: qText, o: opts, a: answer });
+  });
+  var bankStr = '<题库>' + encodeURIComponent(JSON.stringify(bank)) + '</题库>';
+
+  var baseDetail = detail.join('；');
+  return {
+    totalScore: totalScore,
+    singleScore: singleScore,
+    fillScore: fillScore,
+    multiScore: 0,
+    judgeScore: 0,
+    essayScore: 0,
+    detail: baseDetail + bankStr
+  };
+}
+
+// ====== Get question number ======
+function getQuestionNum(card) {
+  var numEl = card.querySelector('.question-num');
+  return numEl ? numEl.textContent : '?';
+}
+
+// ====== Show Result Modal ======
+function showResult(result, name, empId) {
+  var totalScore = document.getElementById('resultTotalScore');
+  var singleScore = document.getElementById('resultSingle');
+  var fillScore = document.getElementById('resultFill');
+  var icon = document.getElementById('resultIcon');
+  var title = document.getElementById('resultTitle');
+  var passBadge = document.getElementById('resultPassBadge');
+
+  totalScore.innerHTML = result.totalScore + ' <span class="unit">分</span>';
+  singleScore.innerHTML = result.singleScore + ' <span class="max">/ 60</span>';
+  fillScore.innerHTML = result.fillScore + ' <span class="max">/ 40</span>';
+
+  var passed = result.totalScore >= 80;
+  if (passed) {
+    icon.className = 'icon pass';
+    icon.textContent = '\u2713';
+    title.textContent = '恭喜通过！';
+    passBadge.className = 'pass-badge pass';
+    passBadge.textContent = '及格 (' + result.totalScore + '/100)';
+  } else {
+    icon.className = 'icon fail';
+    icon.textContent = '\u2717';
+    title.textContent = '未通过';
+    passBadge.className = 'pass-badge fail';
+    passBadge.textContent = '不及格 (' + result.totalScore + '/100)';
+  }
+
+  document.getElementById('resultOverlay').classList.add('show');
+  document.getElementById('rankingBtn').style.display = 'none';
+}
+
+// ====== Submit to Server ======
+function submitToServer(result, name, empId) {
+  var submitStatus = document.getElementById('submitStatus');
+  submitStatus.innerHTML = '<div style="text-align:center;padding:0.5rem;"><span class="loading-spinner"></span>正在提交成绩...</div>';
+
+  var payload = {
+    name: name,
+    employeeId: empId,
+    testType: 'B卷',
+    examName: examName,
+    totalScore: result.totalScore,
+    singleScore: result.singleScore,
+    multiScore: 0,
+    judgeScore: result.fillScore, // 填空得分暂存于判断题得分列（详见使用说明）
+    essayScore: 0,
+    detail: result.detail
+  };
+
+  var xhr = new XMLHttpRequest();
+  xhr.open('POST', '/submit', true);
+  xhr.setRequestHeader('Content-Type', 'application/json');
+  xhr.timeout = 90000;
+
+  xhr.onload = function() {
+    if (xhr.status >= 200 && xhr.status < 300) {
+      try {
+        var resp = JSON.parse(xhr.responseText);
+        if (resp.ok) {
+          submitStatus.innerHTML = '<div style="color:var(--success);font-weight:600;padding:0.5rem;">提交成功！</div>';
+          document.getElementById('rankingBtn').style.display = 'inline-block';
+        } else {
+          submitStatus.innerHTML = '<div class="error-msg">提交失败：' + (resp.error || '未知错误') + '</div>';
+        }
+      } catch (e) {
+        submitStatus.innerHTML = '<div class="error-msg">提交成功（服务器响应解析异常）</div>';
+        document.getElementById('rankingBtn').style.display = 'inline-block';
+      }
+    } else {
+      submitStatus.innerHTML = '<div class="error-msg">提交失败，状态码：' + xhr.status + '。您可截图保存成绩。</div>';
+    }
+  };
+
+  xhr.onerror = function() {
+    submitStatus.innerHTML = '<div class="error-msg">提交失败，无法连接到服务器。您可截图保存成绩。</div>';
+  };
+
+  xhr.ontimeout = function() {
+    submitStatus.innerHTML = '<div class="error-msg">提交超时，请检查服务器是否启动。您可截图保存成绩。</div>';
+  };
+
+  xhr.send(JSON.stringify(payload));
+}
+
+// ====== Close Result Modal ======
+function closeResult() {
+  document.getElementById('resultOverlay').classList.remove('show');
+}
+
+// ====== Open Ranking ======
+var rankingTestType = 'B卷';
+function openRanking(testType) {
+  if (testType) rankingTestType = testType;
+  document.getElementById('rankingOverlay').classList.add('show');
+  var content = document.getElementById('rankingContent');
+  content.innerHTML = '<div style="text-align:center;padding:1.5rem;"><span class="loading-spinner"></span>加载中...</div>';
+
+  var xhr = new XMLHttpRequest();
+  var url = '/ranking?testType=' + encodeURIComponent(rankingTestType) + '&examName=' + encodeURIComponent(examName);
+  xhr.open('GET', url, true);
+  xhr.timeout = 90000;
+
+  xhr.onload = function() {
+    if (xhr.status >= 200 && xhr.status < 300) {
+      try {
+        var resp = JSON.parse(xhr.responseText);
+        if (resp.ok && resp.data && resp.data.records) {
+          renderRanking(resp.data.records);
+        } else {
+          content.innerHTML = '<div class="error-msg">暂无排行榜数据</div>';
+        }
+      } catch (e) {
+        content.innerHTML = '<div class="error-msg">数据解析失败</div>';
+      }
+    } else {
+      content.innerHTML = '<div class="error-msg">获取排行榜失败，状态码：' + xhr.status + '</div>';
+    }
+  };
+
+  xhr.onerror = function() {
+    content.innerHTML = '<div class="error-msg">无法连接到服务器，请确保中继服务已启动</div>';
+  };
+
+  xhr.ontimeout = function() {
+    content.innerHTML = '<div class="error-msg">请求超时，请稍后重试</div>';
+  };
+
+  xhr.send();
+}
+
+// ====== Render Ranking Table ======
+function renderRanking(records) {
+  var content = document.getElementById('rankingContent');
+  if (!records || records.length === 0) {
+    content.innerHTML = '<div style="text-align:center;padding:1.5rem;color:var(--muted);">暂无考试成绩记录</div>';
+    return;
+  }
+
+  var aActive = rankingTestType === 'A卷' ? 'btn-primary' : 'btn-outline';
+  var bActive = rankingTestType === 'B卷' ? 'btn-primary' : 'btn-outline';
+
+  var html = '<div style="text-align:center;margin-bottom:1rem;">';
+  html += '<button class="btn ' + aActive + '" style="margin-right:0.5rem;padding:0.4rem 1.2rem;font-size:0.85rem;" onclick="openRanking(\'A卷\')">A卷排名</button>';
+  html += '<button class="btn ' + bActive + '" style="padding:0.4rem 1.2rem;font-size:0.85rem;" onclick="openRanking(\'B卷\')">B卷排名</button>';
+  html += '</div>';
+
+  html += '<table class="ranking-table">';
+  html += '<thead><tr><th>排名</th><th>姓名</th><th>手机号</th><th>总分</th><th>状态</th></tr></thead><tbody>';
+
+  records.forEach(function(record, index) {
+    var rank = index + 1;
+    var medalClass = 'normal';
+    var medalHtml = rank;
+    if (rank === 1) { medalClass = 'gold'; medalHtml = '1'; }
+    else if (rank === 2) { medalClass = 'silver'; medalHtml = '2'; }
+    else if (rank === 3) { medalClass = 'bronze'; medalHtml = '3'; }
+
+    var total = Number(record.fields['总分']) || 0;
+    var passClass = total >= 80 ? 'rank-pass' : 'rank-fail';
+    var statusText = total >= 80 ? '及格' : '不及格';
+
+    html += '<tr>';
+    html += '<td><span class="rank-medal ' + medalClass + '">' + medalHtml + '</span></td>';
+    html += '<td>' + (record.fields['姓名'] || '') + '</td>';
+    html += '<td>' + (record.fields['手机号'] || '') + '</td>';
+    html += '<td>' + total + '</td>';
+    html += '<td class="' + passClass + '">' + statusText + '</td>';
+    html += '</tr>';
+  });
+
+  html += '</tbody></table>';
+  content.innerHTML = html;
+}
+
+// ====== Close Ranking ======
+function closeRanking() {
+  document.getElementById('rankingOverlay').classList.remove('show');
+}
+</script>
+</body>
+</html>

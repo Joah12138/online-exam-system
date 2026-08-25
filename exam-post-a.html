@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>售后客服案例分析考试（A卷）</title>
+<style>
+  :root {
+    --primary: #0d9488;
+    --primary-dark: #0f766e;
+    --primary-light: #ccfbf1;
+    --success: #059669;
+    --success-bg: #ecfdf5;
+    --danger: #dc2626;
+    --danger-bg: #fef2f2;
+    --warning: #d97706;
+    --warning-bg: #fffbeb;
+    --gold: #f59e0b;
+    --silver: #9ca3af;
+    --bronze: #b45309;
+    --bg: #ffffff;
+    --bg2: #f8fafc;
+    --ink: #1e293b;
+    --muted: #64748b;
+    --rule: #e2e8f0;
+    --font: 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif;
+    --max: 920px;
+    --radius: 10px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 16px; scroll-behavior: smooth; }
+  body {
+    font-family: var(--font);
+    color: var(--ink);
+    background: #f1f5f9;
+    line-height: 1.7;
+    padding: 1.5rem;
+    min-height: 100vh;
+  }
+  .container { max-width: var(--max); margin: 0 auto; }
+
+  /* Header */
+  .exam-header {
+    background: linear-gradient(135deg, #134e4a 0%, #0d9488 50%, #0f766e 100%);
+    color: #fff;
+    padding: 2.5rem 2rem;
+    border-radius: var(--radius);
+    margin-bottom: 1.5rem;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(13,148,136,0.25);
+  }
+  .exam-header h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+    letter-spacing: 0.05em;
+  }
+  .exam-header .subtitle {
+    font-size: 0.95rem;
+    opacity: 0.85;
+    margin-bottom: 1.2rem;
+  }
+  .exam-meta {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    font-size: 0.85rem;
+    opacity: 0.9;
+  }
+  .exam-meta span { display: flex; align-items: center; gap: 0.3rem; }
+  .timer-display {
+    margin-top: 0.8rem;
+    font-size: 0.85rem;
+    opacity: 0.8;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Info Form */
+  .info-section {
+    background: var(--bg);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    padding: 1.5rem 2rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  }
+  .info-section h2 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+  }
+  .info-field label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 0.35rem;
+    font-weight: 500;
+  }
+  .info-field input {
+    width: 100%;
+    padding: 0.6rem 0.8rem;
+    border: 1.5px solid var(--rule);
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-family: var(--font);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+    background: var(--bg2);
+  }
+  .info-field input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(13,148,136,0.12);
+  }
+  .info-field input.error {
+    border-color: var(--danger);
+    box-shadow: 0 0 0 3px rgba(220,38,38,0.12);
+  }
+
+  /* Section divider */
+  .section-divider {
+    background: var(--primary);
+    color: #fff;
+    padding: 0.75rem 1.5rem;
+    border-radius: 6px;
+    margin: 1.5rem 0 1rem;
+    font-size: 1rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .section-divider .section-score {
+    margin-left: auto;
+    font-size: 0.82rem;
+    font-weight: 400;
+    opacity: 0.85;
+  }
+
+  /* Question Card */
+  .question-card {
+    background: var(--bg);
+    border: 1.5px solid var(--rule);
+    border-radius: 8px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 0.85rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+  }
+  .question-card:hover { border-color: #5eead4; }
+  .question-card.graded { border-color: var(--primary); }
+  .question-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.8rem;
+  }
+  .question-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2rem;
+    height: 2rem;
+    background: var(--primary);
+    color: #fff;
+    border-radius: 50%;
+    font-size: 0.85rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .question-scenario {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--ink);
+    flex: 1;
+  }
+  .question-points {
+    font-size: 0.8rem;
+    color: var(--warning);
+    font-weight: 700;
+    background: var(--warning-bg);
+    padding: 0.15rem 0.6rem;
+    border-radius: 12px;
+    flex-shrink: 0;
+  }
+
+  /* Scene & Dialogue */
+  .scene-box {
+    background: var(--primary-light);
+    border-radius: 8px;
+    padding: 0.7rem 1rem;
+    margin-bottom: 0.6rem;
+    font-size: 0.88rem;
+    color: #134e4a;
+    line-height: 1.6;
+  }
+  .scene-box .label { font-weight: 700; color: var(--primary-dark); }
+  .dialogue-box {
+    background: var(--bg2);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: 0.7rem 1rem;
+    margin-bottom: 0.6rem;
+    font-size: 0.88rem;
+    color: var(--ink);
+    line-height: 1.8;
+    white-space: pre-wrap;
+  }
+  .dialogue-box .label { font-weight: 700; color: var(--muted); }
+  .question-text {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.6rem;
+    padding: 0.5rem 0.8rem;
+    background: var(--warning-bg);
+    border-left: 3px solid var(--warning);
+    border-radius: 4px;
+  }
+
+  /* Textarea */
+  .answer-textarea {
+    width: 100%;
+    min-height: 120px;
+    padding: 0.7rem 0.9rem;
+    border: 1.5px solid var(--rule);
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-family: var(--font);
+    line-height: 1.7;
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    background: var(--bg2);
+  }
+  .answer-textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(13,148,136,0.12);
+    background: var(--bg);
+  }
+  .answer-textarea::placeholder { color: #cbd5e1; }
+
+  /* Answer Feedback */
+  .answer-feedback {
+    display: none;
+    margin-top: 0.8rem;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--rule);
+  }
+  .answer-feedback.show { display: block; }
+  .feedback-score {
+    background: var(--primary);
+    color: #fff;
+    padding: 0.5rem 1rem;
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+  .feedback-details {
+    background: var(--bg2);
+    padding: 0.7rem 1rem;
+    font-size: 0.82rem;
+    line-height: 2;
+    color: var(--ink);
+  }
+  .feedback-details .matched { color: var(--success); font-weight: 600; }
+  .feedback-details .unmatched { color: var(--danger); }
+
+  /* Submit Bar */
+  .submit-bar {
+    position: sticky;
+    bottom: 0;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid var(--rule);
+    padding: 1rem 1.5rem;
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    z-index: 100;
+    margin-top: 2rem;
+    border-radius: var(--radius) var(--radius) 0 0;
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.06);
+    flex-wrap: wrap;
+  }
+  .btn {
+    padding: 0.65rem 1.8rem;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: var(--font);
+  }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(13,148,136,0.3); }
+  .btn-primary:disabled { background: #5eead4; cursor: not-allowed; transform: none; box-shadow: none; }
+  .btn-outline { background: transparent; color: var(--primary); border: 2px solid var(--primary); }
+  .btn-outline:hover { background: var(--primary-light); }
+  .btn-success { background: var(--success); color: #fff; }
+  .btn-success:hover { background: #047857; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(5,150,105,0.3); }
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.65rem 1.5rem;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border: 1.5px solid var(--rule);
+    border-radius: 6px;
+    transition: all 0.2s;
+  }
+  .back-link:hover { border-color: var(--primary); color: var(--primary); }
+
+  /* Result Modal */
+  .result-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 200;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+  }
+  .result-overlay.show { display: flex; }
+  .result-modal {
+    background: var(--bg);
+    border-radius: 16px;
+    padding: 2.5rem;
+    max-width: 520px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    animation: modalIn 0.3s ease;
+  }
+  @keyframes modalIn {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  .result-modal .icon {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+  .result-modal .icon.pass { background: #d1fae5; color: var(--success); }
+  .result-modal .icon.fail { background: #fee2e2; color: var(--danger); }
+  .result-modal h2 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+  .result-modal .total-score {
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--primary);
+    margin: 0.5rem 0;
+  }
+  .result-modal .total-score .unit { font-size: 1.2rem; font-weight: 400; }
+  .result-modal .pass-badge {
+    display: inline-block;
+    padding: 0.25rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+  }
+  .pass-badge.pass { background: #d1fae5; color: #065f46; }
+  .pass-badge.fail { background: #fee2e2; color: #991b1b; }
+  .result-detail-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    margin: 1.2rem 0;
+  }
+  .result-detail-item {
+    background: var(--bg2);
+    border-radius: 8px;
+    padding: 0.8rem 0.5rem;
+    border: 1px solid var(--rule);
+  }
+  .result-detail-item .dlabel { font-size: 0.78rem; color: var(--muted); }
+  .result-detail-item .dvalue { font-size: 1.2rem; font-weight: 700; color: var(--primary); }
+  .result-detail-item .dvalue .max { font-size: 0.85rem; font-weight: 400; color: var(--muted); }
+  .result-modal .actions {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 1.2rem;
+    flex-wrap: wrap;
+  }
+  #submitStatus { min-height: 1.5rem; }
+
+  /* Ranking Modal */
+  .ranking-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 300;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+  }
+  .ranking-overlay.show { display: flex; }
+  .ranking-modal {
+    background: var(--bg);
+    border-radius: 16px;
+    padding: 2rem;
+    max-width: 560px;
+    width: 100%;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    animation: modalIn 0.3s ease;
+  }
+  .ranking-modal h2 {
+    font-size: 1.3rem;
+    margin-bottom: 1.2rem;
+    text-align: center;
+    color: var(--primary);
+  }
+  .ranking-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+  .ranking-table th {
+    background: var(--bg2);
+    padding: 0.6rem 0.8rem;
+    text-align: left;
+    font-weight: 700;
+    border-bottom: 2px solid var(--rule);
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  .ranking-table td {
+    padding: 0.6rem 0.8rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .ranking-table tr:hover { background: var(--bg2); }
+  .rank-medal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
+  .rank-medal.gold { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; }
+  .rank-medal.silver { background: linear-gradient(135deg, #9ca3af, #6b7280); color: #fff; }
+  .rank-medal.bronze { background: linear-gradient(135deg, #b45309, #92400e); color: #fff; }
+  .rank-medal.normal { background: var(--bg2); color: var(--muted); }
+  .rank-pass { color: var(--success); font-weight: 600; }
+  .rank-fail { color: var(--danger); }
+  .ranking-close-btn {
+    display: block;
+    margin: 1rem auto 0;
+    padding: 0.5rem 1.5rem;
+    border: 1.5px solid var(--rule);
+    border-radius: 6px;
+    background: var(--bg);
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-family: var(--font);
+    color: var(--muted);
+    transition: all 0.2s;
+  }
+  .ranking-close-btn:hover { border-color: var(--primary); color: var(--primary); }
+  .loading-spinner {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--rule);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+    margin-right: 0.5rem;
+    vertical-align: middle;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .error-msg {
+    color: var(--danger);
+    font-size: 0.85rem;
+    padding: 0.5rem;
+    text-align: center;
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--muted);
+    padding: 1.5rem 0;
+    margin-top: 1rem;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    body { padding: 0.8rem; }
+    .info-grid { grid-template-columns: 1fr; }
+    .exam-meta { flex-direction: column; align-items: center; gap: 0.3rem; }
+    .exam-header { padding: 1.5rem 1rem; }
+    .exam-header h1 { font-size: 1.3rem; }
+    .result-modal { padding: 1.5rem; }
+    .ranking-modal { padding: 1.2rem; }
+    .submit-bar { flex-direction: column; align-items: center; gap: 0.5rem; }
+    .btn { width: 100%; max-width: 300px; }
+    .back-link { width: 100%; max-width: 300px; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <header class="exam-header">
+    <h1>售后客服案例分析考试</h1>
+    <div class="subtitle">A卷 · 简答题（售后场景话术规范）</div>
+    <div class="exam-meta">
+      <span>满分：100分</span>
+      <span>及格线：80分</span>
+      <span>简答题：10题 × 10分</span>
+    </div>
+    <div class="timer-display" id="timerDisplay">已用时：00:00:00</div>
+  </header>
+
+  <!-- Info Section -->
+  <section class="info-section" id="infoSection">
+    <h2>考生信息</h2>
+    <div class="info-grid">
+      <div class="info-field">
+        <label for="nameInput">姓名 <span style="color:var(--danger)">*</span></label>
+        <input type="text" id="nameInput" placeholder="请输入您的姓名" autocomplete="name">
+      </div>
+      <div class="info-field">
+        <label for="empIdInput">手机号 <span style="color:var(--danger)">*</span></label>
+        <input type="text" id="empIdInput" placeholder="请输入您的手机号" autocomplete="off">
+      </div>
+    </div>
+  </section>
+
+  <!-- Section Divider -->
+  <div class="section-divider">
+    简答题（共10题，每题10分，共100分）
+    <span class="section-score">请根据场景写出话术规范步骤</span>
+  </div>
+
+  <!-- Questions Container (rendered by JS) -->
+  <div id="questionsContainer"></div>
+
+  <!-- Submit Bar -->
+  <div class="submit-bar">
+    <button class="btn btn-primary" id="submitBtn" onclick="submitExam()">提交评分</button>
+    <button class="btn btn-success" id="rankingBtn" onclick="openRanking()" style="display:none">查看排行榜</button>
+    <a href="/" class="back-link">返回首页</a>
+  </div>
+
+  <!-- Result Modal -->
+  <div class="result-overlay" id="resultOverlay">
+    <div class="result-modal">
+      <div class="icon" id="resultIcon">&#10003;</div>
+      <h2 id="resultTitle">考试完成</h2>
+      <div class="total-score" id="resultTotalScore">0 <span class="unit">分</span></div>
+      <div class="pass-badge" id="resultPassBadge">及格</div>
+      <div class="result-detail-grid">
+        <div class="result-detail-item">
+          <div class="dlabel">简答题得分</div>
+          <div class="dvalue" id="resultEssay">0 <span class="max">/ 100</span></div>
+        </div>
+      </div>
+      <div id="submitStatus"></div>
+      <div class="actions">
+        <button class="btn btn-outline" onclick="closeResult()">查看答题详情</button>
+        <button class="btn btn-success" id="modalRankingBtn" onclick="closeResult();openRanking();" style="display:none">查看排行榜</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ranking Modal -->
+  <div class="ranking-overlay" id="rankingOverlay">
+    <div class="ranking-modal">
+      <h2>考试成绩排行榜</h2>
+      <div id="rankingContent">
+        <div style="text-align:center;padding:1.5rem;"><span class="loading-spinner"></span>加载中...</div>
+      </div>
+      <button class="ranking-close-btn" onclick="closeRanking()">关闭排行榜</button>
+    </div>
+  </div>
+
+  <footer>售后客服案例分析考试系统 · 简答题自动评分</footer>
+</div>
+
+<script>
+// ====== 全局变量（考试名称硬编码，不从服务器获取）======
+var examName = '售后客服案例分析考试';
+var testType = 'A卷';
+var submitted = false;
+var startTime = Date.now();
+
+// ====== 题目数据 ======
+var questions = [
+  {
+    num: 1,
+    scenario: '售后1.1 功能失效',
+    scene: '产品音乐不响、灯不亮、不能摇摆等电子或机械功能故障。',
+    dialogue: '客户：这样子我怎么判断充没充满\n客服：您现在能使用吗？\n客户：开了开关没反应\n客服：发送充电视频教程，您先充电2-3个小时',
+    question: '请写出处理"功能失效"售后场景的话术规范步骤。',
+    keyPoints: [
+      { keywords: ['安抚', '情绪', '歉意', '理解', '重视', '关心'], desc: '安抚情绪：表达歉意和理解，让客户感到被重视' },
+      { keywords: ['视频', '拍摄', '功能', '失效', '判断'], desc: '请提供视频：请客户拍摄功能失效的短视频' },
+      { keywords: ['确认', '问题', '分析', '故障', '原因', '操作'], desc: '确认问题：分析故障原因，确认是产品问题还是操作问题' },
+      { keywords: ['补发', '换货', '方案', '配件'], desc: '给补发/换货方案：确认产品问题后给出方案' },
+      { keywords: ['跟进', '签收', '物流', '验证', '解决'], desc: '跟进签收：跟进物流，确认问题解决' }
+    ]
+  },
+  {
+    num: 2,
+    scenario: '售后1.2 配件损坏/断裂',
+    scene: '产品部件在使用中断裂、脱落，是质量投诉中严重程度较高的一类。',
+    dialogue: '客户：孩子骑着骑着突然摔了\n客户：这都断了\n客服：实在很抱歉，给您登记下补发\n客户：这个质量我都不敢让孩子用了',
+    question: '请写出处理"配件损坏/断裂"售后场景的话术规范步骤。',
+    keyPoints: [
+      { keywords: ['安抚', '情绪', '歉意', '理解', '负责'], desc: '安抚情绪：表达歉意和理解，展现负责态度' },
+      { keywords: ['照片', '拍摄', '损坏', '部位', '清晰'], desc: '请提供照片：请客户拍摄配件损坏部位清晰照片' },
+      { keywords: ['确认', '损坏', '配件', '型号', '程度'], desc: '确认损坏部位：确认配件名称、型号和损坏程度' },
+      { keywords: ['补发', '方案', '安排', '到货', '时间'], desc: '给补发方案：立即安排补发对应配件' },
+      { keywords: ['跟进', '签收', '物流', '安装', '正常'], desc: '跟进签收：跟进物流，确认安装使用正常' }
+    ]
+  },
+  {
+    num: 3,
+    scenario: '售后2.1 首次破损',
+    scene: '客户收到的产品包装或产品本身破损。',
+    dialogue: '客户：包装好，检查好质量再发给我\n客户：收到的时候盒子都扁了\n客服：非常抱歉，帮您补发或换货',
+    question: '请写出处理"首次破损"售后场景的话术规范步骤。',
+    keyPoints: [
+      { keywords: ['确认', '破损', '程度', '部位', '描述', '拍照'], desc: '确认破损程度：请客户描述或拍照确认破损情况' },
+      { keywords: ['歉意', '道歉', '不推卸', '负责', '真诚'], desc: '表达歉意：真诚道歉，不推卸责任' },
+      { keywords: ['补发', '换货', '方案', '快速', '处理'], desc: '补发或换货：根据破损程度给出方案' },
+      { keywords: ['升级', '包装', '防护', '反馈', '仓库'], desc: '升级包装：告知已反馈仓库升级包装防护' },
+      { keywords: ['跟进', '签收', '物流', '完好'], desc: '跟进签收：跟进物流，确认签收时产品完好' }
+    ]
+  },
+  {
+    num: 4,
+    scenario: '售后3.1 快递丢件',
+    scene: '快递显示已签收但客户未收到，或包裹完全丢失。',
+    dialogue: '客户：可是没有收到\n客服：联系下派件员问问放哪里了\n客户：说是两个一起放在桌子上了 但是我去取的时候只有一个',
+    question: '请写出处理"快递丢件"售后场景的话术规范步骤。',
+    keyPoints: [
+      { keywords: ['核实', '物流', '查询', '单号', '轨迹', '异常'], desc: '核实物流：查询快递单号物流轨迹' },
+      { keywords: ['联系', '快递', '排查', '去向', '原因'], desc: '联系快递：主动联系快递公司排查' },
+      { keywords: ['先行', '补发', '退款', '不等', '理赔'], desc: '先行补发/退款：不等理赔结果先行处理' },
+      { keywords: ['跟进', '理赔', '流程', '不影响'], desc: '跟进理赔：后续跟进快递理赔流程' },
+      { keywords: ['通知', '客户', '处理', '结果', '第一时间'], desc: '通知客户：补发或退款后第一时间通知' }
+    ]
+  },
+  {
+    num: 5,
+    scenario: '售后4.1 安装不上',
+    scene: '客户按照说明书仍无法完成安装。',
+    dialogue: '客户：后面的篓子卡不严\n客服：发安装视频，上面发的两个视频可以看下\n客户：但是卡不严\n客服：骑着骑着就掉了，反馈厂家',
+    question: '请写出处理"安装不上"售后场景的话术规范步骤。',
+    keyPoints: [
+      { keywords: ['描述', '安装', '步骤', '位置', '现象', '卡在'], desc: '请客户描述卡在哪个安装步骤' },
+      { keywords: ['视频', '安装', '教学', '型号', '卡扣'], desc: '发送对应型号的安装教学视频' },
+      { keywords: ['一对一', '视频', '通话', '指导'], desc: '视频指导后仍无法安装，安排一对一视频通话' },
+      { keywords: ['3次', '换货', '返修', '直接'], desc: '一对一指导3次仍未解决，直接安排换货' },
+      { keywords: ['反馈', '品质', '优化', '安装', '结构'], desc: '将安装困难问题反馈至品质部门' }
+    ]
+  },
+  {
+    num: 6,
+    scenario: '售后5.1 少发配件',
+    scene: '客户收到的商品缺少某配件（螺丝、小零件、拍拍灯等）。',
+    dialogue: '客户：我这个少了一个拍拍灯\n客服：辛苦您拍照或视频发下\n客户：车装完 少了一个拍拍灯\n客服：这边给您补发可以吗？',
+    question: '请写出处理"少发配件"售后场景的话术规范步骤。',
+    keyPoints: [
+      { keywords: ['核实', '缺失', '配件', '名称', '数量', '清单'], desc: '核实缺失的具体配件名称和数量，核对发货清单' },
+      { keywords: ['确认', '型号', '匹配', '规格'], desc: '确认产品型号，匹配对应配件规格' },
+      { keywords: ['立即', '补发', '当天', '费用', '无需'], desc: '立即安排补发缺失配件，当天发出无需客户承担费用' },
+      { keywords: ['时效', '单号', '到达', '跟踪'], desc: '告知预计到达时效，提供快递单号' },
+      { keywords: ['跟进', '签收', '收到', '正常', '使用'], desc: '跟进配件签收情况，确认正常使用' }
+    ]
+  },
+  {
+    num: 7,
+    scenario: '售后6.1 质量问题退货',
+    scene: '因产品质量问题客户要求退货。',
+    dialogue: '客户：第二辆车没有发推杆\n客服：那是给您发错了\n客户：而且怎么还降价了\n客服：可以给您退10元',
+    question: '请写出处理"质量问题退货"售后场景的话术规范步骤。',
+    keyPoints: [
+      { keywords: ['确认', '质量', '问题', '照片', '视频', '佐证'], desc: '确认产品质量问题，请客户提供照片或视频佐证' },
+      { keywords: ['运费', '商家', '承担', '无需', '支付'], desc: '质量问题由商家承担来回运费，客户无需支付' },
+      { keywords: ['退货', '流程', '上门', '取件', '跑腿'], desc: '引导客户走退货流程，安排上门取件' },
+      { keywords: ['退款', '进度', '当天', '到账', '通知'], desc: '跟进退款进度，确保退款当天到账' },
+      { keywords: ['反馈', '品质', '改进', '防止', '复发'], desc: '将质量问题反馈至品质部门，追踪改进' }
+    ]
+  },
+  {
+    num: 8,
+    scenario: '售后7.1 店铺降价差价',
+    scene: '店铺本身降价，客户要求退还差价。',
+    dialogue: '客户：便宜那么多 补差价吧\n客服：支持退30天内的订单差价\n客服：平台优惠券和红包是平台补贴，店铺无法退还',
+    question: '请写出处理"店铺降价差价"售后场景的话术规范步骤。',
+    keyPoints: [
+      { keywords: ['核实', '价格', '差额', '购买', '降价'], desc: '核实购买价格与当前降价后的价格差额' },
+      { keywords: ['价保', '期', '时间', '规则', '查询'], desc: '确认购买时间是否在价保期内' },
+      { keywords: ['符合', '退差价', '当天', '到账', '处理'], desc: '符合价保条件立即退差价，当天处理到账' },
+      { keywords: ['确认', '到账', '通知', '查收'], desc: '确认差价已退至客户账户，通知查收' },
+      { keywords: ['安抚', '情绪', '消除', '不满', '降价'], desc: '安抚客户情绪，消除因降价产生的不满' }
+    ]
+  },
+  {
+    num: 9,
+    scenario: '售后8.1 投诉平台威胁',
+    scene: '客户威胁要找平台投诉/介入。',
+    dialogue: '客户：我调了家里的监控去有关部门反应\n客服：稍等下 我这边申请问下\n客服：非常抱歉，给您退全款\n客户：买家已求助平台',
+    question: '请写出处理"投诉平台威胁"售后场景的话术规范步骤。',
+    keyPoints: [
+      { keywords: ['主管', '介入', '亲自', '接手', '避免', '拖延'], desc: '客服主管第一时间介入，亲自接手处理' },
+      { keywords: ['2小时', '承诺', '方案', '超时', '跟进'], desc: '承诺2小时内给出明确解决方案' },
+      { keywords: ['超出', '预期', '补偿', '退款', '换新', '额外'], desc: '提供超出客户预期的补偿方案' },
+      { keywords: ['跟进', '满意度', '确认', '解决', '彻底'], desc: '跟进客户对方案的满意度，确认彻底解决' },
+      { keywords: ['防止', '平台', '投诉', '店铺', '化解'], desc: '防止客户向平台投诉，将矛盾在店铺内化解' }
+    ]
+  },
+  {
+    num: 10,
+    scenario: '售后8.2 孩子受伤',
+    scene: '产品问题导致宝宝摔倒、受伤，客户情绪非常激动。',
+    dialogue: '客户：孩子骑着骑着突然摔了\n客户：我孩子因为这个事情摔倒在地哇哇大哭\n客服：发生这种情况确实非常抱歉',
+    question: '请写出处理"孩子受伤"售后场景的话术规范步骤。',
+    keyPoints: [
+      { keywords: ['宝宝', '安危', '伤情', '关切', '关心', '询问'], desc: '第一时间询问宝宝安危，关心孩子伤情优先于一切' },
+      { keywords: ['不推卸', '责任', '诚恳', '致歉', '不找借口', '不辩解'], desc: '不推卸责任，诚恳致歉，不找借口不辩解' },
+      { keywords: ['就医', '检查', '安全', '第一', '医院'], desc: '请客户先带宝宝就医检查，确保孩子安全第一' },
+      { keywords: ['全额', '承担', '就医', '费用', '退换', '不设上限'], desc: '全额承担就医费用及产品退换费用，不设上限' },
+      { keywords: ['上报', '品控', '排查', '同批次', '防止', '再发'], desc: '上报品控部门排查同批次产品，防止类似事件再发' }
+    ]
+  }
+];
+
+// ====== Timer ======
+function pad(n) { return n < 10 ? '0' + n : '' + n; }
+function updateTimer() {
+  var elapsed = Math.floor((Date.now() - startTime) / 1000);
+  var h = Math.floor(elapsed / 3600);
+  var m = Math.floor((elapsed % 3600) / 60);
+  var s = elapsed % 60;
+  document.getElementById('timerDisplay').textContent =
+    '已用时：' + pad(h) + ':' + pad(m) + ':' + pad(s);
+}
+setInterval(updateTimer, 1000);
+
+// ====== Escape HTML ======
+function escapeHtml(str) {
+  if (!str) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
+}
+
+// ====== Render Questions ======
+function renderQuestions() {
+  var container = document.getElementById('questionsContainer');
+  var html = '';
+  questions.forEach(function(q, i) {
+    html += '<div class="question-card" id="qcard_' + i + '">';
+    html += '<div class="question-header">';
+    html += '<span class="question-num">' + q.num + '</span>';
+    html += '<span class="question-scenario">' + escapeHtml(q.scenario) + '</span>';
+    html += '<span class="question-points">10分</span>';
+    html += '</div>';
+    html += '<div class="scene-box"><span class="label">场景描述：</span>' + escapeHtml(q.scene) + '</div>';
+    html += '<div class="dialogue-box"><span class="label">对话摘录：</span>\n' + escapeHtml(q.dialogue) + '</div>';
+    html += '<div class="question-text">' + escapeHtml(q.question) + '</div>';
+    html += '<textarea class="answer-textarea" id="answer_' + i + '" rows="5" placeholder="请在此输入你的话术规范步骤，每一步简述即可..."></textarea>';
+    html += '<div class="answer-feedback" id="feedback_' + i + '"></div>';
+    html += '</div>';
+  });
+  container.innerHTML = html;
+}
+
+// ====== Grade Exam (Keyword Matching) ======
+function gradeExam() {
+  var totalScore = 0;
+  var detail = [];
+
+  questions.forEach(function(q, i) {
+    var textarea = document.getElementById('answer_' + i);
+    var answer = textarea ? textarea.value.trim() : '';
+    var matched = 0;
+    var matchedDetails = [];
+    var plainMatchDetails = [];
+    var lowerAnswer = answer.toLowerCase();
+
+    q.keyPoints.forEach(function(kp) {
+      var found = false;
+      for (var j = 0; j < kp.keywords.length; j++) {
+        if (lowerAnswer.indexOf(kp.keywords[j].toLowerCase()) >= 0) {
+          found = true;
+          break;
+        }
+      }
+      if (found) {
+        matched++;
+        matchedDetails.push('<span class="matched">&#10003; ' + escapeHtml(kp.desc) + '</span>');
+        plainMatchDetails.push('✓' + kp.desc);
+      } else {
+        matchedDetails.push('<span class="unmatched">&#10007; ' + escapeHtml(kp.desc) + '</span>');
+        plainMatchDetails.push('✗' + kp.desc);
+      }
+    });
+
+    var score = Math.round(matched / q.keyPoints.length * 10);
+    totalScore += score;
+    var answerSummary = answer.replace(/[\r\n]+/g, ' ').substring(0, 100);
+    detail.push('第' + q.num + '题（' + q.scenario + '）【得分' + score + '/10】答题：' + answerSummary + (answer.length > 100 ? '...' : '') + '；要点：' + plainMatchDetails.join('、'));
+
+    // Show result on the question card
+    var card = document.getElementById('qcard_' + i);
+    card.classList.add('graded');
+    var resultDiv = card.querySelector('.answer-feedback');
+    resultDiv.innerHTML = '<div class="feedback-score">得分：' + score + '/10</div>' +
+      '<div class="feedback-details">' + matchedDetails.join('<br>') + '</div>';
+    resultDiv.style.display = 'block';
+    resultDiv.classList.add('show');
+    // 在题号旁显示得分/总分
+    var ptsSpan = card.querySelector('.question-points');
+    if (ptsSpan) ptsSpan.textContent = score + '/10分';
+  });
+
+  return { totalScore: totalScore, essayScore: totalScore, detail: detail.join('；') };
+}
+
+// ====== Submit Exam ======
+function submitExam() {
+  var name = document.getElementById('nameInput').value.trim();
+  var empId = document.getElementById('empIdInput').value.trim();
+
+  var nameInput = document.getElementById('nameInput');
+  var empIdInput = document.getElementById('empIdInput');
+  nameInput.classList.remove('error');
+  empIdInput.classList.remove('error');
+
+  if (!name) {
+    nameInput.classList.add('error');
+    nameInput.focus();
+    alert('请输入您的姓名！');
+    return;
+  }
+  if (!empId) {
+    empIdInput.classList.add('error');
+    empIdInput.focus();
+    alert('请输入您的手机号！');
+    return;
+  }
+
+  // Check for unanswered questions
+  var unanswered = 0;
+  questions.forEach(function(q, i) {
+    var a = document.getElementById('answer_' + i).value.trim();
+    if (!a) unanswered++;
+  });
+  if (unanswered > 0) {
+    if (!confirm('还有' + unanswered + '道题未作答，确定要提交吗？')) return;
+  }
+
+  if (submitted) {
+    alert('您已提交过本次考试，请勿重复提交。');
+    return;
+  }
+
+  var submitBtn = document.getElementById('submitBtn');
+  submitBtn.disabled = true;
+  submitBtn.textContent = '判卷中...';
+
+  // Grade exam
+  var result = gradeExam();
+
+  // Show result modal
+  showResult(result);
+
+  // Submit to server
+  submitToServer(result, name, empId);
+
+  submitBtn.disabled = false;
+  submitBtn.textContent = '提交评分';
+}
+
+// ====== Show Result Modal ======
+function showResult(result) {
+  var overlay = document.getElementById('resultOverlay');
+  var icon = document.getElementById('resultIcon');
+  var title = document.getElementById('resultTitle');
+  var totalScoreEl = document.getElementById('resultTotalScore');
+  var passBadge = document.getElementById('resultPassBadge');
+  var essayEl = document.getElementById('resultEssay');
+
+  totalScoreEl.innerHTML = result.totalScore + ' <span class="unit">分</span>';
+  essayEl.innerHTML = result.essayScore + ' <span class="max">/ 100</span>';
+
+  var passed = result.totalScore >= 80;
+  if (passed) {
+    icon.className = 'icon pass';
+    icon.innerHTML = '&#10003;';
+    title.textContent = '恭喜通过！';
+    passBadge.className = 'pass-badge pass';
+    passBadge.textContent = '及格 (' + result.totalScore + '/100)';
+  } else {
+    icon.className = 'icon fail';
+    icon.innerHTML = '&#10007;';
+    title.textContent = '未通过';
+    passBadge.className = 'pass-badge fail';
+    passBadge.textContent = '不及格 (' + result.totalScore + '/100)';
+  }
+
+  overlay.classList.add('show');
+  document.getElementById('modalRankingBtn').style.display = 'none';
+}
+
+// ====== Submit to Server ======
+function submitToServer(result, name, empId) {
+  var submitStatus = document.getElementById('submitStatus');
+  submitStatus.innerHTML = '<div style="text-align:center;padding:0.5rem;"><span class="loading-spinner"></span>正在提交成绩...</div>';
+
+  var payload = {
+    name: name,
+    employeeId: empId,
+    testType: testType,
+    examName: examName,
+    totalScore: result.totalScore,
+    singleScore: 0,
+    multiScore: 0,
+    judgeScore: 0,
+    essayScore: result.totalScore,
+    detail: result.detail
+  };
+
+  var xhr = new XMLHttpRequest();
+  xhr.open('POST', '/submit', true);
+  xhr.setRequestHeader('Content-Type', 'application/json');
+  xhr.timeout = 90000;
+
+  xhr.onload = function() {
+    if (xhr.status >= 200 && xhr.status < 300) {
+      try {
+        var resp = JSON.parse(xhr.responseText);
+        if (resp.ok) {
+          submitted = true;
+          submitStatus.innerHTML = '<div style="color:var(--success);font-weight:600;padding:0.5rem;">提交成功！</div>';
+          document.getElementById('rankingBtn').style.display = 'inline-block';
+          document.getElementById('modalRankingBtn').style.display = 'inline-block';
+        } else {
+          submitStatus.innerHTML = '<div class="error-msg">提交失败：' + (resp.error || '未知错误') + '</div>';
+        }
+      } catch (e) {
+        submitted = true;
+        submitStatus.innerHTML = '<div class="error-msg">提交成功（服务器响应解析异常）</div>';
+        document.getElementById('rankingBtn').style.display = 'inline-block';
+        document.getElementById('modalRankingBtn').style.display = 'inline-block';
+      }
+    } else {
+      submitStatus.innerHTML = '<div class="error-msg">提交失败，状态码：' + xhr.status + '。您可截图保存成绩。</div>';
+    }
+  };
+
+  xhr.onerror = function() {
+    submitStatus.innerHTML = '<div class="error-msg">提交失败，无法连接到服务器。您可截图保存成绩。</div>';
+  };
+
+  xhr.ontimeout = function() {
+    submitStatus.innerHTML = '<div class="error-msg">提交超时，请检查服务器是否启动。您可截图保存成绩。</div>';
+  };
+
+  xhr.send(JSON.stringify(payload));
+}
+
+// ====== Close Result Modal ======
+function closeResult() {
+  document.getElementById('resultOverlay').classList.remove('show');
+}
+
+// ====== Open Ranking ======
+var rankingTestType = testType;
+
+function openRanking(rankTestType) {
+  if (rankTestType) {
+    rankingTestType = rankTestType;
+  }
+  document.getElementById('rankingOverlay').classList.add('show');
+  var content = document.getElementById('rankingContent');
+  content.innerHTML = '<div style="text-align:center;padding:1.5rem;"><span class="loading-spinner"></span>加载中...</div>';
+
+  var xhr = new XMLHttpRequest();
+  xhr.open('GET', '/ranking?examName=' + encodeURIComponent(examName) + '&testType=' + encodeURIComponent(rankingTestType), true);
+  xhr.timeout = 90000;
+
+  xhr.onload = function() {
+    if (xhr.status >= 200 && xhr.status < 300) {
+      try {
+        var resp = JSON.parse(xhr.responseText);
+        if (resp.ok && resp.data && resp.data.records) {
+          renderRanking(resp.data.records);
+        } else {
+          content.innerHTML = '<div class="error-msg">暂无排行榜数据</div>';
+        }
+      } catch (e) {
+        content.innerHTML = '<div class="error-msg">数据解析失败</div>';
+      }
+    } else {
+      content.innerHTML = '<div class="error-msg">获取排行榜失败，状态码：' + xhr.status + '</div>';
+    }
+  };
+
+  xhr.onerror = function() {
+    content.innerHTML = '<div class="error-msg">无法连接到服务器，请确保中继服务已启动</div>';
+  };
+
+  xhr.ontimeout = function() {
+    content.innerHTML = '<div class="error-msg">请求超时，请稍后重试</div>';
+  };
+
+  xhr.send();
+}
+
+// ====== Render Ranking Table ======
+function renderRanking(records) {
+  var content = document.getElementById('rankingContent');
+
+  if (!records || records.length === 0) {
+    content.innerHTML = '<div style="text-align:center;padding:1.5rem;color:var(--muted);">暂无考试成绩记录</div>';
+    return;
+  }
+
+  var aActive = rankingTestType === 'A卷' ? 'btn-primary' : 'btn-outline';
+  var bActive = rankingTestType === 'B卷' ? 'btn-primary' : 'btn-outline';
+
+  var html = '<div style="text-align:center;margin-bottom:1rem;">';
+  html += '<button class="btn ' + aActive + '" style="margin-right:0.5rem;padding:0.4rem 1.2rem;font-size:0.85rem;" onclick="openRanking(\'A卷\')">A卷排名</button>';
+  html += '<button class="btn ' + bActive + '" style="padding:0.4rem 1.2rem;font-size:0.85rem;" onclick="openRanking(\'B卷\')">B卷排名</button>';
+  html += '</div>';
+
+  html += '<table class="ranking-table">';
+  html += '<thead><tr><th>排名</th><th>姓名</th><th>手机号</th><th>总分</th><th>状态</th></tr></thead><tbody>';
+
+  records.forEach(function(record, index) {
+    var rank = index + 1;
+    var medalClass = 'normal';
+
+    if (rank === 1) medalClass = 'gold';
+    else if (rank === 2) medalClass = 'silver';
+    else if (rank === 3) medalClass = 'bronze';
+
+    var passStatus;
+    if (record.passStatus === '及格') {
+      passStatus = '<span class="rank-pass">及格</span>';
+    } else if (record.passStatus === '不及格') {
+      passStatus = '<span class="rank-fail">不及格</span>';
+    } else {
+      passStatus = (record.totalScore >= 80) ? '<span class="rank-pass">及格</span>' : '<span class="rank-fail">不及格</span>';
+    }
+
+    html += '<tr>';
+    html += '<td><span class="rank-medal ' + medalClass + '">' + rank + '</span></td>';
+    html += '<td>' + escapeHtml(record.name) + '</td>';
+    html += '<td>' + escapeHtml(record.employeeId) + '</td>';
+    html += '<td><strong>' + record.totalScore + '</strong></td>';
+    html += '<td>' + passStatus + '</td>';
+    html += '</tr>';
+  });
+
+  html += '</tbody></table>';
+  content.innerHTML = html;
+}
+
+// ====== Close Ranking ======
+function closeRanking() {
+  document.getElementById('rankingOverlay').classList.remove('show');
+}
+
+// ====== Close modals on overlay click ======
+document.getElementById('resultOverlay').addEventListener('click', function(e) {
+  if (e.target === this) closeResult();
+});
+document.getElementById('rankingOverlay').addEventListener('click', function(e) {
+  if (e.target === this) closeRanking();
+});
+
+// ====== Initialize ======
+window.onload = function() {
+  renderQuestions();
+  updateTimer();
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,1579 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>售前客服入职考试（B卷）</title>
+  <style>
+    :root {
+      --primary: #7c3aed;
+      --primary-dark: #5b21b6;
+      --primary-light: #a78bfa;
+      --primary-bg: #f5f3ff;
+      --bg: #ffffff;
+      --bg2: #f7f8fa;
+      --ink: #1a1a2e;
+      --muted: #6b7280;
+      --rule: #e2e5ea;
+      --success: #059669;
+      --warning: #d97706;
+      --danger: #dc2626;
+      --gold: #f59e0b;
+      --silver: #9ca3af;
+      --bronze: #d97706;
+      --font: 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif;
+      --max: 920px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; scroll-behavior: smooth; }
+    body {
+      font-family: var(--font);
+      color: var(--ink);
+      background: #f0edf5;
+      line-height: 1.8;
+      padding: 1rem;
+    }
+    @media print {
+      body { padding: 0; font-size: 14px; background: #fff; }
+      .no-print { display: none !important; }
+      .question-card { page-break-inside: avoid; }
+    }
+    article.page {
+      max-width: var(--max);
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .exam-header {
+      background: linear-gradient(135deg, #5b21b6 0%, #7c3aed 50%, #8b5cf6 100%);
+      color: #fff;
+      padding: 2.5rem 2rem;
+      border-radius: 16px;
+      margin-bottom: 2rem;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(124, 58, 237, 0.3);
+    }
+    .exam-header h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.05em;
+    }
+    .exam-header .subtitle {
+      font-size: 1rem;
+      opacity: 0.85;
+      margin-bottom: 1.5rem;
+    }
+    .exam-meta {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+    .exam-meta span {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: rgba(255,255,255,0.15);
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+    }
+
+    /* Info form */
+    .info-section {
+      background: var(--bg);
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      padding: 1.5rem 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    }
+    .info-section h2 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
+    .info-field label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+      font-weight: 500;
+    }
+    .info-field input {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border: 1.5px solid var(--rule);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: var(--font);
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+    .info-field input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+    }
+
+    /* Score overview */
+    .score-overview {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+    .score-card {
+      background: var(--bg);
+      border: 1px solid var(--rule);
+      border-radius: 10px;
+      padding: 1rem;
+      text-align: center;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    }
+    .score-card .label { font-size: 0.8rem; color: var(--muted); white-space: nowrap; }
+    .score-card .value { font-size: 1.5rem; font-weight: 700; color: var(--primary); }
+    .score-card .unit { font-size: 0.8rem; color: var(--muted); }
+
+    /* Section divider */
+    .section-divider {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #fff;
+      padding: 0.75rem 1.5rem;
+      border-radius: 10px;
+      margin: 2rem 0 1.25rem;
+      font-size: 1.05rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .section-divider .section-score {
+      margin-left: auto;
+      font-size: 0.85rem;
+      font-weight: 400;
+      opacity: 0.85;
+    }
+
+    /* Question card */
+    .question-card {
+      background: var(--bg);
+      border: 1px solid var(--rule);
+      border-radius: 10px;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    }
+    .question-card:hover { border-color: var(--primary-light); }
+    .question-card.correct {
+      border-color: var(--success);
+      background: #f0fdf4;
+    }
+    .question-card.wrong {
+      border-color: var(--danger);
+      background: #fef2f2;
+    }
+    .question-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+    .question-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2rem;
+      height: 2rem;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 50%;
+      font-size: 0.85rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .question-type {
+      font-size: 0.75rem;
+      background: var(--primary-bg);
+      color: var(--primary);
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    .question-points {
+      margin-left: auto;
+      font-size: 0.8rem;
+      color: var(--primary);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .question-body {
+      margin-left: 2.5rem;
+      font-size: 0.95rem;
+      line-height: 1.8;
+    }
+
+    /* Options */
+    .options {
+      margin: 0.75rem 0 0 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .option {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      padding: 0.5rem 0.75rem;
+      cursor: pointer;
+      border-radius: 6px;
+      transition: background 0.15s;
+    }
+    .option:hover { background: var(--primary-bg); }
+
+    /* Radio circle */
+    .option-circle {
+      width: 1.25rem;
+      height: 1.25rem;
+      border: 2px solid var(--rule);
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 0.15rem;
+      position: relative;
+      transition: border-color 0.2s;
+    }
+    .option-circle::after {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 0.5rem; height: 0.5rem;
+      border-radius: 50%;
+      background: var(--primary);
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .option.selected .option-circle { border-color: var(--primary); }
+    .option.selected .option-circle::after { opacity: 1; }
+
+    /* Checkbox */
+    .option-check {
+      width: 1.25rem;
+      height: 1.25rem;
+      border: 2px solid var(--rule);
+      border-radius: 3px;
+      flex-shrink: 0;
+      margin-top: 0.15rem;
+      position: relative;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .option-check::after {
+      content: '';
+      position: absolute;
+      top: 2px; left: 4px;
+      width: 4px; height: 8px;
+      border: solid #fff;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .option.selected .option-check { background: var(--primary); border-color: var(--primary); }
+    .option.selected .option-check::after { opacity: 1; }
+
+    /* Judgment */
+    .judgment-options {
+      display: flex;
+      gap: 2rem;
+      margin-top: 0.5rem;
+      margin-left: 2.5rem;
+    }
+    .judgment-option {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      cursor: pointer;
+      padding: 0.4rem 1rem;
+      border-radius: 6px;
+      transition: background 0.15s;
+    }
+    .judgment-option:hover { background: var(--primary-bg); }
+    .judgment-circle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.5rem;
+      height: 1.5rem;
+      border: 2px solid var(--rule);
+      border-radius: 50%;
+      transition: border-color 0.2s;
+    }
+    .judgment-option.selected .judgment-circle {
+      border-color: var(--primary);
+    }
+    .judgment-option.selected .judgment-circle-inner {
+      width: 0.6rem;
+      height: 0.6rem;
+      border-radius: 50%;
+      background: var(--primary);
+      display: inline-block;
+    }
+
+    /* Answer reveal */
+    .answer-reveal {
+      margin-top: 0.75rem;
+      padding: 0.75rem 1rem;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      display: none;
+      margin-left: 2.5rem;
+    }
+    .answer-reveal.show { display: block; }
+    .answer-reveal .label {
+      font-weight: 700;
+      color: var(--success);
+      margin-bottom: 0.25rem;
+    }
+    .answer-reveal.wrong {
+      background: #fef2f2;
+      border-color: #fecaca;
+    }
+    .answer-reveal.wrong .label { color: var(--danger); }
+
+    /* Submit bar */
+    .submit-bar {
+      position: sticky;
+      bottom: 0;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--rule);
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1rem;
+      z-index: 100;
+      border-radius: 12px 12px 0 0;
+      max-width: var(--max);
+      margin: 2rem auto 0;
+    }
+    .btn {
+      padding: 0.65rem 1.5rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: var(--font);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(124, 58, 237, 0.4);
+    }
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+    }
+    .btn-outline:hover { background: var(--primary-bg); }
+    .btn-success {
+      background: linear-gradient(135deg, var(--success) 0%, #047857 100%);
+      color: #fff;
+    }
+    .btn-success:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.4);
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold) 0%, #d97706 100%);
+      color: #fff;
+    }
+    .btn-gold:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.4);
+    }
+
+    /* Result card */
+    .result-card {
+      display: none;
+      background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);
+      border: 2px solid var(--success);
+      border-radius: 16px;
+      padding: 2rem;
+      text-align: center;
+      margin: 2rem 0;
+    }
+    .result-card.show { display: block; }
+    .result-card.fail {
+      background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+      border-color: var(--danger);
+    }
+    .result-card h2 {
+      font-size: 1.5rem;
+      color: var(--success);
+      margin-bottom: 0.5rem;
+    }
+    .result-card.fail h2 { color: var(--danger); }
+    .result-score {
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--success);
+    }
+    .result-card.fail .result-score { color: var(--danger); }
+    .result-msg { font-size: 1rem; color: var(--muted); margin-top: 0.5rem; }
+    .result-detail {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    .result-detail-card {
+      background: rgba(255,255,255,0.7);
+      border-radius: 10px;
+      padding: 1rem;
+    }
+    .result-detail-card .label { font-size: 0.8rem; color: var(--muted); }
+    .result-detail-card .value {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .result-detail-card .sub { font-size: 0.75rem; color: var(--muted); }
+
+    /* Ranking Modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .modal-overlay.show { display: flex; }
+    .modal-content {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 600px;
+      width: 100%;
+      max-height: 80vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    }
+    .modal-header {
+      padding: 1.5rem 2rem;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-header h2 {
+      font-size: 1.2rem;
+      color: var(--primary);
+    }
+    .modal-close {
+      width: 2rem;
+      height: 2rem;
+      border: none;
+      background: var(--bg2);
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+    .modal-close:hover { background: var(--rule); }
+    .modal-body { padding: 1.5rem 2rem; }
+
+    .ranking-list { list-style: none; }
+    .ranking-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 0.75rem;
+      border-bottom: 1px solid var(--rule);
+      transition: background 0.15s;
+    }
+    .ranking-item:last-child { border-bottom: none; }
+    .ranking-item:hover { background: var(--bg2); border-radius: 8px; }
+    .ranking-rank {
+      width: 2.5rem;
+      height: 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      font-weight: 700;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .ranking-rank.gold { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; box-shadow: 0 2px 8px rgba(245,158,11,0.4); }
+    .ranking-rank.silver { background: linear-gradient(135deg, #9ca3af, #6b7280); color: #fff; box-shadow: 0 2px 8px rgba(156,163,175,0.4); }
+    .ranking-rank.bronze { background: linear-gradient(135deg, #d97706, #b45309); color: #fff; box-shadow: 0 2px 8px rgba(217,119,6,0.4); }
+    .ranking-rank.normal { background: var(--bg2); color: var(--muted); }
+    .ranking-info { flex: 1; }
+    .ranking-name { font-weight: 600; font-size: 0.95rem; }
+    .ranking-empid { font-size: 0.8rem; color: var(--muted); }
+    .ranking-score {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .ranking-type {
+      font-size: 0.75rem;
+      color: var(--muted);
+      background: var(--primary-bg);
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+    }
+    .ranking-empty {
+      text-align: center;
+      padding: 2rem;
+      color: var(--muted);
+    }
+
+    .submit-status {
+      display: none;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .submit-status.show { display: inline-block; }
+    .submit-status.success {
+      background: #f0fdf4;
+      color: var(--success);
+      border: 1px solid #bbf7d0;
+    }
+    .submit-status.error {
+      background: #fef2f2;
+      color: var(--danger);
+      border: 1px solid #fecaca;
+    }
+    .submit-status.loading {
+      background: var(--primary-bg);
+      color: var(--primary);
+      border: 1px solid var(--primary-light);
+    }
+
+    /* Tag */
+    .tag-danger {
+      display: inline-block;
+      background: #fef2f2;
+      color: var(--danger);
+      padding: 0.1rem 0.4rem;
+      border-radius: 3px;
+      font-size: 0.85em;
+      font-weight: 600;
+    }
+    .tag-warning {
+      display: inline-block;
+      background: #fffbeb;
+      color: var(--warning);
+      padding: 0.1rem 0.4rem;
+      border-radius: 3px;
+      font-size: 0.85em;
+      font-weight: 600;
+    }
+    .tag-purple {
+      display: inline-block;
+      background: var(--primary-bg);
+      color: var(--primary);
+      padding: 0.1rem 0.4rem;
+      border-radius: 3px;
+      font-size: 0.85em;
+      font-weight: 600;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--rule);
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .score-overview { grid-template-columns: repeat(2, 1fr); }
+      .info-grid { grid-template-columns: 1fr; }
+      .exam-meta { flex-direction: column; align-items: center; gap: 0.5rem; }
+      .question-body { margin-left: 0; }
+      .options { margin-left: 0; }
+      .answer-reveal { margin-left: 0; }
+      .judgment-options { margin-left: 0; }
+      .result-detail { grid-template-columns: 1fr; }
+      .submit-bar { flex-direction: column; gap: 0.75rem; }
+    }
+  </style>
+</head>
+<body>
+  <article class="page">
+    <!-- Header -->
+    <header class="exam-header">
+      <h1>售前客服入职考试（B卷）</h1>
+      <div class="subtitle">涵盖平台规则、回复违规、后台操作、售后时效等核心知识点</div>
+      <div class="exam-meta">
+        <span>考试时间：60分钟</span>
+        <span>满分：100分</span>
+        <span>及格线：80分</span>
+        <span>适用对象：新入职客服人员</span>
+      </div>
+    </header>
+
+    <!-- Info section -->
+    <section class="info-section no-print" id="infoSection">
+      <h2>考生信息</h2>
+      <div class="info-grid">
+        <div class="info-field">
+          <label for="inputName">姓名</label>
+          <input type="text" id="inputName" placeholder="请输入您的姓名" autocomplete="name">
+        </div>
+        <div class="info-field">
+          <label for="inputEmpId">手机号</label>
+          <input type="text" id="inputEmpId" placeholder="请输入您的手机号" autocomplete="off">
+        </div>
+      </div>
+    </section>
+
+    <!-- Score overview -->
+    <div class="score-overview no-print">
+      <div class="score-card">
+        <div class="label">单选题</div>
+        <div class="value">40</div>
+        <div class="unit">分（8题 &times; 5分）</div>
+      </div>
+      <div class="score-card">
+        <div class="label">多选题</div>
+        <div class="value">28</div>
+        <div class="unit">分（4题 &times; 7分）</div>
+      </div>
+      <div class="score-card">
+        <div class="label">判断题</div>
+        <div class="value">32</div>
+        <div class="unit">分（8题 &times; 4分）</div>
+      </div>
+      <div class="score-card">
+        <div class="label">总分</div>
+        <div class="value">100</div>
+        <div class="unit">分</div>
+      </div>
+    </div>
+
+    <!-- Result card -->
+    <div class="result-card" id="resultCard">
+      <h2 id="resultTitle">考试成绩</h2>
+      <div class="result-score" id="resultScore">0</div>
+      <div class="result-msg" id="resultMsg"></div>
+      <div class="result-detail" id="resultDetail">
+        <div class="result-detail-card">
+          <div class="label">单选题得分</div>
+          <div class="value" id="singleScoreDisplay">0</div>
+          <div class="sub">/ 40分</div>
+        </div>
+        <div class="result-detail-card">
+          <div class="label">多选题得分</div>
+          <div class="value" id="multiScoreDisplay">0</div>
+          <div class="sub">/ 28分</div>
+        </div>
+        <div class="result-detail-card">
+          <div class="label">判断题得分</div>
+          <div class="value" id="judgeScoreDisplay">0</div>
+          <div class="sub">/ 32分</div>
+        </div>
+      </div>
+    </div>
+
+        <main>
+      <!-- ==================== Part 1: Single Choice ==================== -->
+      <div class="section-divider">
+        第一部分：单项选择题（共8题，每题5分，共40分）
+        <span class="section-score">请选择唯一正确答案</span>
+      </div>
+
+      <!-- S1 -->
+    <div class="question-card" data-correct="A" data-type="single" data-points="5">
+      <div class="question-header">
+        <span class="question-num">1</span>
+        <span class="question-type">单选</span>
+        <span class="question-points">5分</span>
+      </div>
+      <div class="question-body">
+        我司售前客服要求的首次响应时长标准是？
+      </div>
+    <div class="options">
+      <div class="option" data-value="A"><span class="option-circle"></span> A. 10秒内</div>
+      <div class="option" data-value="B"><span class="option-circle"></span> B. 30秒内</div>
+      <div class="option" data-value="C"><span class="option-circle"></span> C. 1分钟内</div>
+      <div class="option" data-value="D"><span class="option-circle"></span> D. 无硬性要求</div>
+    </div>
+      <div class="answer-reveal">
+        <div class="label">正确答案：A</div>
+        A。官方对售前客服回复速度的要求：首次响应在10秒内，平均响应在15秒内。
+      </div>
+    </div>
+
+      <!-- S2 -->
+    <div class="question-card" data-correct="B" data-type="single" data-points="5">
+      <div class="question-header">
+        <span class="question-num">2</span>
+        <span class="question-type">单选</span>
+        <span class="question-points">5分</span>
+      </div>
+      <div class="question-body">
+        我司售前客服要求的平均响应时长标准是？
+      </div>
+    <div class="options">
+      <div class="option" data-value="A"><span class="option-circle"></span> A. 10秒内</div>
+      <div class="option" data-value="B"><span class="option-circle"></span> B. 15秒内</div>
+      <div class="option" data-value="C"><span class="option-circle"></span> C. 30秒内</div>
+      <div class="option" data-value="D"><span class="option-circle"></span> D. 1分钟内</div>
+    </div>
+      <div class="answer-reveal">
+        <div class="label">正确答案：B</div>
+        B。平均响应要求15秒内；高峰时段除外，仍应尽量缩短回复速度。
+      </div>
+    </div>
+
+      <!-- S3 -->
+    <div class="question-card" data-correct="B" data-type="single" data-points="5">
+      <div class="question-header">
+        <span class="question-num">3</span>
+        <span class="question-type">单选</span>
+        <span class="question-points">5分</span>
+      </div>
+      <div class="question-body">
+        关于各平台通用禁词（平台/品牌类），以下哪种行为违规？
+      </div>
+    <div class="options">
+      <div class="option" data-value="A"><span class="option-circle"></span> A. 客服不提及任何平台名称</div>
+      <div class="option" data-value="B"><span class="option-circle"></span> B. 客服完整说出第三方平台名称（如"天猫""京东"）</div>
+      <div class="option" data-value="C"><span class="option-circle"></span> C. 客服使用缩写或符号代替</div>
+      <div class="option" data-value="D"><span class="option-circle"></span> D. 客服仅口头承诺不写出来</div>
+    </div>
+      <div class="answer-reveal">
+        <div class="label">正确答案：B</div>
+        B。平台禁词（平台/品牌）规定：不能出现完整的平台名称，禁止出现第三方平台、完整品牌名称、品牌LOGO（含视频形式）。
+      </div>
+    </div>
+
+      <!-- S4 -->
+    <div class="question-card" data-correct="A" data-type="single" data-points="5">
+      <div class="question-header">
+        <span class="question-num">4</span>
+        <span class="question-type">单选</span>
+        <span class="question-points">5分</span>
+      </div>
+      <div class="question-body">
+        「您大概给宝宝选推车预算在多少区间呢？」这句话属于哪一类探询？
+      </div>
+    <div class="options">
+      <div class="option" data-value="A"><span class="option-circle"></span> A. 预算探询</div>
+      <div class="option" data-value="B"><span class="option-circle"></span> B. 场景探询</div>
+      <div class="option" data-value="C"><span class="option-circle"></span> C. 角色探询</div>
+      <div class="option" data-value="D"><span class="option-circle"></span> D. 痛点探询</div>
+    </div>
+      <div class="answer-reveal">
+        <div class="label">正确答案：A</div>
+        A。探询四维模型包括场景、角色、痛点、预算四类；询问预算范围属于预算探询。
+      </div>
+    </div>
+
+      <!-- S5 -->
+    <div class="question-card" data-correct="B" data-type="single" data-points="5">
+      <div class="question-header">
+        <span class="question-num">5</span>
+        <span class="question-type">单选</span>
+        <span class="question-points">5分</span>
+      </div>
+      <div class="question-body">
+        「这款推车是买给自家宝宝用，还是送人呀？」这句话属于哪一类探询？
+      </div>
+    <div class="options">
+      <div class="option" data-value="A"><span class="option-circle"></span> A. 预算探询</div>
+      <div class="option" data-value="B"><span class="option-circle"></span> B. 角色探询</div>
+      <div class="option" data-value="C"><span class="option-circle"></span> C. 场景探询</div>
+      <div class="option" data-value="D"><span class="option-circle"></span> D. 痛点探询</div>
+    </div>
+      <div class="answer-reveal">
+        <div class="label">正确答案：B</div>
+        B。探询了解"给谁用/谁买"，属于角色探询，用于判断不同规格或送礼需求。
+      </div>
+    </div>
+
+      <!-- S6 -->
+    <div class="question-card" data-correct="C" data-type="single" data-points="5">
+      <div class="question-header">
+        <span class="question-num">6</span>
+        <span class="question-type">单选</span>
+        <span class="question-points">5分</span>
+      </div>
+      <div class="question-body">
+        客户已下单推车，客服再推荐同品牌的提篮、遮阳棚等配套产品，属于哪种关联推荐？
+      </div>
+    <div class="options">
+      <div class="option" data-value="A"><span class="option-circle"></span> A. 热销式</div>
+      <div class="option" data-value="B"><span class="option-circle"></span> B. 延展式</div>
+      <div class="option" data-value="C"><span class="option-circle"></span> C. 互补式</div>
+      <div class="option" data-value="D"><span class="option-circle"></span> D. 替代式</div>
+    </div>
+      <div class="answer-reveal">
+        <div class="label">正确答案：C</div>
+        C。互补式：主产品加配件搭配推荐，如推车+提篮/遮阳棚，提升客单价。
+      </div>
+    </div>
+
+      <!-- S7 -->
+    <div class="question-card" data-correct="D" data-type="single" data-points="5">
+      <div class="question-header">
+        <span class="question-num">7</span>
+        <span class="question-type">单选</span>
+        <span class="question-points">5分</span>
+      </div>
+      <div class="question-body">
+        关于平台售后退货退款的处理时效，正确的是？
+      </div>
+    <div class="options">
+      <div class="option" data-value="A"><span class="option-circle"></span> A. 最迟3天内处理完毕</div>
+      <div class="option" data-value="B"><span class="option-circle"></span> B. 需要客户催促才处理</div>
+      <div class="option" data-value="C"><span class="option-circle"></span> C. 不限时长，重要即可</div>
+      <div class="option" data-value="D"><span class="option-circle"></span> D. 仓库签收入库后，工作时间内4小时处理完毕</div>
+    </div>
+      <div class="answer-reveal">
+        <div class="label">正确答案：D</div>
+        D。后台售后：退货退款订单，仓库签收入库后，工作时间内4小时处理完毕。未发货订单仅退款会自动退。
+      </div>
+    </div>
+
+      <!-- S8 -->
+    <div class="question-card" data-correct="B" data-type="single" data-points="5">
+      <div class="question-header">
+        <span class="question-num">8</span>
+        <span class="question-type">单选</span>
+        <span class="question-points">5分</span>
+      </div>
+      <div class="question-body">
+        订单交易完成后，正确的邀请客户评价方式是？
+      </div>
+    <div class="options">
+      <div class="option" data-value="A"><span class="option-circle"></span> A. 告诉客户"给好评就有返现"</div>
+      <div class="option" data-value="B"><span class="option-circle"></span> B. 自然委婉地告知客户评价入口位置，态度诚恳不强制</div>
+      <div class="option" data-value="C"><span class="option-circle"></span> C. 每隔几分钟反复催促客户</div>
+      <div class="option" data-value="D"><span class="option-circle"></span> D. 不邀请评价，避免打扰</div>
+    </div>
+      <div class="answer-reveal">
+        <div class="label">正确答案：B</div>
+        B。邀请评价要自然委婉、态度诚恳，明确告知评价入口位置；不得好评返现利诱或反复催促。
+      </div>
+    </div>
+
+      <!-- ==================== Part 2: Multiple Choice ==================== -->
+      <div class="section-divider">
+        第二部分：多项选择题（共4题，每题7分，共28分）
+        <span class="section-score">请选择所有正确答案</span>
+      </div>
+
+      <!-- M1 -->
+    <div class="question-card" data-correct="A,B,C,D" data-type="multi" data-points="7">
+      <div class="question-header">
+        <span class="question-num">1</span>
+        <span class="question-type">多选</span>
+        <span class="question-points">7分</span>
+      </div>
+      <div class="question-body">
+        售前接待过程中，常见的平台售后问题类型包括？
+      </div>
+    <div class="options">
+      <div class="option" data-value="A"><span class="option-check"></span> A. 发货问题</div>
+      <div class="option" data-value="B"><span class="option-check"></span> B. 物流查询</div>
+      <div class="option" data-value="C"><span class="option-check"></span> C. 产品问题</div>
+      <div class="option" data-value="D"><span class="option-check"></span> D. 发生售后申请需确认</div>
+      <div class="option" data-value="E"><span class="option-check"></span> E. 与交易无关的闲聊</div>
+    </div>
+      <div class="answer-reveal">
+        <div class="label">正确答案：A、B、C、D</div>
+        A、B、C、D。常见的平台售后问题包括发货问题、物流查询、产品问题、发生售后申请需确认等，均需按对应话术与流程处理。
+      </div>
+    </div>
+
+      <!-- M2 -->
+    <div class="question-card" data-correct="A,B,C" data-type="multi" data-points="7">
+      <div class="question-header">
+        <span class="question-num">2</span>
+        <span class="question-type">多选</span>
+        <span class="question-points">7分</span>
+      </div>
+      <div class="question-body">
+        促单推荐中包含的「促单三大策略」是？
+      </div>
+    <div class="options">
+      <div class="option" data-value="A"><span class="option-check"></span> A. 条件诱惑</div>
+      <div class="option" data-value="B"><span class="option-check"></span> B. 价格刺激</div>
+      <div class="option" data-value="C"><span class="option-check"></span> C. 情感共鸣</div>
+      <div class="option" data-value="D"><span class="option-check"></span> D. 强行恐吓</div>
+      <div class="option" data-value="E"><span class="option-check"></span> E. 编造数据</div>
+    </div>
+      <div class="answer-reveal">
+        <div class="label">正确答案：A、B、C</div>
+        A、B、C。促单三大策略：条件诱惑、价格刺激、情感共鸣；结合关联推荐四式提升客单价。
+      </div>
+    </div>
+
+      <!-- M3 -->
+    <div class="question-card" data-correct="A,B,C" data-type="multi" data-points="7">
+      <div class="question-header">
+        <span class="question-num">3</span>
+        <span class="question-type">多选</span>
+        <span class="question-points">7分</span>
+      </div>
+      <div class="question-body">
+        会话转交后，接入客服应做到？
+      </div>
+    <div class="options">
+      <div class="option" data-value="A"><span class="option-check"></span> A. 先阅读历史会话内容再回复</div>
+      <div class="option" data-value="B"><span class="option-check"></span> B. 不重复提问客户已说过的内容</div>
+      <div class="option" data-value="C"><span class="option-check"></span> C. 优先处理转出接入后的会话</div>
+      <div class="option" data-value="D"><span class="option-check"></span> D. 直接结束会话等客户再问</div>
+      <div class="option" data-value="E"><span class="option-check"></span> E. 只向客户索要工号</div>
+    </div>
+      <div class="answer-reveal">
+        <div class="label">正确答案：A、B、C</div>
+        A、B、C。转交要优先处理转出接入后的会话；接入客服先阅读历史会话，禁止未读前文直接提问，也不得重复提问。
+      </div>
+    </div>
+
+      <!-- M4 -->
+    <div class="question-card" data-correct="A,B,D" data-type="multi" data-points="7">
+      <div class="question-header">
+        <span class="question-num">4</span>
+        <span class="question-type">多选</span>
+        <span class="question-points">7分</span>
+      </div>
+      <div class="question-body">
+        以下哪些属于引导探询时的开放式（而非封闭式）问题？
+      </div>
+    <div class="options">
+      <div class="option" data-value="A"><span class="option-check"></span> A. 「平时宝宝在家玩还是带出门呀？」</div>
+      <div class="option" data-value="B"><span class="option-check"></span> B. 「之前用的推车哪里不太方便？」</div>
+      <div class="option" data-value="C"><span class="option-check"></span> C. 「您要不要买？」</div>
+      <div class="option" data-value="D"><span class="option-check"></span> D. 「有没有特别想解决的问题呀？」</div>
+      <div class="option" data-value="E"><span class="option-check"></span> E. 「是买还是不买？」</div>
+    </div>
+      <div class="answer-reveal">
+        <div class="label">正确答案：A、B、D</div>
+        A、B、D。探询应多用开放式问题（让客户多说），少用封闭式（只能答是/否）。C、E为封闭式且带强推意味，不利于探询。
+      </div>
+    </div>
+
+      <!-- ==================== Part 3: True/False ==================== -->
+      <div class="section-divider">
+        第三部分：判断题（共8题，每题4分，共32分）
+        <span class="section-score">请判断对错</span>
+      </div>
+
+      <!-- J1 -->
+    <div class="question-card" data-correct="错" data-type="judge" data-points="4">
+      <div class="question-header">
+        <span class="question-num">1</span>
+        <span class="question-type">判断</span>
+        <span class="question-points">4分</span>
+      </div>
+      <div class="question-body">
+        售前接待时，客服可以用「嗯」「在」「有」等单字回复客户。
+      </div>
+    <div class="judgment-options">
+      <div class="judgment-option" data-value="对"><span class="judgment-circle"><span class="judgment-circle-inner"></span></span> 对</div>
+      <div class="judgment-option" data-value="错"><span class="judgment-circle"><span class="judgment-circle-inner"></span></span> 错</div>
+    </div>
+      <div class="answer-reveal">
+        <div class="label">正确答案：错</div>
+        错误。售前SOP欢迎顾客环节明确：禁止一字回答「在/有/嗯」等，应热情完整地欢迎并主动引导。
+      </div>
+    </div>
+
+      <!-- J2 -->
+    <div class="question-card" data-correct="错" data-type="judge" data-points="4">
+      <div class="question-header">
+        <span class="question-num">2</span>
+        <span class="question-type">判断</span>
+        <span class="question-points">4分</span>
+      </div>
+      <div class="question-body">
+        客服直接照搬标准话术模板回复即可，无需根据客户的实际情况做个性化调整。
+      </div>
+    <div class="judgment-options">
+      <div class="judgment-option" data-value="对"><span class="judgment-circle"><span class="judgment-circle-inner"></span></span> 对</div>
+      <div class="judgment-option" data-value="错"><span class="judgment-circle"><span class="judgment-circle-inner"></span></span> 错</div>
+    </div>
+      <div class="answer-reveal">
+        <div class="label">正确答案：错</div>
+        错误。售前SOP提示避免机械套用话术，应结合客户具体情况灵活运用话术，防止生搬硬套。
+      </div>
+    </div>
+
+      <!-- J3 -->
+    <div class="question-card" data-correct="对" data-type="judge" data-points="4">
+      <div class="question-header">
+        <span class="question-num">3</span>
+        <span class="question-type">判断</span>
+        <span class="question-points">4分</span>
+      </div>
+      <div class="question-body">
+        探询过程中，应多用开放式问题（让客户多说），少用封闭式问题（只能答是/否）。
+      </div>
+    <div class="judgment-options">
+      <div class="judgment-option" data-value="对"><span class="judgment-circle"><span class="judgment-circle-inner"></span></span> 对</div>
+      <div class="judgment-option" data-value="错"><span class="judgment-circle"><span class="judgment-circle-inner"></span></span> 错</div>
+    </div>
+      <div class="answer-reveal">
+        <div class="label">正确答案：对</div>
+        正确。探询强调多用开放式提问更好地挖掘需求，封闭式尽量少用，并注意提问节奏与相关性。
+      </div>
+    </div>
+
+      <!-- J4 -->
+    <div class="question-card" data-correct="对" data-type="judge" data-points="4">
+      <div class="question-header">
+        <span class="question-num">4</span>
+        <span class="question-type">判断</span>
+        <span class="question-points">4分</span>
+      </div>
+      <div class="question-body">
+        邀请客户评价时，应在客户确认收货后进行，借此话题自然引导更合适。
+      </div>
+    <div class="judgment-options">
+      <div class="judgment-option" data-value="对"><span class="judgment-circle"><span class="judgment-circle-inner"></span></span> 对</div>
+      <div class="judgment-option" data-value="错"><span class="judgment-circle"><span class="judgment-circle-inner"></span></span> 错</div>
+    </div>
+      <div class="answer-reveal">
+        <div class="label">正确答案：对</div>
+        正确。邀请评价把握时机，确认收货后借此自然引导；态度诚恳、不强制、不返现利诱。
+      </div>
+    </div>
+
+      <!-- J5 -->
+    <div class="question-card" data-correct="对" data-type="judge" data-points="4">
+      <div class="question-header">
+        <span class="question-num">5</span>
+        <span class="question-type">判断</span>
+        <span class="question-points">4分</span>
+      </div>
+      <div class="question-body">
+        FABE法则中，E（证据）是成交关键的一步，客服应在聊天中多发视频/证书等素材提升说服力。
+      </div>
+    <div class="judgment-options">
+      <div class="judgment-option" data-value="对"><span class="judgment-circle"><span class="judgment-circle-inner"></span></span> 对</div>
+      <div class="judgment-option" data-value="错"><span class="judgment-circle"><span class="judgment-circle-inner"></span></span> 错</div>
+    </div>
+      <div class="answer-reveal">
+        <div class="label">正确答案：对</div>
+        正确。FABE中的E（证据）最关键是成交的临门一脚，要多发视频/证书等素材；聊天中多发一条素材成交率明显提升。
+      </div>
+    </div>
+
+      <!-- J6 -->
+    <div class="question-card" data-correct="错" data-type="judge" data-points="4">
+      <div class="question-header">
+        <span class="question-num">6</span>
+        <span class="question-type">判断</span>
+        <span class="question-points">4分</span>
+      </div>
+      <div class="question-body">
+        售前SOP八步法中，「完美道别」的环节在「邀请评价」之后进行。
+      </div>
+    <div class="judgment-options">
+      <div class="judgment-option" data-value="对"><span class="judgment-circle"><span class="judgment-circle-inner"></span></span> 对</div>
+      <div class="judgment-option" data-value="错"><span class="judgment-circle"><span class="judgment-circle-inner"></span></span> 错</div>
+    </div>
+      <div class="answer-reveal">
+        <div class="label">正确答案：错</div>
+        错误。八步法顺序为：欢迎顾客→了解顾客→介绍产品→解答疑问→促单推荐→二次确认→完美道别→邀请评价，完美道别在邀请评价之前。
+      </div>
+    </div>
+
+      <!-- J7 -->
+    <div class="question-card" data-correct="对" data-type="judge" data-points="4">
+      <div class="question-header">
+        <span class="question-num">7</span>
+        <span class="question-type">判断</span>
+        <span class="question-points">4分</span>
+      </div>
+      <div class="question-body">
+        平台售后中，未发货的仅退款订单系统会自动退款，无需客服人工处理。
+      </div>
+    <div class="judgment-options">
+      <div class="judgment-option" data-value="对"><span class="judgment-circle"><span class="judgment-circle-inner"></span></span> 对</div>
+      <div class="judgment-option" data-value="错"><span class="judgment-circle"><span class="judgment-circle-inner"></span></span> 错</div>
+    </div>
+      <div class="answer-reveal">
+        <div class="label">正确答案：对</div>
+        正确。后台售后：未发货订单仅退款会自动退；退货退款订单则需仓库签收入库后，工作时间内4小时处理完毕。
+      </div>
+    </div>
+
+      <!-- J8 -->
+    <div class="question-card" data-correct="对" data-type="judge" data-points="4">
+      <div class="question-header">
+        <span class="question-num">8</span>
+        <span class="question-type">判断</span>
+        <span class="question-points">4分</span>
+      </div>
+      <div class="question-body">
+        客服在补偿/退款等售后处理后，应填写登记表格进行台账记录。
+      </div>
+    <div class="judgment-options">
+      <div class="judgment-option" data-value="对"><span class="judgment-circle"><span class="judgment-circle-inner"></span></span> 对</div>
+      <div class="judgment-option" data-value="错"><span class="judgment-circle"><span class="judgment-circle-inner"></span></span> 错</div>
+    </div>
+      <div class="answer-reveal">
+        <div class="label">正确答案：对</div>
+        正确。客户要求赔偿/退款等处理后需同步登记表格，保留记录并等待打款，便于统计与留痕。
+      </div>
+    </div>
+
+    </main>
+
+    <!-- Submit bar -->
+    <div class="submit-bar no-print" id="submitBar">
+      <div class="submit-status" id="submitStatus"></div>
+      <button class="btn btn-outline" id="btnReset">重新作答</button>
+      <button class="btn btn-primary" id="btnSubmit">提交试卷</button>
+    </div>
+
+    <footer>
+      <p>本试卷严格依据内部培训文档编制</p>
+    </footer>
+  </article>
+
+  <!-- Ranking Modal -->
+  <div class="modal-overlay" id="rankingModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>排行榜</h2>
+        <button class="modal-close" id="modalClose">&times;</button>
+      </div>
+      <div class="modal-body" id="rankingBody">
+        <div class="ranking-empty">正在加载排行榜...</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 全局考试名称（固定为本套试卷名称，避免被服务器默认名称覆盖）
+    var examName = '售前客服入职考试';
+
+    (function() {
+      var questions = [];
+      var resultCard = document.getElementById('resultCard');
+      var resultScore = document.getElementById('resultScore');
+      var resultTitle = document.getElementById('resultTitle');
+      var resultMsg = document.getElementById('resultMsg');
+      var singleScoreDisplay = document.getElementById('singleScoreDisplay');
+      var multiScoreDisplay = document.getElementById('multiScoreDisplay');
+      var judgeScoreDisplay = document.getElementById('judgeScoreDisplay');
+      var submitStatus = document.getElementById('submitStatus');
+      var btnSubmit = document.getElementById('btnSubmit');
+      var btnReset = document.getElementById('btnReset');
+      var rankingModal = document.getElementById('rankingModal');
+      var rankingBody = document.getElementById('rankingBody');
+      var modalClose = document.getElementById('modalClose');
+
+      // Collect all question cards
+      document.querySelectorAll('.question-card').forEach(function(card) {
+        questions.push(card);
+      });
+
+      // ---- Single choice ----
+      document.querySelectorAll('.question-card[data-type="single"]').forEach(function(card) {
+        var options = card.querySelectorAll('.option');
+        options.forEach(function(opt) {
+          opt.addEventListener('click', function() {
+            options.forEach(function(o) { o.classList.remove('selected'); });
+            opt.classList.add('selected');
+            card.dataset.userAnswer = opt.dataset.value;
+          });
+        });
+      });
+
+      // ---- Multi choice ----
+      document.querySelectorAll('.question-card[data-type="multi"]').forEach(function(card) {
+        var options = card.querySelectorAll('.option');
+        options.forEach(function(opt) {
+          opt.addEventListener('click', function() {
+            opt.classList.toggle('selected');
+            var selected = [];
+            options.forEach(function(o) {
+              if (o.classList.contains('selected')) selected.push(o.dataset.value);
+            });
+            card.dataset.userAnswer = selected.join(',');
+          });
+        });
+      });
+
+      // ---- Judgment ----
+      document.querySelectorAll('.question-card[data-type="judge"]').forEach(function(card) {
+        var options = card.querySelectorAll('.judgment-option');
+        options.forEach(function(opt) {
+          opt.addEventListener('click', function() {
+            options.forEach(function(o) { o.classList.remove('selected'); });
+            opt.classList.add('selected');
+            card.dataset.userAnswer = opt.dataset.value;
+          });
+        });
+      });
+
+      // ---- Submit ----
+      btnSubmit.addEventListener('click', function() {
+        var name = document.getElementById('inputName').value.trim();
+        var empId = document.getElementById('inputEmpId').value.trim();
+
+        if (!name) { alert('请输入您的姓名'); return; }
+        if (!empId) { alert('请输入您的手机号'); return; }
+
+        // Check all questions answered
+        var allAnswered = true;
+        questions.forEach(function(card) {
+          if (!card.dataset.userAnswer) {
+            allAnswered = false;
+            card.style.borderColor = '#dc2626';
+            card.style.background = '#fef2f2';
+          } else {
+            card.style.borderColor = '';
+            card.style.background = '';
+          }
+        });
+
+        if (!allAnswered) {
+          alert('还有题目未作答，请完成所有题目后再提交。');
+          return;
+        }
+
+        // Calculate score
+        var totalScore = 0;
+        var singleScore = 0;
+        var multiScore = 0;
+        var judgeScore = 0;
+        var singleMax = 0;
+        var multiMax = 0;
+        var judgeMax = 0;
+        var detailParts = [];
+
+        questions.forEach(function(card, index) {
+          var type = card.dataset.type;
+          var correct = card.dataset.correct;
+          var points = parseInt(card.dataset.points);
+          var userAnswer = card.dataset.userAnswer || '';
+          var isCorrect = false;
+          var scoreEarned = 0;
+
+          if (type === 'single' || type === 'judge') {
+            isCorrect = (userAnswer === correct);
+            scoreEarned = isCorrect ? points : 0;
+          } else if (type === 'multi') {
+            var correctArr = correct.split(',').map(function(s) { return s.trim(); }).sort();
+            var userArr = userAnswer.split(',').map(function(s) { return s.trim(); }).filter(function(s) { return s; }).sort();
+            var hasWrong = userArr.some(function(u) { return correctArr.indexOf(u) === -1; });
+            var correctCount = userArr.filter(function(u) { return correctArr.indexOf(u) !== -1; }).length;
+            if (!hasWrong && correctArr.length === userArr.length && correctArr.every(function(v, i) { return v === userArr[i]; })) {
+              isCorrect = true;
+              scoreEarned = points;
+            } else if (!hasWrong && correctCount > 0) {
+              scoreEarned = 3;
+              card.dataset.partialScore = '3';
+            }
+          }
+
+          if (isCorrect || scoreEarned > 0) {
+            totalScore += scoreEarned;
+            if (type === 'single') singleScore += scoreEarned;
+            else if (type === 'multi') multiScore += scoreEarned;
+            else if (type === 'judge') judgeScore += scoreEarned;
+            if (isCorrect) {
+              card.classList.add('correct');
+              card.classList.remove('wrong');
+            } else {
+              card.classList.add('wrong');
+              card.classList.remove('correct');
+            }
+          } else {
+            card.classList.add('wrong');
+            card.classList.remove('correct');
+          }
+
+          // Show answer reveal
+          var reveal = card.querySelector('.answer-reveal');
+          if (reveal) {
+            reveal.classList.add('show');
+            if (!isCorrect) {
+              reveal.classList.add('wrong');
+            }
+          }
+
+          if (type === 'single') singleMax += points;
+          else if (type === 'multi') multiMax += points;
+          else if (type === 'judge') judgeMax += points;
+
+          var qNum = index + 1;
+          var correctStr = (type === 'multi') ? correct.split(',').join('、') : correct;
+          var statusText = isCorrect ? '正确' : (scoreEarned > 0 ? '部分正确' : '错误');
+          detailParts.push('第' + qNum + '题' + statusText + '(答案:' + correctStr + ')');
+
+          // 在每题头部显示得分/总分
+          var ptsSpan = card.querySelector('.question-points');
+          if (ptsSpan) ptsSpan.textContent = scoreEarned + '/' + points + '分';
+        });
+
+        var pass = totalScore >= 80;
+
+        // 收集全部题目的题干/选项/正确答案/解析，追加到答题详情供PDF成绩单完整展示
+        var bankB = [];
+        questions.forEach(function(card, idx) {
+          var bodyEl = card.querySelector('.question-body');
+          var qText = bodyEl ? bodyEl.textContent.trim() : '';
+          var optsB = [];
+          card.querySelectorAll('.options .option').forEach(function(o) {
+            optsB.push(o.textContent.replace(/^\s+/, '').trim());
+          });
+          var revEl = card.querySelector('.answer-reveal');
+          var answer = '';
+          if (revEl) {
+            var labelEl = revEl.querySelector('.label');
+            var txt = revEl.textContent.replace(labelEl ? labelEl.textContent : '', '').trim();
+            answer = (labelEl ? labelEl.textContent.replace('正确答案：', '') : '') + (txt ? '。' + txt : '');
+          }
+          bankB.push({ n: String(idx + 1), t: card.dataset.type, q: qText, o: optsB, a: answer });
+        });
+        var bankStr = '<题库>' + encodeURIComponent(JSON.stringify(bankB)) + '</题库>';
+        var detail = detailParts.join('; ') + bankStr;
+
+        // Show result
+        resultCard.classList.remove('fail');
+        resultCard.classList.add('show');
+        if (pass) {
+          resultTitle.textContent = '恭喜通过！';
+          resultMsg.innerHTML = '已达到80分及格线，成绩合格！';
+        } else {
+          resultCard.classList.add('fail');
+          resultTitle.textContent = '未通过';
+          resultMsg.innerHTML = '未达到80分及格线，请继续努力！';
+        }
+        resultScore.textContent = totalScore;
+        singleScoreDisplay.textContent = singleScore;
+        multiScoreDisplay.textContent = multiScore;
+        judgeScoreDisplay.textContent = judgeScore;
+
+        // Scroll to result
+        resultCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+        // Submit to server
+        submitStatus.className = 'submit-status show loading';
+        submitStatus.textContent = '正在提交...';
+        btnSubmit.disabled = true;
+
+        var payload = {
+          name: name,
+          employeeId: empId,
+          testType: 'B卷',
+          examName: examName,
+          totalScore: totalScore,
+          singleScore: singleScore,
+          multiScore: multiScore,
+          judgeScore: judgeScore,
+          detail: detail
+        };
+
+        fetch('/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        })
+        .then(function(res) { return res.json(); })
+        .then(function(data) {
+          if (data.ok) {
+            submitStatus.className = 'submit-status show success';
+            submitStatus.textContent = '提交成功';
+            // Show ranking button
+            var rankBtn = document.createElement('button');
+            rankBtn.className = 'btn btn-gold';
+            rankBtn.textContent = '查看排行榜';
+            rankBtn.addEventListener('click', openRanking);
+            // Replace submit bar content
+            var submitBar = document.getElementById('submitBar');
+            submitBar.innerHTML = '';
+            submitBar.appendChild(submitStatus);
+            submitBar.appendChild(rankBtn);
+            var resetBtn = document.createElement('button');
+            resetBtn.className = 'btn btn-outline';
+            resetBtn.textContent = '重新作答';
+            resetBtn.addEventListener('click', resetExam);
+            submitBar.appendChild(resetBtn);
+          } else {
+            submitStatus.className = 'submit-status show error';
+            submitStatus.textContent = '提交失败：' + (data.error || '服务器错误');
+            btnSubmit.disabled = false;
+          }
+        })
+        .catch(function(err) {
+          submitStatus.className = 'submit-status show error';
+          submitStatus.textContent = '提交失败，请检查服务器是否启动';
+          btnSubmit.disabled = false;
+        });
+      });
+
+      // ---- Ranking ----
+      var rankingTestType = 'B卷';
+
+      function openRanking(testType) {
+        if (testType) {
+          rankingTestType = testType;
+        }
+        rankingModal.classList.add('show');
+        rankingBody.innerHTML = '<div class="ranking-empty">正在加载排行榜...</div>';
+
+        fetch('/ranking?testType=' + encodeURIComponent(rankingTestType) + '&examName=' + encodeURIComponent(examName))
+          .then(function(res) { return res.json(); })
+          .then(function(data) {
+            if (data.ok && data.data && data.data.records && data.data.records.length > 0) {
+              var aActive = rankingTestType === 'A卷' ? 'btn-primary' : 'btn-outline';
+              var bActive = rankingTestType === 'B卷' ? 'btn-primary' : 'btn-outline';
+
+              var html = '<div style="text-align:center;margin-bottom:1rem;">';
+              html += '<button class="btn ' + aActive + '" style="margin-right:0.5rem;padding:0.4rem 1rem;font-size:0.85rem;" onclick="openRanking(\'A卷\')">A卷排名</button>';
+              html += '<button class="btn ' + bActive + '" style="padding:0.4rem 1rem;font-size:0.85rem;" onclick="openRanking(\'B卷\')">B卷排名</button>';
+              html += '</div>';
+
+              html += '<ul class="ranking-list">';
+              data.data.records.forEach(function(record, index) {
+                var rank = index + 1;
+                var rankClass = 'normal';
+                var rankLabel = '#' + rank;
+                if (rank === 1) { rankClass = 'gold'; rankLabel = '&#9733;'; }
+                else if (rank === 2) { rankClass = 'silver'; rankLabel = '&#9733;'; }
+                else if (rank === 3) { rankClass = 'bronze'; rankLabel = '&#9733;'; }
+
+                html += '<li class="ranking-item">';
+                html += '<div class="ranking-rank ' + rankClass + '">' + rankLabel + '</div>';
+                html += '<div class="ranking-info">';
+                html += '<div class="ranking-name">' + escapeHtml(record.name || '未知') + '</div>';
+                html += '<div class="ranking-empid">手机号：' + escapeHtml(record.employeeId || '') + '</div>';
+                html += '</div>';
+                html += '<div class="ranking-score">' + record.totalScore + '分</div>';
+                html += '<span class="ranking-type">' + escapeHtml(record.testType || '') + '</span>';
+                html += '</li>';
+              });
+              html += '</ul>';
+              rankingBody.innerHTML = html;
+            } else {
+              var aActive = rankingTestType === 'A卷' ? 'btn-primary' : 'btn-outline';
+              var bActive = rankingTestType === 'B卷' ? 'btn-primary' : 'btn-outline';
+              var html = '<div style="text-align:center;margin-bottom:1rem;">';
+              html += '<button class="btn ' + aActive + '" style="margin-right:0.5rem;padding:0.4rem 1rem;font-size:0.85rem;" onclick="openRanking(\'A卷\')">A卷排名</button>';
+              html += '<button class="btn ' + bActive + '" style="padding:0.4rem 1rem;font-size:0.85rem;" onclick="openRanking(\'B卷\')">B卷排名</button>';
+              html += '</div>';
+              html += '<div class="ranking-empty">暂无排行榜数据</div>';
+              rankingBody.innerHTML = html;
+            }
+          })
+          .catch(function() {
+            rankingBody.innerHTML = '<div class="ranking-empty">加载排行榜失败，请检查服务器是否启动</div>';
+          });
+      }
+
+      function escapeHtml(str) {
+        if (!str) return '';
+        return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      // Close modal
+      modalClose.addEventListener('click', function() {
+        rankingModal.classList.remove('show');
+      });
+      rankingModal.addEventListener('click', function(e) {
+        if (e.target === rankingModal) {
+          rankingModal.classList.remove('show');
+        }
+      });
+
+      // ---- Reset ----
+      function resetExam() {
+        if (!confirm('确定要重新作答吗？当前答题记录将被清除。')) return;
+
+        questions.forEach(function(card) {
+          delete card.dataset.userAnswer;
+          card.classList.remove('correct', 'wrong');
+          card.style.borderColor = '';
+          card.style.background = '';
+          // Deselect all options
+          card.querySelectorAll('.option, .judgment-option').forEach(function(o) {
+            o.classList.remove('selected');
+          });
+          // Hide answer reveals
+          card.querySelectorAll('.answer-reveal').forEach(function(r) {
+            r.classList.remove('show');
+          });
+        });
+
+        resultCard.classList.remove('show', 'fail');
+        resultScore.textContent = '0';
+        singleScoreDisplay.textContent = '0';
+        multiScoreDisplay.textContent = '0';
+        judgeScoreDisplay.textContent = '0';
+        submitStatus.className = 'submit-status';
+        submitStatus.textContent = '';
+        btnSubmit.disabled = false;
+
+        // Restore submit bar
+        var submitBar = document.getElementById('submitBar');
+        submitBar.innerHTML = '';
+        submitBar.appendChild(submitStatus);
+        submitBar.appendChild(btnReset);
+        submitBar.appendChild(btnSubmit);
+      }
+
+      btnReset.addEventListener('click', resetExam);
+
+      // Keyboard shortcut: Enter to submit
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' && !btnSubmit.disabled) {
+          var active = document.activeElement;
+          if (active && active.tagName === 'INPUT') {
+            btnSubmit.click();
+          }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

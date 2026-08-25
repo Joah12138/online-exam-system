@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>在线考试 · 企业通用考核平台</title>
+  <style>
+    :root {
+      --primary: #7c3aed;
+      --primary-dark: #5b21b6;
+      --bg: #f0edf5;
+      --font: 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      padding: 2rem;
+    }
+    .container {
+      background: #fff;
+      border-radius: 20px;
+      padding: 2.5rem;
+      max-width: 640px;
+      width: 100%;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.08);
+    }
+    h1 {
+      font-size: 1.8rem;
+      color: var(--primary-dark);
+      margin-bottom: 0.5rem;
+      text-align: center;
+    }
+    .subtitle {
+      color: #6b7280;
+      margin-bottom: 2rem;
+      font-size: 0.95rem;
+      text-align: center;
+    }
+    .exam-group {
+      margin-bottom: 2rem;
+    }
+    .group-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #374151;
+      margin-bottom: 0.8rem;
+      padding-left: 0.5rem;
+      border-left: 4px solid var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .group-title .badge {
+      font-size: 0.7rem;
+      font-weight: 500;
+      padding: 0.15rem 0.5rem;
+      border-radius: 10px;
+      background: #ede9fe;
+      color: var(--primary-dark);
+    }
+    .exam-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.8rem;
+    }
+    .exam-card {
+      display: block;
+      color: #fff;
+      padding: 1.2rem;
+      border-radius: 12px;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      text-align: left;
+    }
+    .exam-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    }
+    .exam-card .label {
+      font-size: 0.75rem;
+      opacity: 0.8;
+      margin-bottom: 0.3rem;
+    }
+    .exam-card .title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+    .exam-card .desc {
+      font-size: 0.78rem;
+      opacity: 0.85;
+      line-height: 1.5;
+    }
+    /* Purple theme - 平台规则 */
+    .theme-purple { background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%); }
+    .theme-purple:hover { box-shadow: 0 6px 20px rgba(124,58,237,0.35); }
+    /* Blue theme - 售前 */
+    .theme-blue { background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); }
+    .theme-blue:hover { box-shadow: 0 6px 20px rgba(37,99,235,0.35); }
+    /* Teal theme - 售后 */
+    .theme-teal { background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%); }
+    .theme-teal:hover { box-shadow: 0 6px 20px rgba(13,148,136,0.35); }
+    /* Orange theme - 产品知识库 */
+    .theme-orange { background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%); }
+    .theme-orange:hover { box-shadow: 0 6px 20px rgba(234,88,12,0.35); }
+    .info {
+      margin-top: 1.5rem;
+      padding: 1rem;
+      background: #f5f3ff;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      color: #6b7280;
+      line-height: 1.8;
+    }
+    .info strong { color: var(--primary-dark); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>在线考试</h1>
+    <p class="subtitle">面向公司全体人员的在线考试与考核平台，请选择需要参加的考试</p>
+
+    <!-- 考试一：平台规则 -->
+    <div class="exam-group">
+      <div class="group-title">1. 客服新人培训 - 平台规则&amp;后台操作 <span class="badge">选择+判断</span></div>
+      <div class="exam-cards">
+        <a class="exam-card theme-purple" href="/exam-a.html">
+          <div class="label">首次考试</div>
+          <div class="title">A卷</div>
+          <div class="desc">10单选+5多选+10判断 · 满分100 · 80分及格</div>
+        </a>
+        <a class="exam-card theme-purple" href="/exam-b.html">
+          <div class="label">补考试卷</div>
+          <div class="title">B卷</div>
+          <div class="desc">8单选+4多选+8判断 · 满分100 · 80分及格</div>
+        </a>
+      </div>
+    </div>
+
+    <!-- 考试二：售前客服案例分析 -->
+    <div class="exam-group">
+      <div class="group-title">2. 售前客服案例分析考试 <span class="badge">简答题</span></div>
+      <div class="exam-cards">
+        <a class="exam-card theme-blue" href="/exam-pre-a.html">
+          <div class="label">首次考试</div>
+          <div class="title">A卷</div>
+          <div class="desc">10道简答题 · 满分100 · 80分及格</div>
+        </a>
+        <a class="exam-card theme-blue" href="/exam-pre-b.html">
+          <div class="label">补考试卷</div>
+          <div class="title">B卷</div>
+          <div class="desc">10道简答题 · 满分100 · 80分及格</div>
+        </a>
+      </div>
+    </div>
+
+    <!-- 考试三：售后客服案例分析 -->
+    <div class="exam-group">
+      <div class="group-title">3. 售后客服案例分析考试 <span class="badge">简答题</span></div>
+      <div class="exam-cards">
+        <a class="exam-card theme-teal" href="/exam-post-a.html">
+          <div class="label">首次考试</div>
+          <div class="title">A卷</div>
+          <div class="desc">10道简答题 · 满分100 · 80分及格</div>
+        </a>
+        <a class="exam-card theme-teal" href="/exam-post-b.html">
+          <div class="label">补考试卷</div>
+          <div class="title">B卷</div>
+          <div class="desc">10道简答题 · 满分100 · 80分及格</div>
+        </a>
+      </div>
+    </div>
+
+    <!-- 考试四：售前客服入职考试 -->
+    <div class="exam-group">
+      <div class="group-title">4. 售前客服入职考试 <span class="badge">选择+判断</span></div>
+      <div class="exam-cards">
+        <a class="exam-card theme-blue" href="/exam-sale-a.html">
+          <div class="label">首次考试</div>
+          <div class="title">A卷</div>
+          <div class="desc">10单选+5多选+10判断 · 满分100 · 80分及格</div>
+        </a>
+        <a class="exam-card theme-blue" href="/exam-sale-b.html">
+          <div class="label">补考试卷</div>
+          <div class="title">B卷</div>
+          <div class="desc">8单选+4多选+8判断 · 满分100 · 80分及格</div>
+        </a>
+      </div>
+    </div>
+
+    <!-- 考试五：售后SOP考试 -->
+    <div class="exam-group">
+      <div class="group-title">5. 售后SOP考试 <span class="badge">选择+判断</span></div>
+      <div class="exam-cards">
+        <a class="exam-card theme-teal" href="/exam-after-a.html">
+          <div class="label">首次考试</div>
+          <div class="title">A卷</div>
+          <div class="desc">10单选+5多选+10判断 · 满分100 · 80分及格</div>
+        </a>
+        <a class="exam-card theme-teal" href="/exam-after-b.html">
+          <div class="label">补考试卷</div>
+          <div class="title">B卷</div>
+          <div class="desc">8单选+4多选+8判断 · 满分100 · 80分及格</div>
+        </a>
+      </div>
+    </div>
+
+    <!-- 考试六：产品知识库考试 -->
+    <div class="exam-group">
+      <div class="group-title">6. 产品知识库考试 <span class="badge">单选+填空</span></div>
+      <div class="exam-cards">
+        <a class="exam-card theme-orange" href="/exam-product-a.html">
+          <div class="label">首次考试</div>
+          <div class="title">A卷</div>
+          <div class="desc">30单选+20填空 · 满分100 · 80分及格 · 开卷</div>
+        </a>
+        <a class="exam-card theme-orange" href="/exam-product-b.html">
+          <div class="label">补考试卷</div>
+          <div class="title">B卷</div>
+          <div class="desc">30单选+20填空 · 满分100 · 80分及格 · 开卷</div>
+        </a>
+      </div>
+    </div>
+
+    <div class="info">
+      <strong>考试说明</strong><br>
+      及格线：<strong>80分</strong> · 不及格请使用B卷补考<br>
+      提交后自动判卷，成绩自动记录<br>
+      请如实填写姓名和工号
+    </div>
+  </div>
+</body>
+</html>

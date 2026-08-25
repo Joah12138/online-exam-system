@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>企业通用在线考试系统 · 项目文档与部署指南</title>
+<style>
+  :root{
+    --c1:#1f6feb; --c2:#0d366b; --bg:#f5f7fb; --card:#ffffff; --ink:#1b2430;
+    --muted:#5c6b7a; --line:#e3e9f2; --ok:#178a4c; --warn:#b25e1a; --err:#c0392b;
+    --code:#0f2027; --codebg:#0f2027; --codelink:#9cdcfe;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI","Microsoft YaHei",system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg);line-height:1.7}
+  .wrap{max-width:980px;margin:0 auto;padding:28px 20px 80px}
+  a{color:var(--c1);text-decoration:none}
+  a:hover{text-decoration:underline}
+  /* ---------- hero ---------- */
+  .hero{background:linear-gradient(135deg,#0f3861 0%,#1f6feb 60%,#3b8cff 100%);color:#fff;border-radius:18px;padding:44px 40px;box-shadow:0 12px 34px rgba(15,56,97,.28)}
+  .hero .kicker{font-size:13px;letter-spacing:2px;opacity:.85;text-transform:uppercase}
+  .hero h1{margin:10px 0 6px;font-size:34px;line-height:1.25}
+  .hero .sub{font-size:16px;opacity:.95;max-width:720px}
+  .badges{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px}
+  .badge{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:5px 12px;border-radius:999px;font-size:12.5px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px}
+  .stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:14px 12px;text-align:center}
+  .stat b{display:block;font-size:24px}
+  .stat span{font-size:12.5px;opacity:.9}
+  /* ---------- layout ---------- */
+  .toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .toc h2{margin:0 0 8px;font-size:18px}
+  .toc ol{margin:4px 0 0;padding-left:20px;columns:2;column-gap:34px}
+  .toc li{margin:4px 0;font-size:14px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 28px;margin:20px 0}
+  h2.sect{margin:-26px -28px 22px;padding:16px 28px;font-size:21px;border-bottom:1px solid var(--line);border-radius:14px 14px 0 0;background:linear-gradient(180deg,#eef4ff,#fff)}
+  h2.sect .en{font-size:12px;color:var(--muted);font-weight:400;margin-left:8px}
+  h3{font-size:16.5px;margin:22px 0 8px;color:var(--c2)}
+  p{margin:8px 0}
+  ul{padding-left:22px}
+  li{margin:5px 0}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+  th,td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+  th{background:#f0f5fc;font-weight:600}
+  code{background:#eef2f7;border:1px solid #dde6f0;padding:1px 6px;border-radius:5px;font-family:Consolas,"Courier New",monospace;font-size:13px;color:#0d366b}
+  pre{background:var(--codebg);color:#e6edf3;padding:14px 16px;border-radius:10px;overflow:auto;font-size:13px;line-height:1.6;border:1px solid #1a2730}
+  pre code{background:none;border:none;color:inherit;padding:0}
+  .cmd::before{content:"PS> ";color:#7ee08a;font-weight:600}
+  .ok{color:var(--ok)} .warn{color:var(--warn)} .err{color:var(--err)}
+  .callout{border-left:4px solid var(--c1);background:#f0f6ff;padding:12px 16px;border-radius:0 8px 8px 0;margin:14px 0;font-size:14px}
+  .callout.warn{border-left-color:var(--warn);background:#fff6ea}
+  .callout.ok{border-left-color:var(--ok);background:#eefaf2}
+  .callout.err{border-left-color:var(--err);background:#fdeeee}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .feature{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:#fcfdff}
+  .feature b{color:var(--c2)}
+  .feature p{margin:4px 0 0;font-size:13.5px;color:var(--muted)}
+  .num{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;border-radius:50%;background:var(--c1);color:#fff;font-size:13px;font-weight:700;margin-right:8px}
+  .arch{display:block;width:100%;border:1px solid var(--line);border-radius:10px;padding:6px}
+  .divider{height:1px;background:var(--line);margin:22px 0}
+  .note-center{color:var(--muted);font-size:12.5px;text-align:center;margin-top:6px}
+  @media(max-width:720px){ .stats{grid-template-columns:repeat(2,1fr)} .grid2{grid-template-columns:1fr} .toc ol{columns:1} .wrap{padding:16px} .hero{padding:30px 22px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============ HERO ============ -->
+  <div class="hero">
+    <div class="kicker">Online Exam &amp; Training System</div>
+    <h1>企业通用在线考试系统</h1>
+    <p class="sub">一套面向公司全体人员的开箱即用考试平台：岗位培训考核、技能认证、入职测评、知识竞赛……任何部门、任何形式的内容都能快速组织在线考试。考生浏览器在线答题、客观题自动判分、简答题 AI 语义评分、成绩自动写入飞书多维表格、自动生成 PDF 成绩单。</p>
+    <div class="badges">
+      <span class="badge">Node.js · 原生 HTTP</span>
+      <span class="badge">飞书多维表格</span>
+      <span class="badge">Lark CLI</span>
+      <span class="badge">AI 语义评分</span>
+      <span class="badge">PDFKit 成绩单</span>
+      <span class="badge">公网隧道</span>
+      <span class="badge">提交防丢 · 授权自续期</span>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>全体</b><span>公司部门均可使用</span></div>
+      <div class="stat"><b>多样</b><span>培训/认证/测评/竞赛</span></div>
+      <div class="stat"><b>6·12</b><span>套考核 · A/B卷</span></div>
+      <div class="stat"><b>秒级</b><span>自动判分出分</span></div>
+    </div>
+  </div>
+
+  <!-- ============ TOC ============ -->
+  <div class="toc">
+    <h2>目录 <span style="font-weight:400;font-size:13px;color:#5c6b7a">· 一部文档，看懂系统并完成部署</span></h2>
+    <ol>
+      <li>项目概览与能力</li>
+      <li>系统架构与数据流</li>
+      <li>技术实现亮点</li>
+      <li>目录结构与核心文件</li>
+      <li>零基础部署指南（新电脑）</li>
+      <li>配置文件说明</li>
+      <li>日常运维操作</li>
+      <li>工程化与稳定性保障</li>
+      <li>常见问题排查</li>
+      <li>附录：成绩表字段与日志</li>
+    </ol>
+  </div>
+
+  <!-- ============ 1. OVERVIEW ============ -->
+  <section>
+    <h2 class="sect">1 · 项目概览与能力<span class="en">Overview</span></h2>
+    <p>这是一套面向公司全体人员的通用在线考试平台，适用于岗位培训考核、技能认证、入职测评、知识竞赛、晋升复核等各类内容。系统通过在线答题自动完成判分、归档与出成绩单的全流程，让任何一个部门都能自主组织考试，无需人工批改。</p>
+    <h3>核心能力一览</h3>
+    <div class="grid2">
+      <div class="feature"><b>多场景 · 多套考核</b><p>服务于公司全部部门与各种形式的考试（培训/认证/测评/竞赛等）；当前内置 6 套考核、12 份 A/B 试卷，卷间题目不重复，随业务需求可随时增删套卷。</p></div>
+      <div class="feature"><b>五种题型</b><p>单选、多选、判断、填空、简答全覆盖，一套 HTML 即可承载整卷。</p></div>
+      <div class="feature"><b>客观题自动判分</b><p>单选/判断按标准答案即时判分；多选遵循「全对满分、少选半分、错选零分」。</p></div>
+      <div class="feature"><b>填空题智能判定</b><p>归一化去除空格、统一单位、兼容全半角与大小写，并支持数值容差，容忍规范表达差异。</p></div>
+      <div class="feature"><b>简答题 AI 语义评分</b><p>接入 DeepSeek 大模型按要点语义评分（核心一致即满分），网络异常自动降级为关键词匹配，不影响出分。</p></div>
+      <div class="feature"><b>成绩自动入库</b><p>提交后自动写入飞书多维表格，含姓名、考分、每题答题详情、参考答案与排名。</p></div>
+      <div class="feature"><b>PDF 成绩单</b><p>每份试卷自动生成带题目、考生作答、正确答案与评分的 PDF，并上传归档。</p></div>
+      <div class="feature"><b>排行榜隔离</b><p>成绩按「考试名称 + 卷型」分别排名，互不串扰，随交随排。</p></div>
+      <div class="feature"><b>公网可访问</b><p>通过隧道生成公网链接，考生在任意地方浏览器打开即可考试。</p></div>
+      <div class="feature"><b>提交防丢</b><p>每次提交先完整落盘再写库，失败自动补写、服务重启自动重放，零丢分。</p></div>
+    </div>
+  </section>
+
+  <!-- ============ 2. ARCH ============ -->
+  <section>
+    <h2 class="sect">2 · 系统架构与数据流<span class="en">Architecture</span></h2>
+    <p>系统采用「静态试卷 + 本地中继服务器 + 飞书多维表格」的轻量架构，无需复杂后端与数据库，天然易部署、易迁移。</p>
+<pre><code>┌──────────── 考生端 (任意浏览器) ────────────┐
+│  index.html 入口 ──选择试卷──► exam-*.html   │
+│                                │            │
+│   前端即时判分(客观/填空)  ┌────┘            │
+└──────────────┬───────────┘                   │
+               │  POST /submit (待评分答案 + 题库)
+               ▼
+        ┌────────────────────────┐
+        │   relay-server.js 中继  │
+        │  · LLM 简答题语义评分    │
+        │  · 提交防丢队列落盘      │
+        │  · 授权自动续期          │
+        └──────────┬─────────────┘
+                   │
+        ┌──────────┴─────────────┐
+        ▼                        ▼
+   写飞书多维表格          生成 PDF 成绩单
+   (成绩/详情/排名)        (PDFKit → transcripts/)
+        │                        │
+        └──► 排行榜 / 复核 / 归档 ┘</code></pre>
+    <h3>一次完整考试的数据流</h3>
+    <ol>
+      <li>考生通过公网链接打开首页，选择试卷（A/B 卷）。</li>
+      <li>答题过程中前端即时完成客观题与填空题判分，提交时携带完整作答、每卷标准答案与题库信息。</li>
+      <li>服务器收到提交：先全量落盘（防丢），再对简答题调用 LLM 语义评分替换分数。</li>
+      <li>将成绩与逐题答题详情写入飞书多维表格，计算并更新排行榜。</li>
+      <li>异步生成 PDF 成绩单并上传归档（原始记录保留，可随时复核或重生成）。</li>
+      <li>分数在下一次「成绩查看/排行榜」中原样呈现，全部过程无需人工批改。</li>
+    </ol>
+  </section>
+
+  <!-- ============ 3. HIGHLIGHTS ============ -->
+  <section>
+    <h2 class="sect">3 · 技术实现亮点<span class="en">Engineering Highlights</span></h2>
+    <div class="grid2">
+      <div class="feature"><b>零依赖核心服务</b><p>服务器用 Node.js 原生 <code>http</code> 模块实现，无框架，仅有 PDF 生成与隧道等少量运行依赖，安装简单、体积小。</p></div>
+      <div class="feature"><b>授权自续期</b><p>以「表所有者用户身份 + offline_access」接入 lark-cli，每次调用自动续期，摆脱固定时效 token 的过期问题。</p></div>
+      <div class="feature"><b>提交防丢队列</b><p><code>pending-submissions.jsonl</code> 先落盘再写库，失败后台每 20 秒补写、重启自动重放，保证任何一次提交都不丢失。</p></div>
+      <div class="feature"><b>一键启动与自检</b><p><code>start.ps1</code> 自动清理旧进程、校验并修复 lark-cli 路径后拉起服务；<code>setup.ps1</code> 面向新电脑一键配好环境。</p></div>
+      <div class="feature"><b>日志分天留存</b><p>提交、排名、授权、队列与错误日志按 <code>server_YYYYMMDD.log</code> 分天写入，定位问题一目了然。</p></div>
+      <div class="feature"><b>配置与代码解耦</b><p>所有环境相关项（表格 token、及格线、端口、lark-cli 路径）集中在 <code>config.json</code>，日常改考试无需触碰代码。</p></div>
+    </div>
+  </section>
+
+  <!-- ============ 4. STRUCTURE ============ -->
+  <section>
+    <h2 class="sect">4 · 目录结构与核心文件<span class="en">Project Structure</span></h2>
+<pre><code>exam-system/
+├── relay-server.js           核心服务器（接收提交/判分/写库/日志/防丢队列）
+├── generate-transcripts.js   成绩单 PDF 生成与上传
+├── config.json               配置：飞书 token、及格线、端口、lark-cli 路径
+├── index.html                考试入口首页（列出全部试卷卡片）
+├── exam-a.html / exam-b.html                   客服培训考核（A/B）
+├── exam-sale-a.html / exam-sale-b.html         售前入职考核（A/B）
+├── exam-pre-a.html / exam-pre-b.html           售前案例分析（A/B）
+├── exam-post-a.html / exam-post-b.html         售后案例分析（A/B）
+├── exam-after-a.html / exam-after-b.html       售后 SOP 考核（A/B）
+├── exam-product-a.html / exam-product-b.html   产品知识库·找资料能力（A/B）
+│   （以上为当前部署的示例批次；系统不限定部门与题型，任何团队都能新建套卷）
+├── start.ps1                启动脚本（自检+拉起服务）
+├── setup.ps1                新电脑一键环境配置脚本
+├── package.json             运行依赖声明
+├── logs/                    按天日志 server_YYYYMMDD.log（自动创建）
+├── pending-submissions.jsonl 提交防丢队列（写库成功即移除）
+└── transcripts/             生成的 PDF 成绩单（自动创建）</code></pre>
+    <div class="callout ok"><b>重复提交与记录</b>：同一人重复交卷会新增记录（保留历史），排行榜按最高分展示，完整作答均以答题详情字段留存。</div>
+  </section>
+
+  <!-- ============ 5. DEPLOY ============ -->
+  <section>
+    <h2 class="sect">5 · 零基础部署指南（新电脑）<span class="en">Deployment</span></h2>
+    <div class="callout">目标：在一台没有安装过此系统的电脑上，从零把它跑起来，并生成可发给考生作答的公网链接。<b>全程无需写代码。</b></div>
+    <div class="callout ok"><b>部署包是什么</b>：交给你的 <code>exam-system-deploy.zip</code> 已包含全部程序、试卷与配置（<code>config.json</code> 已预填本团队的飞书成绩表与 AI 账号）。因此新电脑部署时<b>不需要、也不应</b>再手动填写 token；只要解压、跑脚本、扫码授权即可。若你要为另一个团队<b>从零新建一套独立成绩表</b>，才需要向该团队管理员索取新的 <code>docUrl / baseToken / tableId / API Key</code> 并填入 <code>config.json</code>。</div>
+
+    <h3><span class="num">1</span>准备三样东西</h3>
+    <ul>
+      <li><b>Node.js</b>（运行服务，需 18 或 20 LTS）。</li>
+      <li><b>Trae Work</b>（内置飞书 Lark 插件，负责连接飞书授权）。</li>
+      <li><b>飞书企业账号</b>，且对「成绩记录多维表格」具备可编辑权限。</li>
+    </ul>
+
+    <h3><span class="num">2</span>安装 Node.js</h3>
+    <ol>
+      <li>打开 <code>https://nodejs.org</code>，下载 <b>LTS</b> 版本。</li>
+      <li>安装时一路默认，务必勾选「Add to PATH」。</li>
+      <li>打开 PowerShell 验证：</li>
+    </ol>
+    <pre><code><span style="color:#8ab4ff">node</span> --version   <span style="color:#7ee08a">// 出现版本号即成功</span>
+<span style="color:#8ab4ff">npm</span> --version    <span style="color:#7ee08a">// 出现版本号即成功</span></code></pre>
+
+    <h3><span class="num">3</span>放置项目文件夹</h3>
+    <p>将整个 <code>exam-system</code> 文件夹复制到电脑上，建议放在 <code>D:\</code> 盘根目录（路径不含空格与中文），例如 <code>D:\exam-system</code>。</p>
+    <div class="callout warn"><b>注意</b>：<code>node_modules</code> 无需拷贝——新电脑会自动重新安装依赖。</div>
+
+    <h3><span class="num">4</span>一键配置环境</h3>
+    <p>打开 PowerShell，进入项目目录，运行配置脚本（自动检测本机 lark-cli 路径、更新 <code>config.json</code>、安装依赖）：</p>
+    <pre><code>cd D:\exam-system
+powershell -ExecutionPolicy Bypass -File .\setup.ps1</code></pre>
+    <p>若提示脚本未授权，可先执行 <code>Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass</code> 再重试。</p>
+
+    <h3><span class="num">5</span>授权飞书</h3>
+    <ol>
+      <li>打开 Trae Work，打开 <code>D:\exam-system</code> 文件夹。</li>
+      <li>确认已安装飞书 Lark 插件。</li>
+      <li>在对话框输入：<code>帮我授权 lark-cli，连接飞书多维表格</code>。</li>
+      <li>用手机飞书 App 扫描弹出的二维码完成授权（约 30 秒内完成）。</li>
+    </ol>
+    <div class="callout">授权后，系统以<b>表所有者用户身份</b>自动续期，只要服务器在运行就不会因 token 过期而失败。</div>
+
+    <h3><span class="num">6</span>启动系统</h3>
+    <pre><code>cd D:\exam-system
+.\start.ps1</code></pre>
+    <p>看到 <span class="ok">Starting exam system…</span> 且无报错，即启动成功。保持该窗口开启（关闭即停服）。也可在 Trae Work 里输入「启动考试系统」由 AI 代为执行。</p>
+
+    <h3><span class="num">7</span>获取公网链接</h3>
+    <p>本地服务跑在 <code>http://localhost:3001</code>。需要对外考试时，在 Trae Work 中说「给我公网链接」，AI 会启动隧道并返回形如 <code>https://xxx.tunnelmole.net</code> 的地址。将链接发给考生即可作答。</p>
+    <div class="callout warn"><b>提示</b>：重启隧道后链接会变化，需重新获取并重新发送。</div>
+
+    <h3><span class="num">8</span>验证</h3>
+    <ul>
+      <li>浏览器打开 <code>http://localhost:3001</code> 能看到全部试卷卡片。</li>
+      <li>答完并提交一份，成绩出现在飞书成绩表中、同时生成 PDF 成绩单，即表示全链路正常。</li>
+    </ul>
+  </section>
+
+  <!-- ============ 6. CONFIG ============ -->
+  <section>
+    <h2 class="sect">6 · 配置文件说明<span class="en">config.json</span></h2>
+    <p>这是系统唯一需要按环境维护的配置，日常「改及格线 / 换表 / 换端口」都在这里，不需要改代码。</p>
+<pre><code>{
+  "docUrl": "https://<你的组织>.feishu.cn/wiki/<文档 token>",       // 考试资料文档，自动取考试名称
+  "baseToken": "<你的飞书成绩表 App Token>",                       // 成绩记录多维表格 token
+  "tableId": "<成绩表中数据表 ID>",                                // 表格中数据表 ID
+  "port": 3001,                                                               // 服务端口
+  "passScore": 80,                                                            // 及格线
+  "userAccessToken": "",                                                      // 留空，由 lark-cli 自动管理
+  "larkCliPath": "C:\\Users\\<用户名>\\<任意>\\lark-cli.exe",               // 本机 lark-cli 路径（由脚本自动填写）
+  "llm": {                                                                    // 简答题 AI 评分
+    "enabled": true, "apiKey": "&lt;你的 DeepSeek API Key&gt;", "baseUrl": "https://api.deepseek.com",
+    "model": "deepseek-v4-flash", "timeout": 60000
+  }
+}</code></pre>
+    <div class="callout err"><b>注意</b>：上面的 token、表格 ID 与 API Key 均为<b>占位符</b>，用于说明字段含义。真实取值随每个团队自己的飞书成绩表与 AI 账号而定，<b>请勿在公开文档中填写具体密钥</b>；它们只应出现在本地 <code>config.json</code> 中，并在新电脑部署时由管理员填写。</div>
+    <table>
+      <tr><th>字段</th><th>说明</th><th>通常是否要改</th></tr>
+      <tr><td><code>docUrl</code>/<code>baseToken</code>/<code>tableId</code></td><td>飞书成绩表定位信息</td><td>换表时才改</td></tr>
+      <tr><td><code>port</code></td><td>服务端口</td><td>冲突时才改</td></tr>
+      <tr><td><code>passScore</code></td><td>及格线（≥ 该值及格）</td><td>按需</td></tr>
+      <tr><td><code>userAccessToken</code></td><td>用户访问令牌</td><td>不要填，留空</td></tr>
+      <tr><td><code>larkCliPath</code></td><td>本机 lark-cli 可执行文件路径</td><td>新电脑由脚本自动填</td></tr>
+      <tr><td><code>llm.*</code></td><td>简答题 AI 评分开关/接口/密钥</td><td>按需</td></tr>
+    </table>
+  </section>
+
+  <!-- ============ 7. OPS ============ -->
+  <section>
+    <h2 class="sect">7 · 日常运维操作<span class="en">Daily Operations</span></h2>
+    <table>
+      <tr><th>我要</th><th>怎么做</th></tr>
+      <tr><td>启动 / 关闭系统</td><td>运行 <code>.\start.ps1</code> 或关闭运行窗口；也可让 AI 代劳。</td></tr>
+      <tr><td>获取公网链接</td><td>让 AI「给我公网链接」，得到隧道地址后发给考生。</td></tr>
+      <tr><td>只看某几套试卷</td><td>让 AI「只显示售前/售后」，AI 会更新首页卡片显示。</td></tr>
+      <tr><td>修改及格线</td><td>让 AI「及格线改成 75」，更新 <code>config.json</code> 的 <code>passScore</code>。</td></tr>
+      <tr><td>查看成绩 / 排名</td><td>打开飞书成绩表排行榜视图，或让 AI「查一下某人成绩」。</td></tr>
+      <tr><td>排查问题</td><td>查看 <code>logs/</code> 目录当日日志，或让 AI「查看最近日志」。</td></tr>
+      <tr><td>新增一套试卷</td><td>告诉 AI 需求（题型、题量、主题），AI 生成 HTML 并更新入口。</td></tr>
+    </table>
+    <div class="callout"><b>稳定运行的前提</b>：服务器运行期间保持电脑与 Trae 开启、不要休眠；本地服务不依赖云端，模拟任何时刻的作答与判分都在这台机器完成。</div>
+  </section>
+
+  <!-- ============ 8. RELIABILITY ============ -->
+  <section>
+    <h2 class="sect">8 · 工程化与稳定性保障<span class="en">Reliability</span></h2>
+    <p>系统在生产中经历了真实多人并发提交的考验，并针对性解决了几个关键稳定性问题，形成如下保障能力：</p>
+    <table>
+      <tr><th>工程问题</th><th>解决方式</th></tr>
+      <tr><td>固定时效 token 过期导致提交失败</td><td>改用<b>表所有者用户身份 + offline_access</b>，lark-cli 每次调用自动续期。</td></tr>
+      <tr><td>提交失败丢失成绩</td><td><b>提交防丢队列</b>：先全量落盘再写库，失败后台补写、重启自动重放，零丢分。</td></tr>
+      <tr><td>服务器异常退出造成长时间不可用</td><td>移除「异常即自杀退出」逻辑，配合启动自检与自动补写，服务持续接管新提交。</td></tr>
+      <tr><td>lark-cli 路径因版本升级变化</td><td><code>start.ps1</code> 启动自检并自动修正配置。</td></tr>
+      <tr><td>排行榜被不同考试串扰</td><td>请求带 <code>examName</code> 参数按考试名称隔离。</td></tr>
+      <tr><td>简答题人工批改成本高、评标主观</td><td>接入 <b>LLM 语义评分</b>（核心要点一致即满分），失败自动降级关键词匹配。</td></tr>
+    </table>
+    <p class="note-center">能力边界说明：评分在浏览器端完成（内部培训场景够用）；成绩单生成与写库相互独立、记录不丢失。</p>
+  </section>
+
+  <!-- ============ 9. FAQ ============ -->
+  <section>
+    <h2 class="sect">9 · 常见问题排查<span class="en">FAQ</span></h2>
+    <table>
+      <tr><th>现象</th><th>处理</th></tr>
+      <tr><td>启动提示端口被占用</td><td><code>start.ps1</code> 会自动关闭占用 3001 的旧进程；仍报错则手动排查占用。</td></tr>
+      <tr><td>成绩没写进飞书表</td><td>检查授权是否正常，让 AI「重新授权」，随后 <code>.\start.ps1</code> 重启；已落盘的提交会自动补写。</td></tr>
+      <tr><td>简答题没分数</td><td>确认 <code>llm.enabled=true</code> 且已有 API Key；异常时会自动降级为关键词匹配。</td></tr>
+      <tr><td>成绩单未生成</td><td>查看当日日志确认有无报错，把记录 ID 发给 AI 重新生成即可。</td></tr>
+      <tr><td>公网链接打不开</td><td>重新让 AI「重开公网隧道」，把新链接发给考生。</td></tr>
+      <tr><td>日志里出现「补写仍失败」</td><td>说明授权异常、提交在排队；重授权后自动补写成功，无需处理。</td></tr>
+    </table>
+  </section>
+
+  <!-- ============ 10. APPENDIX ============ -->
+  <section>
+    <h2 class="sect">10 · 附录：成绩表字段与日志<span class="en">Appendix</span></h2>
+    <h3>成绩记录表中的字段</h3>
+    <table>
+      <tr><th>字段</th><th>含义</th></tr>
+      <tr><td>姓名 / 手机号</td><td>考生报名信息</td></tr>
+      <tr><td>考试名称 / 试卷类型</td><td>自动取考试资料标题，A/B 卷分别排名</td></tr>
+      <tr><td>总分 / 是否及格</td><td>全区及格线（默认 80）判定</td></tr>
+      <tr><td>各题型得分 / 简答题得分</td><td>逐题型得分，便于横向对比</td></tr>
+      <tr><td>答题详情</td><td>逐题记录：第X题（题型）【得分X/X】答题：…；参考答案：…</td></tr>
+      <tr><td>排名 / 成绩单</td><td>按考试+卷型排名；PDF 成绩单附件归档</td></tr>
+    </table>
+    <h3>日志与防丢</h3>
+    <ul>
+      <li><b>运行日志</b>：<code>logs/server_YYYYMMDD.log</code>，记录每次提交、授权、排名、队列与错误（含时间戳与完整答题详情）。</li>
+      <li><b>防丢队列</b>：<code>pending-submissions.jsonl</code> 存放待补写的完整提交，写库成功即移除。</li>
+    </ul>
+  </section>
+
+  <p class="note-center">本文档整合了系统的完整说明：既是一份可让零基础者在另一台电脑独立部署的指南，也是一个结构清晰的项目技术展示。</p>
+
+</div>
+</body>
+</html>

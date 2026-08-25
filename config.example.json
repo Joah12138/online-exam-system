@@ -1,0 +1,19 @@
+{
+  "docUrl": "https://<你的组织>.feishu.cn/wiki/<文档 token>",
+  "baseToken": "<你的飞书成绩表 App Token>",
+  "tableId": "<成绩表中数据表 ID>",
+  "port": 3001,
+  "passScore": 80,
+  "userAccessToken": "",
+  "appId": "<飞书应用 App ID>",
+  "appSecret": "<飞书应用 App Secret>",
+  "useAppToken": false,
+  "larkCliPath": "C:\\Users\\<用户名>\\<lark-cli 安装路径>\\lark-cli.exe",
+  "llm": {
+    "enabled": true,
+    "apiKey": "<你的 DeepSeek API Key>",
+    "baseUrl": "https://api.deepseek.com",
+    "model": "deepseek-v4-flash",
+    "timeout": 60000
+  }
+}
